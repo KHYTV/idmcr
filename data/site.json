@@ -1,0 +1,218 @@
+{
+  "$schema": "./schema/site.schema.json",
+  "schemaVersion": 1,
+  "placeholderMode": true,
+  "baseUrl": "https://example.github.io/datacomm-lab/",
+  "updated": "2026-12-13",
+  "name": {
+    "ko": "데이터커뮤니케이션연구소",
+    "en": "Data Communication Lab"
+  },
+  "shortName": "DCL",
+  "tagline": {
+    "ko": "데이터를 사회가 이해할 수 있는 이야기로",
+    "en": "Turning data into understanding"
+  },
+  "mission": {
+    "ko": "데이터가 사회에서 어떻게 전달되고 이해되는지 연구하고, 그 결과를 누구나 쓸 수 있게 공개합니다.",
+    "en": "We study how data is communicated and understood in society, and share what we learn openly."
+  },
+  "intro": {
+    "ko": [
+      "[예시] 데이터커뮤니케이션연구소는 숫자와 그래프, 알고리즘이 사람들의 판단에 어떤 영향을 주는지 연구합니다.",
+      "설문, 실험, 대규모 텍스트 분석을 함께 써서 정보 환경을 살펴보고, 결과를 시민과 정책 담당자가 이해할 수 있는 말로 전합니다."
+    ],
+    "en": [
+      "[Example] The Data Communication Lab studies how numbers, charts and algorithms shape the way people make judgements.",
+      "We combine surveys, experiments and large-scale text analysis, and we explain our findings in words that citizens and policymakers can use."
+    ]
+  },
+  "values": [
+    {
+      "icon": "shield",
+      "title": {
+        "ko": "투명하게",
+        "en": "Transparent"
+      },
+      "text": {
+        "ko": "가설, 데이터, 코드를 가능한 한 모두 공개합니다.",
+        "en": "We share hypotheses, data and code wherever we can."
+      }
+    },
+    {
+      "icon": "people",
+      "title": {
+        "ko": "함께",
+        "en": "Together"
+      },
+      "text": {
+        "ko": "시민, 언론, 공공기관과 함께 연구 질문을 세웁니다.",
+        "en": "We shape questions with citizens, newsrooms and public agencies."
+      }
+    },
+    {
+      "icon": "chart",
+      "title": {
+        "ko": "쉽게",
+        "en": "Clear"
+      },
+      "text": {
+        "ko": "모든 결과에 쉬운 요약을 붙입니다.",
+        "en": "Every finding comes with a plain-language summary."
+      }
+    }
+  ],
+  "history": [
+    {
+      "year": 2020,
+      "text": {
+        "ko": "[예시] 연구소 설립",
+        "en": "[Example] Lab founded"
+      }
+    },
+    {
+      "year": 2022,
+      "text": {
+        "ko": "[예시] 미디어 이용 패널 조사 시작",
+        "en": "[Example] Media-use panel survey launched"
+      }
+    },
+    {
+      "year": 2024,
+      "text": {
+        "ko": "[예시] 첫 공개 데이터셋 발표",
+        "en": "[Example] First open dataset released"
+      }
+    },
+    {
+      "year": 2026,
+      "text": {
+        "ko": "[예시] 건강 정보 신뢰 연구 시작",
+        "en": "[Example] Health information trust project begins"
+      }
+    }
+  ],
+  "director": {
+    "person": "prof-a",
+    "message": {
+      "ko": [
+        "[예시] 데이터는 그 자체로 말하지 않습니다. 누가, 어떻게 전달하느냐에 따라 같은 숫자도 다르게 읽힙니다.",
+        "우리 연구소는 그 과정을 정직하게 연구하고, 결과를 누구나 확인할 수 있게 공개하려 합니다. 함께할 분들을 기다립니다."
+      ],
+      "en": [
+        "[Example] Data does not speak for itself. The same number reads differently depending on who presents it and how.",
+        "Our lab studies that process honestly and shares the results so anyone can check them. We look forward to working with you."
+      ]
+    }
+  },
+  "affiliation": {
+    "ko": "[예시] ○○대학교 ○○학과",
+    "en": "[Example] Department of ○○, ○○ University"
+  },
+  "address": {
+    "ko": "[예시] 서울시 ○○구 ○○로 00, ○○대학교 ○○관 000호",
+    "en": "[Example] Room 000, ○○ Hall, ○○ University, Seoul"
+  },
+  "email": "lab@example.org",
+  "pressEmail": "press@example.org",
+  "participantEmail": "participant@example.org",
+  "phone": "",
+  "mapUrl": "",
+  "pressTopics": [
+    {
+      "ko": "건강 정보와 허위정보",
+      "en": "Health information and misinformation"
+    },
+    {
+      "ko": "데이터 시각화와 그래프 읽기",
+      "en": "Data visualization and chart reading"
+    },
+    {
+      "ko": "추천 알고리즘과 뉴스 노출",
+      "en": "Recommendation algorithms and news exposure"
+    },
+    {
+      "ko": "여론조사 방법",
+      "en": "Survey and polling methods"
+    }
+  ],
+  "faq": [
+    {
+      "q": {
+        "ko": "코딩을 못해도 지원할 수 있나요?",
+        "en": "Can I apply without coding experience?"
+      },
+      "a": {
+        "ko": "[예시] 네. 입학 후 첫 학기에 데이터 분석 기초 과정을 함께 공부합니다.",
+        "en": "[Example] Yes. New members take a data analysis basics course together in their first semester."
+      }
+    },
+    {
+      "q": {
+        "ko": "연구실 면담은 언제 하나요?",
+        "en": "When can I meet the lab?"
+      },
+      "a": {
+        "ko": "[예시] 연중 언제든 이메일로 요청하면 일정을 잡습니다.",
+        "en": "[Example] Any time of year. Email us and we will set a time."
+      }
+    },
+    {
+      "q": {
+        "ko": "학부생도 참여할 수 있나요?",
+        "en": "Can undergraduates join?"
+      },
+      "a": {
+        "ko": "[예시] 학기마다 학부연구생을 1–2명 모집합니다.",
+        "en": "[Example] We take one or two undergraduate research assistants each semester."
+      }
+    },
+    {
+      "q": {
+        "ko": "장학금이나 인건비가 있나요?",
+        "en": "Is funding available?"
+      },
+      "a": {
+        "ko": "[예시] 참여 프로젝트에 따라 연구비를 지원합니다. 자세한 내용은 면담에서 안내합니다.",
+        "en": "[Example] Funding depends on the project. We explain the details when we meet."
+      }
+    }
+  ],
+  "testimonial": {
+    "person": "researcher-b",
+    "text": {
+      "ko": "[예시] 질문을 세우는 단계부터 함께 고민해 주는 곳입니다. 처음엔 통계가 두려웠지만 지금은 직접 실험을 설계합니다.",
+      "en": "[Example] People here think through the question with you from day one. I was nervous about statistics at first; now I design my own experiments."
+    }
+  },
+  "ethics": {
+    "irb": "[예시] IRB 승인번호 0000-000",
+    "text": {
+      "ko": [
+        "사람이 참여하는 모든 연구는 기관생명윤리위원회(IRB)의 심의를 거칩니다.",
+        "설문과 실험 데이터는 분석과 공개 전에 개인을 알아볼 수 없도록 처리합니다.",
+        "참여자는 언제든 이유를 밝히지 않고 참여를 그만둘 수 있습니다."
+      ],
+      "en": [
+        "Every study with human participants is reviewed by the Institutional Review Board (IRB).",
+        "Survey and experiment data are de-identified before analysis and sharing.",
+        "Participants may withdraw at any time without giving a reason."
+      ]
+    }
+  },
+  "newsletter": {
+    "url": "",
+    "visible": false
+  },
+  "participation": {
+    "showHeaderCta": true
+  },
+  "featured": {
+    "project": "health-misinfo-trust"
+  },
+  "license": {
+    "ko": "콘텐츠 CC BY 4.0, 코드 MIT (연구소 승인 필요). 논문 원문은 각 출판사 정책을 따릅니다.",
+    "en": "Content CC BY 4.0, code MIT (pending lab approval). Published papers follow each publisher's policy."
+  },
+  "social": []
+}

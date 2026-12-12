@@ -1,0 +1,314 @@
+{
+  "$schema": "./schema/tools.schema.json",
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "health-text-corpus",
+      "kind": "dataset",
+      "name": {
+        "ko": "[예시] 건강 정보 게시물 말뭉치",
+        "en": "[Example] Health information post corpus"
+      },
+      "summary": {
+        "ko": "건강 관련 공개 게시물 2만 건에 정확성 표시를 붙인 데이터입니다.",
+        "en": "20,000 public health-related posts labelled for accuracy."
+      },
+      "description": {
+        "ko": [
+          "[예시] 개인정보 보호를 위해 이용 신청과 보안 서약이 필요합니다."
+        ],
+        "en": [
+          "[Example] Access requires an application and a data-use agreement."
+        ]
+      },
+      "version": "0.9.0",
+      "released": "2026-10",
+      "updated": null,
+      "license": "Data-use agreement",
+      "access": "restricted",
+      "doi": null,
+      "links": [
+        {
+          "kind": "docs",
+          "url": "https://example.org/docs/corpus"
+        }
+      ],
+      "maintainers": [
+        "researcher-b",
+        "researcher-f"
+      ],
+      "areas": [
+        "health"
+      ],
+      "publications": [],
+      "projects": [
+        "health-misinfo-trust"
+      ],
+      "tags": [
+        "health",
+        "text-analysis"
+      ],
+      "placeholder": true
+    },
+    {
+      "id": "correction-codebook",
+      "kind": "codebook",
+      "name": {
+        "ko": "[예시] 정정 메시지 코드북",
+        "en": "[Example] Correction message codebook"
+      },
+      "summary": {
+        "ko": "정정 메시지를 유형별로 분류하는 기준과 예시를 정리했습니다.",
+        "en": "Rules and examples for classifying correction messages."
+      },
+      "description": {
+        "ko": [
+          "[예시] 연구자 두 명이 독립적으로 코딩한 기준입니다."
+        ],
+        "en": [
+          "[Example] Built from two independent coders' rules."
+        ]
+      },
+      "version": "1.0.0",
+      "released": "2026-07-01",
+      "updated": null,
+      "license": "CC BY 4.0",
+      "access": "open",
+      "doi": "10.5555/example.102",
+      "links": [
+        {
+          "kind": "osf",
+          "url": "https://example.org/osf/codebook"
+        },
+        {
+          "kind": "download",
+          "url": "https://example.org/download/codebook.pdf"
+        }
+      ],
+      "maintainers": [
+        "researcher-e"
+      ],
+      "areas": [
+        "misinfo"
+      ],
+      "publications": [
+        "2026-prof-a-correction"
+      ],
+      "projects": [
+        "health-misinfo-trust"
+      ],
+      "tags": [
+        "misinformation"
+      ],
+      "placeholder": true
+    },
+    {
+      "id": "feed-collector",
+      "kind": "software",
+      "name": {
+        "ko": "[예시] 피드 수집 도구",
+        "en": "[Example] Feed collector"
+      },
+      "summary": {
+        "ko": "가상 계정의 피드를 정해진 시간마다 기록하는 파이썬 도구입니다.",
+        "en": "A Python tool that records test accounts' feeds on a schedule."
+      },
+      "description": {
+        "ko": [
+          "[예시] 수집한 게시물을 표 형식으로 저장합니다."
+        ],
+        "en": [
+          "[Example] Saves collected posts as tables."
+        ]
+      },
+      "version": "0.4.1",
+      "released": "2026-05",
+      "updated": null,
+      "license": "MIT",
+      "access": "open",
+      "doi": null,
+      "links": [
+        {
+          "kind": "github",
+          "url": "https://example.org/github/feed-collector"
+        },
+        {
+          "kind": "pypi",
+          "url": "https://example.org/pypi/feed-collector"
+        },
+        {
+          "kind": "docs",
+          "url": "https://example.org/docs/feed-collector"
+        }
+      ],
+      "maintainers": [
+        "researcher-a",
+        "researcher-f"
+      ],
+      "areas": [
+        "platforms",
+        "methods"
+      ],
+      "publications": [
+        "2026-researcher-a-feed"
+      ],
+      "projects": [
+        "feed-audit"
+      ],
+      "tags": [
+        "algorithm",
+        "social-media"
+      ],
+      "placeholder": true
+    },
+    {
+      "id": "chart-quiz",
+      "kind": "instrument",
+      "name": {
+        "ko": "[예시] 그래프 이해도 검사 문항",
+        "en": "[Example] Chart literacy test items"
+      },
+      "summary": {
+        "ko": "막대, 선, 지도, 산점도 그래프를 읽는 능력을 재는 20문항입니다.",
+        "en": "Twenty items measuring how well people read bar, line, map and scatter charts."
+      },
+      "description": {
+        "ko": [
+          "[예시] 문항별 정답률과 난이도 정보가 함께 있습니다."
+        ],
+        "en": [
+          "[Example] Includes accuracy and difficulty for each item."
+        ]
+      },
+      "version": "1.1.0",
+      "released": "2026-02-20",
+      "updated": null,
+      "license": "CC BY 4.0",
+      "access": "open",
+      "doi": "10.5555/example.104",
+      "links": [
+        {
+          "kind": "osf",
+          "url": "https://example.org/osf/chart-quiz"
+        }
+      ],
+      "maintainers": [
+        "researcher-d",
+        "researcher-g"
+      ],
+      "areas": [
+        "dataviz"
+      ],
+      "publications": [
+        "2026-researcher-d-chart"
+      ],
+      "projects": [
+        "chart-literacy"
+      ],
+      "tags": [
+        "literacy",
+        "visualization"
+      ],
+      "placeholder": true
+    },
+    {
+      "id": "local-news-dashboard",
+      "kind": "dashboard",
+      "name": {
+        "ko": "[예시] 지역 뉴스 지도",
+        "en": "[Example] Local news map"
+      },
+      "summary": {
+        "ko": "시·군·구별 지역 언론사 수를 지도로 보여 주는 대시보드입니다.",
+        "en": "A dashboard mapping local outlets by district."
+      },
+      "description": {
+        "ko": [
+          "[예시] 매년 한 번 갱신합니다."
+        ],
+        "en": [
+          "[Example] Updated once a year."
+        ]
+      },
+      "version": "1.0.0",
+      "released": "2025-06-25",
+      "updated": null,
+      "license": "CC BY 4.0",
+      "access": "open",
+      "doi": null,
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://example.org/local-news-map"
+        }
+      ],
+      "maintainers": [
+        "prof-b"
+      ],
+      "areas": [
+        "platforms"
+      ],
+      "publications": [
+        "2024-prof-b-map"
+      ],
+      "projects": [
+        "local-news-map"
+      ],
+      "tags": [
+        "local-news",
+        "open-data"
+      ],
+      "placeholder": true
+    },
+    {
+      "id": "media-panel-data",
+      "kind": "dataset",
+      "name": {
+        "ko": "[예시] 미디어 이용 패널 데이터",
+        "en": "[Example] Media-use panel data"
+      },
+      "summary": {
+        "ko": "3년 동안 5차례 조사한 미디어 이용 패널 응답 데이터입니다.",
+        "en": "Responses from a five-wave media-use panel over three years."
+      },
+      "description": {
+        "ko": [
+          "[예시] 연구 목적을 밝히면 제공합니다."
+        ],
+        "en": [
+          "[Example] Available for stated research purposes."
+        ]
+      },
+      "version": "2.0.0",
+      "released": "2025-01-15",
+      "updated": null,
+      "license": "CC BY-NC 4.0",
+      "access": "on-request",
+      "doi": "10.5555/example.101",
+      "links": [
+        {
+          "kind": "osf",
+          "url": "https://example.org/osf/panel"
+        }
+      ],
+      "maintainers": [
+        "researcher-c"
+      ],
+      "areas": [
+        "methods"
+      ],
+      "publications": [
+        "2025-researcher-c-panel",
+        "2024-researcher-c-weights"
+      ],
+      "projects": [
+        "survey-panel"
+      ],
+      "tags": [
+        "survey",
+        "open-data"
+      ],
+      "placeholder": true
+    }
+  ]
+}

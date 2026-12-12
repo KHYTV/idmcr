@@ -1,0 +1,6 @@
+# Replace the placeholder ids at repository setup (docs/LAUNCH.md).
+# Content manager reviews everything; director also approves structure files.
+*                                       @KHYTV
+/data/menu.json                         @KHYTV
+/data/site.json                         @KHYTV
+/.github/                               @KHYTV

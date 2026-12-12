@@ -1,0 +1,15 @@
+name: 메뉴 변경 제안 / Menu change
+description: 상단·하단 메뉴를 추가, 숨김, 이름 변경, 순서 변경하자고 제안합니다. 연구소장 승인이 필요합니다.
+title: "[메뉴] "
+labels: ["menu"]
+body:
+  - type: dropdown
+    id: change
+    attributes:
+      label: 변경 종류 / Change
+      options: ["추가 / add", "숨김 / hide", "이름 변경 / rename", "순서 변경 / reorder"]
+    validations: { required: true }
+  - type: textarea
+    id: details
+    attributes: { label: "내용 / Details", description: "메뉴 이름(한국어/영어), 연결할 페이지, 이유 / labels, target page, reason. 상단 메뉴 6개·하위 4개 제한이 있습니다." }
+    validations: { required: true }

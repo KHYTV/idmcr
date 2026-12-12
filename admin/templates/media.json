@@ -1,0 +1,37 @@
+{
+  "id": "<<필수: YYYY-MM-DD-영문-요약 / required: date-slug>>",
+  "category": "media",
+  "date": "<<필수: 보도일 YYYY-MM-DD / required: date>>",
+  "pinned": false,
+  "title": {
+    "ko": "<<필수: 기사 제목 (한국어) / required: headline (Korean)>>",
+    "en": "<<필수: 기사 제목 (영어) / required: headline (English)>>"
+  },
+  "summary": {
+    "ko": "<<필수: 한 문장 요약 (한국어) / required: summary (Korean)>>",
+    "en": "<<필수: 한 문장 요약 (영어) / required: summary (English)>>"
+  },
+  "body": {
+    "ko": [
+      "<<필수: 짧은 설명 / required: short note>>"
+    ],
+    "en": [
+      "<<필수: 짧은 설명 영어 / required: short note>>"
+    ]
+  },
+  "author": null,
+  "event": null,
+  "externalUrl": "<<필수: 기사 주소 https:// / required: article URL>>",
+  "outlet": {
+    "ko": "<<필수: 언론사 이름 (한국어) / required: outlet (Korean)>>",
+    "en": "<<필수: 언론사 이름 (영어) / required: outlet (English)>>"
+  },
+  "image": "",
+  "imageAlt": null,
+  "links": [],
+  "people": [],
+  "projects": [],
+  "publications": [],
+  "areas": [],
+  "placeholder": false
+}

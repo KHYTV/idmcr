@@ -1,0 +1,25 @@
+name: 연구 참여자 모집 등록 / Study recruitment
+description: 연구 참여자 모집 공고를 올립니다. IRB 승인 후에만 요청하세요.
+title: "[연구 참여] "
+labels: ["content", "study"]
+body:
+  - type: input
+    id: title
+    attributes: { label: "연구 이름 (한국어 / English) / Study title" }
+    validations: { required: true }
+  - type: input
+    id: irb
+    attributes: { label: "IRB 승인번호 / IRB number" }
+    validations: { required: true }
+  - type: input
+    id: dates
+    attributes: { label: "모집 기간 / Recruitment period (YYYY-MM-DD ~ YYYY-MM-DD)" }
+    validations: { required: true }
+  - type: textarea
+    id: details
+    attributes: { label: "대상, 소요 시간, 보상 / Who, time, compensation" }
+    validations: { required: true }
+  - type: input
+    id: url
+    attributes: { label: "외부 설문 주소 / External survey URL" }
+    validations: { required: true }

@@ -1,0 +1,41 @@
+{
+  "id": "<<필수: study-영문-요약 / required: study id>>",
+  "kind": "study",
+  "open": true,
+  "opens": "<<필수: YYYY-MM-DD 또는 null / required: date or null>>",
+  "closes": "<<필수: 마감일 YYYY-MM-DD / required: closing date>>",
+  "title": {
+    "ko": "<<필수: 연구 이름 (한국어) / required: study title (Korean)>>",
+    "en": "<<필수: 연구 이름 (영어) / required: study title (English)>>"
+  },
+  "summary": {
+    "ko": "<<필수: 무엇을 하는지 한 문장 (한국어) / required: one sentence (Korean)>>",
+    "en": "<<필수: 무엇을 하는지 한 문장 (영어) / required: one sentence (English)>>"
+  },
+  "details": {
+    "ko": [
+      "<<필수: 상세 / required: details>>"
+    ],
+    "en": [
+      "<<필수: 상세 영어 / required: details>>"
+    ]
+  },
+  "contactEmail": "<<필수: 문의 이메일 / required: contact email>>",
+  "applyUrl": "",
+  "positionType": null,
+  "audience": {
+    "ko": "<<필수: 참여 대상 (한국어) / required: who can take part (Korean)>>",
+    "en": "<<필수: 참여 대상 (영어) / required: who can take part (English)>>"
+  },
+  "duration": {
+    "ko": "<<필수: 소요 시간 (한국어) / required: time needed (Korean)>>",
+    "en": "<<필수: 소요 시간 (영어) / required: time needed (English)>>"
+  },
+  "reward": {
+    "ko": "<<선택: 보상 (한국어) / optional: compensation (Korean)>>",
+    "en": "<<선택: 보상 (영어) / optional: compensation (English)>>"
+  },
+  "irb": "<<필수: IRB 승인번호 / required: IRB number>>",
+  "url": "<<필수: 외부 설문 주소 https:// / required: external survey URL>>",
+  "placeholder": false
+}

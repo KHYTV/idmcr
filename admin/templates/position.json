@@ -1,0 +1,35 @@
+{
+  "id": "<<필수: pos-영문-요약 / required: position id>>",
+  "kind": "position",
+  "open": true,
+  "opens": null,
+  "closes": "<<필수: 마감일 YYYY-MM-DD (상시면 null) / required: closing date or null>>",
+  "title": {
+    "ko": "<<필수: 모집 제목 (한국어) / required: title (Korean)>>",
+    "en": "<<필수: 모집 제목 (영어) / required: title (English)>>"
+  },
+  "summary": {
+    "ko": "<<필수: 한 문장 요약 (한국어) / required: summary (Korean)>>",
+    "en": "<<필수: 한 문장 요약 (영어) / required: summary (English)>>"
+  },
+  "details": {
+    "ko": [
+      "<<필수: 상세 / required: details>>"
+    ],
+    "en": [
+      "<<필수: 상세 영어 / required: details>>"
+    ]
+  },
+  "contactEmail": "<<필수: 지원 이메일 / required: apply email>>",
+  "applyUrl": "",
+  "positionType": {
+    "ko": "<<필수: 모집 유형, 예: 석사과정 (한국어) / required: position type (Korean)>>",
+    "en": "<<필수: 모집 유형, 예: 석사과정 (영어) / required: position type (English)>>"
+  },
+  "audience": null,
+  "duration": null,
+  "reward": null,
+  "irb": null,
+  "url": "",
+  "placeholder": false
+}

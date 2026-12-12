@@ -1,0 +1,9 @@
+{
+  "id": "<<필수: 영문 소문자-하이픈 id (중복 금지) / required: unique kebab-case id>>",
+  "label": {
+    "ko": "<<필수: 메뉴 이름 / required: Korean label>>",
+    "en": "<<필수: 영문 메뉴 이름 (문장형 대소문자) / required: English label, sentence case>>"
+  },
+  "href": "<<필수: 예: research.html#areas (/ 로 시작 금지) / required: relative link>>",
+  "visible": true
+}

@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "site.schema.json",
+  "title": "site.json (editor aid)",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "placeholderMode",
+    "baseUrl",
+    "updated",
+    "name",
+    "tagline",
+    "mission",
+    "email"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "placeholderMode": {
+      "type": "boolean"
+    },
+    "name": {
+      "type": "object",
+      "required": [
+        "ko",
+        "en"
+      ],
+      "properties": {
+        "ko": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string"
+        }
+      }
+    },
+    "tagline": {
+      "type": "object",
+      "required": [
+        "ko",
+        "en"
+      ],
+      "properties": {
+        "ko": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string"
+        }
+      }
+    },
+    "mission": {
+      "type": "object",
+      "required": [
+        "ko",
+        "en"
+      ],
+      "properties": {
+        "ko": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string"
+        }
+      }
+    },
+    "email": {
+      "type": "string"
+    }
+  }
+}

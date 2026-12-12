@@ -1,0 +1,439 @@
+{
+  "$schema": "./schema/menu.schema.json",
+  "schemaVersion": 1,
+  "header": [
+    {
+      "id": "about",
+      "label": {
+        "ko": "소개",
+        "en": "About"
+      },
+      "href": "about.html",
+      "visible": true,
+      "children": [
+        {
+          "id": "about-overview",
+          "label": {
+            "ko": "연구소 개요",
+            "en": "Overview"
+          },
+          "href": "about.html#overview",
+          "visible": true
+        },
+        {
+          "id": "about-mission",
+          "label": {
+            "ko": "비전과 미션",
+            "en": "Mission"
+          },
+          "href": "about.html#mission",
+          "visible": true
+        },
+        {
+          "id": "about-director",
+          "label": {
+            "ko": "연구소장 인사말",
+            "en": "Director's message"
+          },
+          "href": "about.html#director",
+          "visible": true
+        },
+        {
+          "id": "about-contact",
+          "label": {
+            "ko": "오시는 길",
+            "en": "Location & contact"
+          },
+          "href": "about.html#contact",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "label": {
+        "ko": "연구",
+        "en": "Research"
+      },
+      "href": "research.html",
+      "visible": true,
+      "children": [
+        {
+          "id": "research-projects",
+          "label": {
+            "ko": "프로젝트",
+            "en": "Projects"
+          },
+          "href": "research.html#projects",
+          "visible": true
+        },
+        {
+          "id": "research-areas",
+          "label": {
+            "ko": "연구 분야",
+            "en": "Research areas"
+          },
+          "href": "research.html#areas",
+          "visible": true
+        },
+        {
+          "id": "research-data-tools",
+          "label": {
+            "ko": "데이터·도구",
+            "en": "Data & tools"
+          },
+          "href": "data-tools.html",
+          "visible": true
+        },
+        {
+          "id": "research-open-science",
+          "label": {
+            "ko": "열린 과학",
+            "en": "Open science"
+          },
+          "href": "data-tools.html#open-science",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "label": {
+        "ko": "구성원",
+        "en": "People"
+      },
+      "href": "people.html",
+      "visible": true,
+      "children": [
+        {
+          "id": "people-team",
+          "label": {
+            "ko": "연구진",
+            "en": "Team"
+          },
+          "href": "people.html#team",
+          "visible": true
+        },
+        {
+          "id": "people-alumni",
+          "label": {
+            "ko": "졸업생",
+            "en": "Alumni"
+          },
+          "href": "people.html#alumni",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "publications",
+      "label": {
+        "ko": "연구 성과",
+        "en": "Publications"
+      },
+      "href": "publications.html",
+      "visible": true,
+      "children": [
+        {
+          "id": "pub-journal",
+          "label": {
+            "ko": "학술지 논문",
+            "en": "Journal articles"
+          },
+          "href": "publications.html?type=journal",
+          "visible": true
+        },
+        {
+          "id": "pub-conference",
+          "label": {
+            "ko": "학술대회 발표",
+            "en": "Conference papers"
+          },
+          "href": "publications.html?type=conference",
+          "visible": true
+        },
+        {
+          "id": "pub-report",
+          "label": {
+            "ko": "보고서",
+            "en": "Reports"
+          },
+          "href": "publications.html?type=report",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "news",
+      "label": {
+        "ko": "소식",
+        "en": "News"
+      },
+      "href": "news.html",
+      "visible": true,
+      "children": [
+        {
+          "id": "news-news",
+          "label": {
+            "ko": "연구소 소식",
+            "en": "Lab news"
+          },
+          "href": "news.html?category=news",
+          "visible": true
+        },
+        {
+          "id": "news-event",
+          "label": {
+            "ko": "행사",
+            "en": "Events"
+          },
+          "href": "news.html?category=event",
+          "visible": true
+        },
+        {
+          "id": "news-media",
+          "label": {
+            "ko": "언론 보도",
+            "en": "In the media"
+          },
+          "href": "news.html?category=media",
+          "visible": true
+        },
+        {
+          "id": "news-award",
+          "label": {
+            "ko": "수상",
+            "en": "Awards"
+          },
+          "href": "news.html?category=award",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "join",
+      "label": {
+        "ko": "참여",
+        "en": "Get involved"
+      },
+      "href": "join.html",
+      "visible": true,
+      "children": [
+        {
+          "id": "join-students",
+          "label": {
+            "ko": "대학원 진학",
+            "en": "Prospective students"
+          },
+          "href": "join.html#students",
+          "visible": true
+        },
+        {
+          "id": "join-positions",
+          "label": {
+            "ko": "연구원 모집",
+            "en": "Open positions"
+          },
+          "href": "join.html#positions",
+          "visible": true
+        },
+        {
+          "id": "join-participate",
+          "label": {
+            "ko": "연구 참여",
+            "en": "Join a study"
+          },
+          "href": "join.html#participate",
+          "visible": true
+        },
+        {
+          "id": "join-collaborate",
+          "label": {
+            "ko": "협력 문의",
+            "en": "Collaborate"
+          },
+          "href": "join.html#collaborate",
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "id": "cta-participate",
+    "label": {
+      "ko": "연구 참여하기",
+      "en": "Join a study"
+    },
+    "href": "join.html#participate",
+    "visible": true
+  },
+  "footer": [
+    {
+      "id": "foot-lab",
+      "heading": {
+        "ko": "연구소",
+        "en": "The lab"
+      },
+      "links": [
+        {
+          "id": "foot-overview",
+          "label": {
+            "ko": "연구소 개요",
+            "en": "Overview"
+          },
+          "href": "about.html#overview",
+          "visible": true
+        },
+        {
+          "id": "foot-people",
+          "label": {
+            "ko": "구성원",
+            "en": "People"
+          },
+          "href": "people.html",
+          "visible": true
+        },
+        {
+          "id": "foot-ethics",
+          "label": {
+            "ko": "연구 윤리",
+            "en": "Research ethics"
+          },
+          "href": "about.html#ethics",
+          "visible": true
+        },
+        {
+          "id": "foot-contact",
+          "label": {
+            "ko": "오시는 길",
+            "en": "Location & contact"
+          },
+          "href": "about.html#contact",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "foot-work",
+      "heading": {
+        "ko": "연구",
+        "en": "Our work"
+      },
+      "links": [
+        {
+          "id": "foot-projects",
+          "label": {
+            "ko": "프로젝트",
+            "en": "Projects"
+          },
+          "href": "research.html#projects",
+          "visible": true
+        },
+        {
+          "id": "foot-publications",
+          "label": {
+            "ko": "연구 성과",
+            "en": "Publications"
+          },
+          "href": "publications.html",
+          "visible": true
+        },
+        {
+          "id": "foot-data-tools",
+          "label": {
+            "ko": "데이터·도구",
+            "en": "Data & tools"
+          },
+          "href": "data-tools.html",
+          "visible": true
+        },
+        {
+          "id": "foot-news",
+          "label": {
+            "ko": "소식",
+            "en": "News"
+          },
+          "href": "news.html",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "foot-join",
+      "heading": {
+        "ko": "함께하기",
+        "en": "Get involved"
+      },
+      "links": [
+        {
+          "id": "foot-positions",
+          "label": {
+            "ko": "연구원 모집",
+            "en": "Open positions"
+          },
+          "href": "join.html#positions",
+          "visible": true
+        },
+        {
+          "id": "foot-participate",
+          "label": {
+            "ko": "연구 참여",
+            "en": "Join a study"
+          },
+          "href": "join.html#participate",
+          "visible": true
+        },
+        {
+          "id": "foot-collaborate",
+          "label": {
+            "ko": "협력 문의",
+            "en": "Collaborate"
+          },
+          "href": "join.html#collaborate",
+          "visible": true
+        },
+        {
+          "id": "foot-newsletter",
+          "label": {
+            "ko": "소식 받기",
+            "en": "Stay updated"
+          },
+          "href": "join.html#newsletter",
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "utility": [
+    {
+      "id": "util-privacy",
+      "label": {
+        "ko": "개인정보 처리 안내",
+        "en": "Privacy"
+      },
+      "href": "privacy.html",
+      "external": false,
+      "visible": true
+    },
+    {
+      "id": "util-accessibility",
+      "label": {
+        "ko": "웹 접근성",
+        "en": "Accessibility"
+      },
+      "href": "accessibility.html",
+      "external": false,
+      "visible": true
+    },
+    {
+      "id": "util-github",
+      "label": {
+        "ko": "GitHub",
+        "en": "GitHub"
+      },
+      "href": "https://github.com/OWNER/REPO",
+      "external": true,
+      "visible": false
+    }
+  ]
+}

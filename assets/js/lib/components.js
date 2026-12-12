@@ -1,0 +1,247 @@
+// Shared UI components: badges, chips, cards, states, disclosures (BLUEPRINT §3.4)
+import { h, lt, icon, link, externalLink, announce, clear } from './dom.js';
+import { t, tr, formatDate, parseDate, today, getLang } from './i18n.js';
+import { dataUrl, resolve } from './data.js';
+import { projectHref, newsHref, personHref } from './url.js';
+import { NEW_BADGE_DAYS } from './config.js';
+import { toolApa, toolBibtex } from './cite.js';
+
+/* ---------- badges ---------- */
+export const exampleBadge = (item) => (item && item.placeholder ? h('span', { class: 'badge badge--example' }, t('badge.example')) : null);
+export const badge = (cls, text) => h('span', { class: 'badge badge--' + cls }, text);
+
+export function isNew(date) {
+  const d = parseDate(date);
+  if (!d) return false;
+  const diff = (today() - d) / 86400000;
+  return diff >= 0 && diff <= NEW_BADGE_DAYS;
+}
+
+const STATUS_GLYPH = { active: '●', planned: '○', completed: '✓' };
+export function statusPill(status) {
+  return h('span', { class: 'status-pill status-pill--' + status },
+    h('span', { class: 'status-pill__glyph', 'aria-hidden': 'true' }, STATUS_GLYPH[status] || ''), t('status.' + status));
+}
+
+export function areaMarker(area) {
+  if (!area) return null;
+  return lt('span', { class: 'area-marker', 'data-area': area.color }, area.name);
+}
+
+const ACCESS_ICON = { open: 'unlock', 'on-request': 'mail', restricted: 'lock' };
+export function accessChip(access) {
+  return h('span', { class: 'access' }, icon(ACCESS_ICON[access] || 'lock'), t('tool.access.' + access));
+}
+
+export function avatar(person, areasById, cls = '') {
+  const area = areasById && person.areas && areasById.get(person.areas[0]);
+  return h('span', { class: ('avatar ' + cls).trim(), 'data-initial': person.initials || '', 'data-area': area ? area.color : null, 'aria-hidden': 'true' });
+}
+
+export function timeEl(date, style = 'short', cls = 'mono') {
+  return h('time', { datetime: String(date).split('T')[0], class: cls }, formatDate(date, style));
+}
+
+/* ---------- layout bits ---------- */
+export function sectionHead(title, more, level = 'h2', id = null) {
+  return h('div', { class: 'section-head' }, h(level, { id }, title), more ? h('a', { class: 'btn btn--ghost', href: more.href }, more.label || t('common.more')) : null);
+}
+
+export function disclosure(summary, body, { open = false, cls = '', id = null } = {}) {
+  return h('details', { class: ('disclosure ' + cls).trim(), open, id }, h('summary', null, summary), h('div', { class: 'disclosure__body' }, body));
+}
+
+/* ---------- states ---------- */
+export function skeleton(rows = 3) {
+  return h('div', { class: 'skeleton', 'aria-hidden': 'true' }, Array.from({ length: rows }, () => h('div', { class: 'skeleton__row' })));
+}
+export function showLoading(root) { clear(root).append(h('p', { class: 'visually-hidden' }, t('state.loading')), skeleton()); }
+
+export function emptyState(text, action) {
+  return h('div', { class: 'empty-state' }, h('p', null, text), action || null);
+}
+
+export function errorState(err, retry) {
+  const file = err && err.file ? err.file : null;
+  return h('div', { class: 'error-state', role: 'alert' },
+    h('p', null, h('strong', null, t('state.error'))),
+    h('div', { class: 'btn-row' },
+      h('button', { type: 'button', class: 'btn btn--secondary', on: { click: retry } }, t('state.retry')),
+      file ? h('a', { class: 'btn btn--ghost', href: dataUrl(file) }, t('state.rawData')) : null));
+}
+
+/** Standard page bootstrap: skeleton → data → render, with error + retry. */
+export async function withData(root, names, loader, build) {
+  const y = scrollY; // keep scroll position across re-renders (language toggle, filters)
+  const minH = root.offsetHeight;
+  if (y > 0) root.style.setProperty('min-height', minH + 'px');
+  showLoading(root);
+  try {
+    const d = await loader(...names);
+    clear(root);
+    await build(d);
+    root.style.removeProperty('min-height');
+    if (y > 0 && Math.abs(scrollY - y) > 1) scrollTo(0, y);
+  } catch (err) {
+    console.error(err);
+    clear(root).append(errorState(err, () => withData(root, names, loader, build)));
+  }
+}
+
+export function notFound(root, backHref, backLabel) {
+  clear(root).append(h('div', { class: 'container section' }, emptyState(t('state.notFound') + '. ' + t('state.notFoundText'), h('a', { class: 'btn btn--secondary', href: backHref }, backLabel))));
+  let m = document.querySelector('meta[name="robots"]');
+  if (!m) { m = h('meta', { name: 'robots', content: 'noindex' }); document.head.append(m); }
+  m.setAttribute('content', 'noindex');
+}
+
+export function setMetaDescription(text) {
+  const m = document.querySelector('meta[name="description"]');
+  if (m && text) m.setAttribute('content', text.slice(0, 150));
+}
+
+/* ---------- chips / filters ---------- */
+/**
+ * options: [{ value, label, count, area }]  selected: Set
+ * Zero-count options are hidden unless selected (D15).
+ */
+export function chipGroup({ legend, key, options, selected, onToggle }) {
+  const fs = h('fieldset', null, h('legend', null, legend));
+  const row = h('div', { class: 'chips' });
+  for (const o of options) {
+    const on = selected.has(o.value);
+    if (!on && o.count === 0) continue;
+    row.append(h('button', {
+      type: 'button', class: 'chip', 'aria-pressed': String(on), 'data-area': o.area || null,
+      'data-focus-key': key + ':' + o.value, on: { click: () => onToggle(o.value) }
+    }, h('span', null, o.label), o.count !== undefined ? h('span', { class: 'chip__count' }, '(' + o.count + ')') : null));
+  }
+  fs.append(row);
+  return fs;
+}
+
+export function searchBox({ value, placeholder, onInput, key = 'q' }) {
+  const id = 'search-' + key;
+  return h('div', { class: 'field' },
+    h('label', { for: id }, t('filter.search')),
+    h('div', { class: 'search' }, icon('search'),
+      h('input', { type: 'search', id, class: 'search__input', value: value || '', placeholder, autocomplete: 'off', 'data-focus-key': 'search:' + key, on: { input: (e) => onInput(e.target.value) } })));
+}
+
+export function selectBox({ id, label, value, options, onChange }) {
+  const sel = h('select', { id, class: 'select', 'data-focus-key': 'select:' + id, on: { change: (e) => onChange(e.target.value) } },
+    options.map((o) => h('option', { value: o.value, selected: o.value === value }, o.label)));
+  return h('div', { class: 'field' }, h('label', { for: id }, label), sel);
+}
+
+export function token(label, onRemove) {
+  return h('button', { type: 'button', class: 'token', 'aria-label': t('a11y.remove', { label }), on: { click: onRemove } }, label, icon('close'));
+}
+
+export function resultCount(n, total) {
+  return h('p', { class: 'result-count' }, n === total ? t('filter.countAll', { n: total }) : t('filter.count', { n, total }));
+}
+
+/* ---------- copy ---------- */
+export function copyButton(getText, label = t('cite.copy')) {
+  const btn = h('button', { type: 'button', class: 'btn btn--secondary btn--sm copy-btn' }, icon('copy'), h('span', null, label));
+  btn.addEventListener('click', async () => {
+    try {
+      try { await navigator.clipboard.writeText(getText()); } catch (e) {
+        // Fallback for browsers/contexts without the async Clipboard API
+        const ta = h('textarea', { readonly: '', class: 'visually-hidden' });
+        ta.value = getText(); document.body.append(ta); ta.select();
+        const ok = document.execCommand('copy'); ta.remove(); btn.focus();
+        if (!ok) throw e;
+      }
+      btn.querySelector('span').textContent = t('cite.copied');
+      announce(t('cite.copied'));
+      setTimeout(() => { btn.querySelector('span').textContent = label; }, 2000);
+    } catch (e) { announce(t('cite.copyFailed')); }
+  });
+  return btn;
+}
+
+export function citeBlock(apaText, bibText) {
+  return h('div', { class: 'cite-block' },
+    h('h4', null, t('cite.apa')), h('p', null, apaText), copyButton(() => apaText, t('cite.copyApa')),
+    h('h4', null, t('cite.bibtex')), h('pre', null, bibText), copyButton(() => bibText, t('cite.copyBib')));
+}
+
+/* ---------- cards ---------- */
+export function thumb(area) {
+  return h('div', { class: 'thumb', 'data-area': area ? area.color : null, 'aria-hidden': 'true' },
+    h('div', { class: 'thumb__bars' }, h('span'), h('span'), h('span')));
+}
+
+export function newsCard(n, D, level = 'h3') {
+  const area = n.areas && n.areas.length && D.areasById ? D.areasById.get(n.areas[0]) : null;
+  const ext = n.category === 'media' && n.externalUrl;
+  const titleLink = ext
+    ? externalLink(n.externalUrl, tr(n.title), { class: 'card__link' })
+    : lt('a', { class: 'card__link', href: newsHref(n.id) }, n.title);
+  return h('article', { class: 'card card--news' },
+    thumb(area),
+    h('div', { class: 'card__meta' }, h('span', { class: 'label label-caps' }, t('news.category.' + n.category)), timeEl(n.date), exampleBadge(n), isNew(n.date) ? badge('new', t('badge.new')) : null),
+    h(level, { class: 'card__title' }, titleLink),
+    ext && n.outlet ? lt('p', { class: 'small muted' }, n.outlet) : null,
+    lt('p', { class: 'card__text card__clamp' }, n.summary));
+}
+
+export function projectCard(p, D, level = 'h3') {
+  const areas = resolve(p.areas, D.areasById, 'area');
+  const team = resolve([...(p.lead || []), ...(p.members || [])], D.peopleById, 'person');
+  const uniq = [...new Map(team.map((x) => [x.id, x])).values()];
+  const pubs = new Set([...(p.publications || []), ...(D.publications || []).filter((x) => (x.projects || []).includes(p.id)).map((x) => x.id)]);
+  const tools = new Set([...(p.tools || []), ...(D.tools || []).filter((x) => (x.projects || []).includes(p.id)).map((x) => x.id)]);
+  const period = formatDate(p.start) + ' – ' + (p.end ? formatDate(p.end) : t('common.present'));
+  return h('article', { class: 'card card--project project-card', 'data-area': areas[0] ? areas[0].color : null },
+    h('div', { class: 'badge-row' }, areas.map(areaMarker), statusPill(p.status), exampleBadge(p)),
+    h(level, { class: 'card__title' }, lt('a', { class: 'card__link', href: projectHref(p.id) }, p.title)),
+    lt('p', { class: 'card__text' }, p.summary),
+    p.question ? h('p', { class: 'question' }, h('strong', null, t('common.question') + ': '), tr(p.question)) : null,
+    h('div', { class: 'card__meta card__foot' },
+      h('span', { class: 'mono xs' }, period),
+      uniq.length ? h('span', { class: 'avatar-stack' }, uniq.slice(0, 4).map((x) => avatar(x, D.areasById, 'avatar--xs')), uniq.length > 4 ? h('span', { class: 'more' }, '+' + (uniq.length - 4)) : null) : null,
+      h('span', { class: 'xs' }, t('common.outputs', { p: pubs.size, t: tools.size }))));
+}
+
+const LINK_ICON = { github: 'github', docs: 'document', download: 'data', website: 'external' };
+export function toolCard(tool, D, level = 'h3') {
+  const pubs = resolve(tool.publications, D.publicationsById || new Map(), 'publication');
+  const maint = resolve(tool.maintainers, D.peopleById, 'person');
+  const links = (tool.links || []).filter((l) => l.url);
+  const lang = getLang();
+  return h('article', { class: 'card card--tool', id: 'tool-' + tool.id },
+    h('div', { class: 'card__meta' }, h('span', { class: 'label label-caps' }, t('tool.kind.' + tool.kind)), accessChip(tool.access), exampleBadge(tool)),
+    lt(level, { class: 'card__title' }, tool.name),
+    lt('p', { class: 'card__text' }, tool.summary),
+    h('p', { class: 'mono-meta muted' }, `v${tool.version} · ${t('common.released')} ${formatDate(tool.released)} · ${tool.license}`),
+    links.length || tool.doi
+      ? h('div', { class: 'card__links' }, links.map((l) => link(l.url, t('link.' + l.kind))), tool.doi ? externalLink('https://doi.org/' + tool.doi, 'DOI') : null)
+      : h('p', { class: 'xs muted' }, t('dt.noLinks')),
+    maint.length ? h('p', { class: 'small' }, h('span', { class: 'label' }, t('common.maintainers') + ': '), maint.map((m, i) => [i ? ', ' : '', h('a', { href: personHref(m.id), class: 'raise' }, tr(m.name))])) : null,
+    pubs.length ? h('p', { class: 'small' }, h('span', { class: 'label' }, t('common.relatedPubs') + ': '), pubs.map((p, i) => [i ? ' · ' : '', lt('a', { href: 'publications.html#pub-' + p.id, class: 'raise' }, p.title)])) : null,
+    disclosure(t('cite.howto'), citeBlock(toolApa(tool, D.peopleById, lang), toolBibtex(tool, D.peopleById))));
+}
+
+export function pathCard(iconName, title, text, href) {
+  return h('article', { class: 'card card--path' }, icon(iconName),
+    h('h3', { class: 'card__title' }, h('a', { class: 'card__link', href }, title)),
+    h('p', { class: 'card__text small muted' }, text), h('span', { class: 'arrow', 'aria-hidden': 'true' }, '→'));
+}
+
+export function personName(person) { return tr(person.name); }
+
+/** Authors list: lab members bold + linked. */
+export function authorList(authors, peopleById) {
+  return (authors || []).map((a, i) => {
+    const sep = i ? ', ' : '';
+    if (a.person) {
+      const p = peopleById.get(a.person);
+      if (p) return [sep, h('a', { href: personHref(p.id) }, tr(p.name))];
+      return [sep, a.person];
+    }
+    return [sep, a.name];
+  });
+}

@@ -1,0 +1,40 @@
+{
+  "id": "<<필수: 영문 소문자-하이픈 id / required: kebab-case id>>",
+  "kind": "<<필수: dataset|software|dashboard|codebook|instrument / required: kind>>",
+  "name": {
+    "ko": "<<필수: 이름 (한국어) / required: name (Korean)>>",
+    "en": "<<필수: 이름 (영어) / required: name (English)>>"
+  },
+  "summary": {
+    "ko": "<<필수: 한두 문장 설명 (한국어) / required: summary (Korean)>>",
+    "en": "<<필수: 한두 문장 설명 (영어) / required: summary (English)>>"
+  },
+  "description": {
+    "ko": [
+      "<<필수: 상세 / required: details>>"
+    ],
+    "en": [
+      "<<필수: 상세 영어 / required: details>>"
+    ]
+  },
+  "version": "<<필수: 1.0.0 형식 / required: semver>>",
+  "released": "<<필수: YYYY-MM-DD 또는 YYYY-MM / required: release date>>",
+  "updated": null,
+  "license": "<<필수: 예: CC BY 4.0, MIT / required: license>>",
+  "access": "<<필수: open|on-request|restricted / required: access>>",
+  "doi": null,
+  "links": [
+    {
+      "kind": "github",
+      "url": "<<선택: https:// 주소 / optional: URL>>"
+    }
+  ],
+  "maintainers": [
+    "<<필수: 담당 people id / required: maintainer id>>"
+  ],
+  "areas": [],
+  "publications": [],
+  "projects": [],
+  "tags": [],
+  "placeholder": false
+}

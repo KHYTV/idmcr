@@ -1,0 +1,477 @@
+{
+  "$schema": "./schema/news.schema.json",
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "2026-12-05-winter-symposium",
+      "category": "event",
+      "date": "2026-12-05",
+      "pinned": true,
+      "title": {
+        "ko": "[예시] 겨울 심포지엄: 데이터를 쉽게 전하는 법",
+        "en": "[Example] Winter symposium: communicating data clearly"
+      },
+      "summary": {
+        "ko": "연구소의 올해 연구 결과를 시민과 함께 나누는 자리입니다. 누구나 참석할 수 있습니다.",
+        "en": "We share this year's findings with the public. Everyone is welcome."
+      },
+      "body": {
+        "ko": [
+          "[예시] 세 개의 발표와 질의응답으로 진행합니다.",
+          "온라인으로도 참여할 수 있으며, 자료는 행사 후 공개합니다."
+        ],
+        "en": [
+          "[Example] Three short talks followed by questions.",
+          "You can also join online. Slides will be shared after the event."
+        ]
+      },
+      "author": "researcher-f",
+      "event": {
+        "start": "2027-01-22T14:00",
+        "end": "2027-01-22T17:00",
+        "location": {
+          "ko": "[예시] ○○대학교 ○○관 101호",
+          "en": "[Example] Room 101, ○○ Hall, ○○ University"
+        },
+        "online": true,
+        "registerUrl": "https://example.org/register/symposium"
+      },
+      "externalUrl": "",
+      "outlet": null,
+      "image": "",
+      "imageAlt": null,
+      "links": [],
+      "people": [
+        "prof-a",
+        "prof-b",
+        "researcher-a"
+      ],
+      "projects": [],
+      "publications": [],
+      "areas": [
+        "dataviz",
+        "health"
+      ],
+      "placeholder": true
+    },
+    {
+      "id": "2026-11-20-paper-published",
+      "category": "news",
+      "date": "2026-11-20",
+      "pinned": false,
+      "title": {
+        "ko": "[예시] 건강 정보 정정 연구 논문 게재",
+        "en": "[Example] Health correction study published"
+      },
+      "summary": {
+        "ko": "정정 메시지가 신뢰 회복에 미치는 영향을 다룬 논문이 학술지에 실렸습니다.",
+        "en": "Our paper on how corrections restore trust has been published."
+      },
+      "body": {
+        "ko": [
+          "[예시] 응답자 1,200명을 대상으로 한 사전등록 실험의 결과입니다.",
+          "데이터와 분석 코드를 함께 공개했습니다."
+        ],
+        "en": [
+          "[Example] Results from a preregistered experiment with 1,200 respondents.",
+          "Data and analysis code are available."
+        ]
+      },
+      "author": "prof-a",
+      "event": null,
+      "externalUrl": "",
+      "outlet": null,
+      "image": "",
+      "imageAlt": null,
+      "links": [],
+      "people": [
+        "prof-a",
+        "researcher-b"
+      ],
+      "projects": [
+        "health-misinfo-trust"
+      ],
+      "publications": [
+        "2026-prof-a-correction"
+      ],
+      "areas": [
+        "health"
+      ],
+      "placeholder": true
+    },
+    {
+      "id": "2026-11-02-media-correction",
+      "category": "media",
+      "date": "2026-11-02",
+      "pinned": false,
+      "title": {
+        "ko": "[예시] 일간지, 정정 메시지 연구 소개",
+        "en": "[Example] Daily newspaper covers correction study"
+      },
+      "summary": {
+        "ko": "정정 메시지 연구 결과가 일간지 과학면에 소개되었습니다.",
+        "en": "A daily paper's science section featured our correction study."
+      },
+      "body": {
+        "ko": [
+          "[예시] 외부 기사로 연결됩니다."
+        ],
+        "en": [
+          "[Example] Links to an external article."
+        ]
+      },
+      "author": null,
+      "event": null,
+      "externalUrl": "https://example.org/press/correction",
+      "outlet": {
+        "ko": "[예시] OO일보",
+        "en": "[Example] OO Daily"
+      },
+      "image": "",
+      "imageAlt": null,
+      "links": [],
+      "people": [
+        "prof-a"
+      ],
+      "projects": [
+        "health-misinfo-trust"
+      ],
+      "publications": [],
+      "areas": [
+        "health"
+      ],
+      "placeholder": true
+    },
+    {
+      "id": "2026-10-15-best-paper",
+      "category": "award",
+      "date": "2026-10-15",
+      "pinned": false,
+      "title": {
+        "ko": "[예시] 연구원 D, 학술대회 우수 논문상 수상",
+        "en": "[Example] Researcher D wins best paper award"
+      },
+      "summary": {
+        "ko": "그래프 이해도 연구로 학술대회 우수 논문상을 받았습니다.",
+        "en": "The chart literacy study received a best paper award."
+      },
+      "body": {
+        "ko": [
+          "[예시] 시민 데이터 문해력 연구의 의미를 인정받았습니다."
+        ],
+        "en": [
+          "[Example] Recognised for its contribution to public data literacy."
+        ]
+      },
+      "author": "prof-b",
+      "event": null,
+      "externalUrl": "",
+      "outlet": null,
+      "image": "",
+      "imageAlt": null,
+      "links": [],
+      "people": [
+        "researcher-d"
+      ],
+      "projects": [
+        "chart-literacy"
+      ],
+      "publications": [
+        "2026-researcher-d-chart"
+      ],
+      "areas": [
+        "dataviz"
+      ],
+      "placeholder": true
+    },
+    {
+      "id": "2026-09-01-new-members",
+      "category": "news",
+      "date": "2026-09-01",
+      "pinned": false,
+      "title": {
+        "ko": "[예시] 새 구성원을 환영합니다",
+        "en": "[Example] Welcome to our new members"
+      },
+      "summary": {
+        "ko": "가을 학기에 새 구성원이 합류했습니다.",
+        "en": "New members joined us this autumn."
+      },
+      "body": {
+        "ko": [
+          "[예시] 학부연구생 1명과 협력연구자 1명이 함께합니다."
+        ],
+        "en": [
+          "[Example] One undergraduate RA and one collaborator joined the lab."
+        ]
+      },
+      "author": "researcher-f",
+      "event": null,
+      "externalUrl": "",
+      "outlet": null,
+      "image": "",
+      "imageAlt": null,
+      "links": [],
+      "people": [
+        "researcher-g",
+        "prof-c"
+      ],
+      "projects": [],
+      "publications": [],
+      "areas": [],
+      "placeholder": true
+    },
+    {
+      "id": "2026-06-20-conference-talk",
+      "category": "news",
+      "date": "2026-06-20",
+      "pinned": false,
+      "title": {
+        "ko": "[예시] 뉴스 피드 감사 연구 학술대회 발표",
+        "en": "[Example] Feed audit study presented at conference"
+      },
+      "summary": {
+        "ko": "연구원 A가 가상 계정을 이용한 피드 측정 방법을 발표했습니다.",
+        "en": "Researcher A presented our feed measurement method."
+      },
+      "body": {
+        "ko": [
+          "[예시] 4주 동안의 예비 결과를 공유했습니다."
+        ],
+        "en": [
+          "[Example] Four weeks of preliminary results were shared."
+        ]
+      },
+      "author": "researcher-a",
+      "event": null,
+      "externalUrl": "",
+      "outlet": null,
+      "image": "",
+      "imageAlt": null,
+      "links": [],
+      "people": [
+        "researcher-a"
+      ],
+      "projects": [
+        "feed-audit"
+      ],
+      "publications": [
+        "2026-researcher-a-feed"
+      ],
+      "areas": [
+        "platforms"
+      ],
+      "placeholder": true
+    },
+    {
+      "id": "2026-05-10-viz-workshop",
+      "category": "event",
+      "date": "2026-05-10",
+      "pinned": false,
+      "title": {
+        "ko": "[예시] 시각화 워크숍: 오해 없는 그래프",
+        "en": "[Example] Workshop: charts without confusion"
+      },
+      "summary": {
+        "ko": "기자와 공무원을 위한 그래프 작성 워크숍을 열었습니다.",
+        "en": "A chart-making workshop for journalists and public servants."
+      },
+      "body": {
+        "ko": [
+          "[예시] 참가자 30명이 실습에 참여했습니다."
+        ],
+        "en": [
+          "[Example] Thirty participants joined the hands-on session."
+        ]
+      },
+      "author": "prof-b",
+      "event": {
+        "start": "2026-05-28T10:00",
+        "end": "2026-05-28T16:00",
+        "location": {
+          "ko": "[예시] ○○대학교 ○○관 203호",
+          "en": "[Example] Room 203, ○○ Hall, ○○ University"
+        },
+        "online": false,
+        "registerUrl": ""
+      },
+      "externalUrl": "",
+      "outlet": null,
+      "image": "",
+      "imageAlt": null,
+      "links": [],
+      "people": [
+        "prof-b",
+        "researcher-d"
+      ],
+      "projects": [],
+      "publications": [],
+      "areas": [
+        "dataviz"
+      ],
+      "placeholder": true
+    },
+    {
+      "id": "2026-03-03-quiz-release",
+      "category": "news",
+      "date": "2026-03-03",
+      "pinned": false,
+      "title": {
+        "ko": "[예시] 그래프 이해도 검사 문항 공개",
+        "en": "[Example] Chart literacy test items released"
+      },
+      "summary": {
+        "ko": "누구나 쓸 수 있는 그래프 이해도 검사 문항 20개를 공개했습니다.",
+        "en": "We released 20 open chart literacy test items."
+      },
+      "body": {
+        "ko": [
+          "[예시] 교육 현장과 연구에서 자유롭게 쓸 수 있습니다."
+        ],
+        "en": [
+          "[Example] Free to use in classrooms and research."
+        ]
+      },
+      "author": "researcher-d",
+      "event": null,
+      "externalUrl": "",
+      "outlet": null,
+      "image": "",
+      "imageAlt": null,
+      "links": [],
+      "people": [],
+      "projects": [
+        "chart-literacy"
+      ],
+      "publications": [],
+      "areas": [
+        "dataviz"
+      ],
+      "placeholder": true
+    },
+    {
+      "id": "2025-12-10-radio-interview",
+      "category": "media",
+      "date": "2025-12-10",
+      "pinned": false,
+      "title": {
+        "ko": "[예시] 라디오 인터뷰: 추천 알고리즘과 뉴스",
+        "en": "[Example] Radio interview on algorithms and news"
+      },
+      "summary": {
+        "ko": "연구원 A가 라디오 시사 프로그램에서 피드 연구를 설명했습니다.",
+        "en": "Researcher A discussed feed research on a radio programme."
+      },
+      "body": {
+        "ko": [
+          "[예시] 외부 방송 다시 듣기로 연결됩니다."
+        ],
+        "en": [
+          "[Example] Links to the external broadcast."
+        ]
+      },
+      "author": null,
+      "event": null,
+      "externalUrl": "https://example.org/press/radio",
+      "outlet": {
+        "ko": "[예시] OO방송",
+        "en": "[Example] OO Radio"
+      },
+      "image": "",
+      "imageAlt": null,
+      "links": [],
+      "people": [
+        "researcher-a"
+      ],
+      "projects": [
+        "feed-audit"
+      ],
+      "publications": [],
+      "areas": [
+        "platforms"
+      ],
+      "placeholder": true
+    },
+    {
+      "id": "2025-11-05-grant",
+      "category": "award",
+      "date": "2025-11-05",
+      "pinned": false,
+      "title": {
+        "ko": "[예시] 연구지원사업 선정",
+        "en": "[Example] Research grant awarded"
+      },
+      "summary": {
+        "ko": "건강 정보 신뢰 연구가 재단 연구지원사업에 선정되었습니다.",
+        "en": "Our health information trust project received a foundation grant."
+      },
+      "body": {
+        "ko": [
+          "[예시] 2년 동안 지원을 받습니다."
+        ],
+        "en": [
+          "[Example] The grant runs for two years."
+        ]
+      },
+      "author": "prof-a",
+      "event": null,
+      "externalUrl": "",
+      "outlet": null,
+      "image": "",
+      "imageAlt": null,
+      "links": [],
+      "people": [],
+      "projects": [
+        "health-misinfo-trust"
+      ],
+      "publications": [],
+      "areas": [
+        "health"
+      ],
+      "placeholder": true
+    },
+    {
+      "id": "2025-06-25-dashboard-launch",
+      "category": "news",
+      "date": "2025-06-25",
+      "pinned": false,
+      "title": {
+        "ko": "[예시] 지역 뉴스 지도 대시보드 공개",
+        "en": "[Example] Local news map dashboard launched"
+      },
+      "summary": {
+        "ko": "시·군·구별 지역 언론 현황을 보여 주는 대시보드를 공개했습니다.",
+        "en": "We launched a dashboard showing local news by district."
+      },
+      "body": {
+        "ko": [
+          "[예시] 누구나 내려받아 쓸 수 있습니다."
+        ],
+        "en": [
+          "[Example] Anyone can download and reuse the data."
+        ]
+      },
+      "author": "prof-b",
+      "event": null,
+      "externalUrl": "",
+      "outlet": null,
+      "image": "",
+      "imageAlt": null,
+      "links": [],
+      "people": [
+        "prof-b",
+        "alumnus-a"
+      ],
+      "projects": [
+        "local-news-map"
+      ],
+      "publications": [
+        "2024-prof-b-map"
+      ],
+      "areas": [
+        "platforms"
+      ],
+      "placeholder": true
+    }
+  ]
+}

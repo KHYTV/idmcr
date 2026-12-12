@@ -1,0 +1,41 @@
+name: 연구 성과 추가 요청 / Add a publication
+description: 논문·발표·보고서를 사이트에 추가해 달라고 요청합니다.
+title: "[성과] "
+labels: ["content", "publication"]
+body:
+  - type: dropdown
+    id: type
+    attributes:
+      label: 유형 / Type
+      options: ["학술지 논문 / journal", "학술대회 발표 / conference", "프리프린트 / preprint", "보고서 / report", "단행본 / book", "북 챕터 / chapter"]
+    validations: { required: true }
+  - type: input
+    id: year
+    attributes: { label: "연도 / Year" }
+    validations: { required: true }
+  - type: input
+    id: title
+    attributes: { label: "제목 (원문) / Title (original)" }
+    validations: { required: true }
+  - type: textarea
+    id: authors
+    attributes: { label: "저자 (순서대로) / Authors (in order)" }
+    validations: { required: true }
+  - type: input
+    id: venue
+    attributes: { label: "학술지·학회 / Venue" }
+    validations: { required: true }
+  - type: input
+    id: doi
+    attributes: { label: "DOI (10.xxxx/…)", description: "게재 예정이면 비워 두세요 / leave empty if forthcoming" }
+  - type: textarea
+    id: summary_ko
+    attributes: { label: "쉬운 요약 (한국어, 2–3문장) / Plain summary (Korean)" }
+    validations: { required: true }
+  - type: textarea
+    id: summary_en
+    attributes: { label: "쉬운 요약 (영어, 2–3문장) / Plain summary (English)" }
+    validations: { required: true }
+  - type: textarea
+    id: links
+    attributes: { label: "PDF·데이터·코드·사전등록 링크 / PDF, data, code, preregistration links" }

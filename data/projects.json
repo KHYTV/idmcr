@@ -1,0 +1,364 @@
+{
+  "$schema": "./schema/projects.schema.json",
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "climate-frames",
+      "title": {
+        "ko": "[예시] 기후 정보 프레임 비교 연구",
+        "en": "[Example] Comparing climate information frames"
+      },
+      "summary": {
+        "ko": "같은 기후 데이터를 '위험'으로 전할 때와 '기회'로 전할 때 사람들의 반응이 어떻게 다른지 알아봅니다.",
+        "en": "We will test how people react when the same climate data is framed as a risk or as an opportunity."
+      },
+      "question": {
+        "ko": "어떤 프레임이 행동 의도를 더 높이는가?",
+        "en": "Which frame raises intentions to act?"
+      },
+      "method": {
+        "ko": "온라인 실험 (예정, 2027)",
+        "en": "Online experiment (planned, 2027)"
+      },
+      "description": {
+        "ko": [
+          "[예시] 2027년 상반기에 사전등록 후 실험을 진행할 예정입니다."
+        ],
+        "en": [
+          "[Example] We plan to preregister and run the experiment in early 2027."
+        ]
+      },
+      "status": "planned",
+      "start": "2027-03",
+      "end": null,
+      "areas": [
+        "misinfo"
+      ],
+      "lead": [
+        "prof-a"
+      ],
+      "members": [
+        "researcher-e"
+      ],
+      "funding": null,
+      "publications": [
+        "2026-researcher-e-climate"
+      ],
+      "tools": [],
+      "news": [],
+      "figure": null,
+      "links": [],
+      "tags": [
+        "climate",
+        "experiment"
+      ],
+      "placeholder": true
+    },
+    {
+      "id": "feed-audit",
+      "title": {
+        "ko": "[예시] 뉴스 피드 노출 감사",
+        "en": "[Example] News feed exposure audit"
+      },
+      "summary": {
+        "ko": "가상 계정으로 뉴스 피드를 4주 동안 기록해, 뉴스가 얼마나 자주 보이는지 측정합니다.",
+        "en": "We record news feeds from test accounts for four weeks to measure how often news appears."
+      },
+      "question": {
+        "ko": "추천 알고리즘은 시간이 지날수록 뉴스를 덜 보여 주는가?",
+        "en": "Do recommendation algorithms show less news over time?"
+      },
+      "method": {
+        "ko": "가상 계정 감사, 자동 수집, 텍스트 분류",
+        "en": "Sock-puppet audit, automated collection, text classification"
+      },
+      "description": {
+        "ko": [
+          "[예시] 관심사가 다른 가상 계정 40개를 만들어 매일 피드를 수집합니다.",
+          "수집한 게시물은 뉴스, 광고, 일상 게시물로 자동 분류합니다."
+        ],
+        "en": [
+          "[Example] We create 40 test accounts with different interests and collect their feeds daily.",
+          "Posts are automatically classified as news, ads or everyday content."
+        ]
+      },
+      "status": "active",
+      "start": "2025-09",
+      "end": null,
+      "areas": [
+        "platforms",
+        "methods"
+      ],
+      "lead": [
+        "researcher-a"
+      ],
+      "members": [
+        "prof-c",
+        "researcher-c",
+        "researcher-f"
+      ],
+      "funding": {
+        "ko": "[예시] ○○재단 디지털 사회 연구 지원",
+        "en": "[Example] ○○ Foundation, digital society grant"
+      },
+      "publications": [
+        "2026-researcher-a-feed"
+      ],
+      "tools": [
+        "feed-collector"
+      ],
+      "news": [
+        "2026-06-20-conference-talk"
+      ],
+      "figure": "fig-feed-exposure",
+      "links": [],
+      "tags": [
+        "algorithm",
+        "social-media"
+      ],
+      "placeholder": true
+    },
+    {
+      "id": "health-misinfo-trust",
+      "title": {
+        "ko": "[예시] 건강 정보 정정과 신뢰 회복",
+        "en": "[Example] Correcting health information and rebuilding trust"
+      },
+      "summary": {
+        "ko": "잘못된 건강 정보를 본 사람에게 어떤 정정 메시지가 신뢰를 가장 잘 되찾아 주는지 실험으로 확인합니다.",
+        "en": "We test which correction message best restores trust after people see false health information."
+      },
+      "question": {
+        "ko": "정정 메시지의 형식에 따라 신뢰 회복 정도가 달라지는가?",
+        "en": "Does the format of a correction change how much trust is restored?"
+      },
+      "method": {
+        "ko": "사전등록 온라인 실험 (응답자 1,200명)",
+        "en": "Preregistered online experiment (1,200 respondents)"
+      },
+      "description": {
+        "ko": [
+          "[예시] 응답자를 네 집단으로 나누어 서로 다른 정정 메시지를 보여 주었습니다.",
+          "정정 메시지를 본 집단에서 신뢰 회복 응답이 가장 높았습니다."
+        ],
+        "en": [
+          "[Example] Respondents were split into four groups, each shown a different correction.",
+          "The group shown a full correction message was most likely to regain trust."
+        ]
+      },
+      "status": "active",
+      "start": "2025-03",
+      "end": null,
+      "areas": [
+        "health",
+        "misinfo"
+      ],
+      "lead": [
+        "prof-a"
+      ],
+      "members": [
+        "researcher-b",
+        "researcher-e",
+        "researcher-c"
+      ],
+      "funding": {
+        "ko": "[예시] ○○재단 연구지원사업",
+        "en": "[Example] ○○ Foundation research grant"
+      },
+      "publications": [
+        "2026-prof-a-correction",
+        "2025-researcher-b-symptom"
+      ],
+      "tools": [
+        "correction-codebook",
+        "health-text-corpus"
+      ],
+      "news": [
+        "2026-11-20-paper-published"
+      ],
+      "figure": "fig-health-trust",
+      "links": [],
+      "tags": [
+        "health",
+        "misinformation",
+        "experiment"
+      ],
+      "placeholder": true
+    },
+    {
+      "id": "chart-literacy",
+      "title": {
+        "ko": "[예시] 시민 그래프 이해도 향상",
+        "en": "[Example] Improving public chart literacy"
+      },
+      "summary": {
+        "ko": "짧은 온라인 교육이 그래프를 읽는 정확도를 얼마나 높이는지 측정합니다.",
+        "en": "We measure how much a short online lesson improves chart-reading accuracy."
+      },
+      "question": {
+        "ko": "10분 교육으로 그래프 오독을 줄일 수 있는가?",
+        "en": "Can a ten-minute lesson reduce chart misreading?"
+      },
+      "method": {
+        "ko": "사전·사후 검사, 무작위 배정",
+        "en": "Pre/post test with random assignment"
+      },
+      "description": {
+        "ko": [
+          "[예시] 참여자는 교육 전후에 같은 난이도의 그래프 문항을 풉니다.",
+          "모든 그래프 유형에서 정답률이 올랐고, 지도와 산점도에서 가장 크게 올랐습니다."
+        ],
+        "en": [
+          "[Example] Participants answer chart questions of equal difficulty before and after the lesson.",
+          "Accuracy rose for every chart type, most for maps and scatterplots."
+        ]
+      },
+      "status": "active",
+      "start": "2024-09",
+      "end": null,
+      "areas": [
+        "dataviz"
+      ],
+      "lead": [
+        "prof-b"
+      ],
+      "members": [
+        "researcher-d",
+        "researcher-g"
+      ],
+      "funding": {
+        "ko": "[예시] ○○부 교육 연구 지원",
+        "en": "[Example] ○○ Ministry education research grant"
+      },
+      "publications": [
+        "2026-researcher-d-chart",
+        "2025-prof-b-literacy"
+      ],
+      "tools": [
+        "chart-quiz"
+      ],
+      "news": [
+        "2026-03-03-quiz-release"
+      ],
+      "figure": "fig-chart-literacy",
+      "links": [],
+      "tags": [
+        "visualization",
+        "literacy"
+      ],
+      "placeholder": true
+    },
+    {
+      "id": "local-news-map",
+      "title": {
+        "ko": "[예시] 지역 뉴스 지도",
+        "en": "[Example] Local news map"
+      },
+      "summary": {
+        "ko": "시·군·구마다 지역 언론이 얼마나 남아 있는지 지도로 보여 줍니다.",
+        "en": "A map of how many local news outlets remain in each district."
+      },
+      "question": {
+        "ko": "지역 뉴스가 사라진 곳은 어디인가?",
+        "en": "Where has local news disappeared?"
+      },
+      "method": {
+        "ko": "언론사 목록 수집, 공개 대시보드",
+        "en": "Outlet census, public dashboard"
+      },
+      "description": {
+        "ko": [
+          "[예시] 공개 자료로 지역 언론사 목록을 만들고, 지역별 현황을 대시보드로 공개했습니다."
+        ],
+        "en": [
+          "[Example] We built a list of local outlets from public records and released a dashboard of the results."
+        ]
+      },
+      "status": "completed",
+      "start": "2023-01",
+      "end": "2025-06",
+      "areas": [
+        "platforms"
+      ],
+      "lead": [
+        "prof-b"
+      ],
+      "members": [
+        "alumnus-a"
+      ],
+      "funding": null,
+      "publications": [
+        "2024-prof-b-map",
+        "2025-alumnus-a-local"
+      ],
+      "tools": [
+        "local-news-dashboard"
+      ],
+      "news": [
+        "2025-06-25-dashboard-launch"
+      ],
+      "figure": null,
+      "links": [],
+      "tags": [
+        "local-news"
+      ],
+      "placeholder": true
+    },
+    {
+      "id": "survey-panel",
+      "title": {
+        "ko": "[예시] 미디어 이용 패널 조사",
+        "en": "[Example] Media-use panel survey"
+      },
+      "summary": {
+        "ko": "같은 사람들을 3년 동안 여러 번 조사해 미디어 이용이 어떻게 바뀌는지 추적했습니다.",
+        "en": "We surveyed the same people several times over three years to track how their media use changed."
+      },
+      "question": {
+        "ko": "패널 이탈은 결과를 얼마나 왜곡하는가?",
+        "en": "How much does panel attrition bias results?"
+      },
+      "method": {
+        "ko": "5차 패널 조사, 가중치 보정",
+        "en": "Five-wave panel survey, weighting"
+      },
+      "description": {
+        "ko": [
+          "[예시] 응답자 3,000명으로 시작해 5차까지 조사했습니다."
+        ],
+        "en": [
+          "[Example] The panel started with 3,000 respondents and ran for five waves."
+        ]
+      },
+      "status": "completed",
+      "start": "2022-03",
+      "end": "2024-12",
+      "areas": [
+        "methods"
+      ],
+      "lead": [
+        "researcher-c"
+      ],
+      "members": [
+        "alumnus-b",
+        "researcher-f"
+      ],
+      "funding": null,
+      "publications": [
+        "2025-researcher-c-panel",
+        "2024-researcher-c-weights",
+        "2024-alumnus-b-attention"
+      ],
+      "tools": [
+        "media-panel-data"
+      ],
+      "news": [],
+      "figure": "fig-panel-response",
+      "links": [],
+      "tags": [
+        "survey"
+      ],
+      "placeholder": true
+    }
+  ]
+}

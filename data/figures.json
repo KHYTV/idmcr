@@ -1,0 +1,205 @@
+{
+  "$schema": "./schema/figures.schema.json",
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "fig-health-trust",
+      "type": "bar",
+      "unit": "%",
+      "title": {
+        "ko": "[예시] 근거와 출처를 함께 밝힌 정정 메시지에서 신뢰 회복이 가장 컸습니다",
+        "en": "[Example] Corrections with evidence and a source restored the most trust"
+      },
+      "labels": {
+        "ko": [
+          "근거+출처 정정",
+          "출처만 표시",
+          "경고 문구",
+          "통제 집단"
+        ],
+        "en": [
+          "Evidence + source",
+          "Source only",
+          "Warning label",
+          "Control"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "ko": "신뢰를 회복한 응답자 비율",
+            "en": "Share who regained trust"
+          },
+          "values": [
+            62,
+            48,
+            41,
+            18
+          ]
+        }
+      ],
+      "highlight": 0,
+      "source": {
+        "ko": "[예시] 연구소 온라인 실험 (2026, 응답자 1,200명)",
+        "en": "[Example] Lab online experiment (2026, n = 1,200)"
+      },
+      "placeholder": true
+    },
+    {
+      "id": "fig-chart-literacy",
+      "type": "dot",
+      "unit": "%",
+      "title": {
+        "ko": "[예시] 교육 후 모든 그래프 유형에서 정답률이 올랐습니다",
+        "en": "[Example] Accuracy rose for every chart type after the lesson"
+      },
+      "labels": {
+        "ko": [
+          "막대 그래프",
+          "선 그래프",
+          "지도",
+          "산점도"
+        ],
+        "en": [
+          "Bar chart",
+          "Line chart",
+          "Map",
+          "Scatterplot"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "ko": "교육 전",
+            "en": "Before"
+          },
+          "values": [
+            71,
+            58,
+            44,
+            39
+          ]
+        },
+        {
+          "name": {
+            "ko": "교육 후",
+            "en": "After"
+          },
+          "values": [
+            82,
+            74,
+            61,
+            57
+          ]
+        }
+      ],
+      "highlight": null,
+      "source": {
+        "ko": "[예시] 그래프 이해도 실험 (2026, 응답자 800명)",
+        "en": "[Example] Chart literacy experiment (2026, n = 800)"
+      },
+      "placeholder": true
+    },
+    {
+      "id": "fig-feed-exposure",
+      "type": "line",
+      "unit": "%",
+      "title": {
+        "ko": "[예시] 4주 동안 피드 속 뉴스 비율은 줄고 광고 비율은 늘었습니다",
+        "en": "[Example] Over four weeks, news shrank and ads grew in feeds"
+      },
+      "labels": {
+        "ko": [
+          "1주",
+          "2주",
+          "3주",
+          "4주"
+        ],
+        "en": [
+          "Week 1",
+          "Week 2",
+          "Week 3",
+          "Week 4"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "ko": "뉴스",
+            "en": "News"
+          },
+          "values": [
+            24,
+            21,
+            19,
+            16
+          ]
+        },
+        {
+          "name": {
+            "ko": "광고",
+            "en": "Ads"
+          },
+          "values": [
+            12,
+            14,
+            15,
+            17
+          ]
+        }
+      ],
+      "highlight": null,
+      "source": {
+        "ko": "[예시] 피드 감사 예비 자료 (가상 계정 40개)",
+        "en": "[Example] Feed audit pilot data (40 test accounts)"
+      },
+      "placeholder": true
+    },
+    {
+      "id": "fig-panel-response",
+      "type": "line",
+      "unit": "%",
+      "title": {
+        "ko": "[예시] 패널 응답률은 차수마다 조금씩 낮아졌습니다",
+        "en": "[Example] Panel response rates fell a little each wave"
+      },
+      "labels": {
+        "ko": [
+          "1차",
+          "2차",
+          "3차",
+          "4차",
+          "5차"
+        ],
+        "en": [
+          "Wave 1",
+          "Wave 2",
+          "Wave 3",
+          "Wave 4",
+          "Wave 5"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "ko": "응답률",
+            "en": "Response rate"
+          },
+          "values": [
+            100,
+            84,
+            76,
+            71,
+            66
+          ]
+        }
+      ],
+      "highlight": null,
+      "source": {
+        "ko": "[예시] 미디어 이용 패널 조사 (2022–2024)",
+        "en": "[Example] Media-use panel survey (2022–2024)"
+      },
+      "placeholder": true
+    }
+  ]
+}

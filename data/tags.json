@@ -1,0 +1,102 @@
+{
+  "$schema": "./schema/tags.schema.json",
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "misinformation",
+      "label": {
+        "ko": "허위정보",
+        "en": "Misinformation"
+      },
+      "placeholder": true
+    },
+    {
+      "id": "health",
+      "label": {
+        "ko": "건강",
+        "en": "Health"
+      },
+      "placeholder": true
+    },
+    {
+      "id": "survey",
+      "label": {
+        "ko": "설문조사",
+        "en": "Survey"
+      },
+      "placeholder": true
+    },
+    {
+      "id": "experiment",
+      "label": {
+        "ko": "실험",
+        "en": "Experiment"
+      },
+      "placeholder": true
+    },
+    {
+      "id": "visualization",
+      "label": {
+        "ko": "시각화",
+        "en": "Visualization"
+      },
+      "placeholder": true
+    },
+    {
+      "id": "literacy",
+      "label": {
+        "ko": "데이터 문해력",
+        "en": "Data literacy"
+      },
+      "placeholder": true
+    },
+    {
+      "id": "algorithm",
+      "label": {
+        "ko": "알고리즘",
+        "en": "Algorithms"
+      },
+      "placeholder": true
+    },
+    {
+      "id": "social-media",
+      "label": {
+        "ko": "소셜 미디어",
+        "en": "Social media"
+      },
+      "placeholder": true
+    },
+    {
+      "id": "local-news",
+      "label": {
+        "ko": "지역 뉴스",
+        "en": "Local news"
+      },
+      "placeholder": true
+    },
+    {
+      "id": "climate",
+      "label": {
+        "ko": "기후",
+        "en": "Climate"
+      },
+      "placeholder": true
+    },
+    {
+      "id": "text-analysis",
+      "label": {
+        "ko": "텍스트 분석",
+        "en": "Text analysis"
+      },
+      "placeholder": true
+    },
+    {
+      "id": "open-data",
+      "label": {
+        "ko": "공개 데이터",
+        "en": "Open data"
+      },
+      "placeholder": true
+    }
+  ]
+}

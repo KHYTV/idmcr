@@ -1,0 +1,41 @@
+{
+  "id": "<<필수: 영문 소문자-하이픈 id, 예: researcher-h / required: kebab-case id>>",
+  "name": {
+    "ko": "<<필수: 이름 / required: Korean name>>",
+    "en": "<<필수: 영문 이름 / required: English name>>"
+  },
+  "initials": "<<필수: 아바타 글자 1–2자 / required: 1–2 initials>>",
+  "role": "<<필수: director|faculty|postdoc|researcher|staff|phd|ms|undergrad|collaborator 중 하나 / required: one role>>",
+  "title": {
+    "ko": "<<필수: 직함 (한국어) / required: title (Korean)>>",
+    "en": "<<필수: 직함 (영어) / required: title (English)>>"
+  },
+  "status": "current",
+  "order": 100,
+  "photo": "",
+  "bio": {
+    "ko": "<<필수: 한두 문장 소개 (한국어) / required: 1–2 sentence bio (Korean)>>",
+    "en": "<<필수: 한두 문장 소개 (영어) / required: 1–2 sentence bio (English)>>"
+  },
+  "interests": [
+    {
+      "ko": "<<필수: 관심 분야 (한국어) / required: interest (Korean)>>",
+      "en": "<<필수: 관심 분야 (영어) / required: interest (English)>>"
+    }
+  ],
+  "areas": [
+    "<<필수: areas.json의 id / required: area id>>"
+  ],
+  "email": "<<선택: 본인 동의 시 이메일 @ / optional: email with consent>>",
+  "links": [
+    {
+      "kind": "website",
+      "url": "<<선택: https:// 주소 / optional: https URL>>"
+    }
+  ],
+  "joined": 2027,
+  "left": null,
+  "degree": null,
+  "currentPosition": null,
+  "placeholder": false
+}

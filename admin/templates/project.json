@@ -1,0 +1,45 @@
+{
+  "id": "<<필수: 영문 소문자-하이픈 id / required: kebab-case id>>",
+  "title": {
+    "ko": "<<필수: 프로젝트 이름 (한국어) / required: title (Korean)>>",
+    "en": "<<필수: 프로젝트 이름 (영어) / required: title (English)>>"
+  },
+  "summary": {
+    "ko": "<<필수: 쉬운 요약 (160자 이내) (한국어) / required: plain summary (Korean)>>",
+    "en": "<<필수: 쉬운 요약 (160자 이내) (영어) / required: plain summary (English)>>"
+  },
+  "question": {
+    "ko": "<<필수: 연구 질문 한 문장 (한국어) / required: research question (Korean)>>",
+    "en": "<<필수: 연구 질문 한 문장 (영어) / required: research question (English)>>"
+  },
+  "method": {
+    "ko": "<<필수: 방법 한 줄 (한국어) / required: method (Korean)>>",
+    "en": "<<필수: 방법 한 줄 (영어) / required: method (English)>>"
+  },
+  "description": {
+    "ko": [
+      "<<필수: 상세 문단 / required: paragraph>>"
+    ],
+    "en": [
+      "<<필수: 상세 문단 영어 / required: paragraph>>"
+    ]
+  },
+  "status": "<<필수: active|planned|completed / required: status>>",
+  "start": "<<필수: YYYY-MM / required: start>>",
+  "end": null,
+  "areas": [
+    "<<필수: areas id / required: area id>>"
+  ],
+  "lead": [
+    "<<필수: 책임자 people id / required: lead id>>"
+  ],
+  "members": [],
+  "funding": null,
+  "publications": [],
+  "tools": [],
+  "news": [],
+  "figure": null,
+  "links": [],
+  "tags": [],
+  "placeholder": false
+}

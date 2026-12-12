@@ -1,0 +1,160 @@
+{
+  "$schema": "./schema/opportunities.schema.json",
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "study-news-habits",
+      "kind": "study",
+      "open": true,
+      "opens": "2026-11-15",
+      "closes": "2027-02-28",
+      "title": {
+        "ko": "[예시] 뉴스 이용 습관 온라인 설문",
+        "en": "[Example] Online survey on news habits"
+      },
+      "summary": {
+        "ko": "평소 뉴스를 어떻게 접하는지 묻는 온라인 설문입니다.",
+        "en": "An online survey about how you usually get news."
+      },
+      "details": {
+        "ko": [
+          "[예시] 응답은 익명으로 처리합니다."
+        ],
+        "en": [
+          "[Example] Responses are anonymous."
+        ]
+      },
+      "contactEmail": "lab@example.org",
+      "applyUrl": "",
+      "positionType": null,
+      "audience": {
+        "ko": "만 19세 이상 성인",
+        "en": "Adults aged 19 or older"
+      },
+      "duration": {
+        "ko": "약 15분",
+        "en": "About 15 minutes"
+      },
+      "reward": {
+        "ko": "[예시] 모바일 상품권 5,000원",
+        "en": "[Example] 5,000 KRW mobile gift voucher"
+      },
+      "irb": "[예시] IRB 0000-000",
+      "url": "https://example.org/survey/news-habits",
+      "placeholder": true
+    },
+    {
+      "id": "study-chart-reading",
+      "kind": "study",
+      "open": true,
+      "opens": "2026-09-01",
+      "closes": "2026-10-31",
+      "title": {
+        "ko": "[예시] 그래프 읽기 실험 참여자 모집",
+        "en": "[Example] Chart reading experiment"
+      },
+      "summary": {
+        "ko": "그래프를 보고 질문에 답하는 실험입니다. (모집 마감)",
+        "en": "Answer questions about charts. (Closed)"
+      },
+      "details": {
+        "ko": [
+          "[예시] 모집이 끝난 연구입니다."
+        ],
+        "en": [
+          "[Example] This study has closed."
+        ]
+      },
+      "contactEmail": "lab@example.org",
+      "applyUrl": "",
+      "positionType": null,
+      "audience": {
+        "ko": "만 19세 이상 성인",
+        "en": "Adults aged 19 or older"
+      },
+      "duration": {
+        "ko": "약 20분",
+        "en": "About 20 minutes"
+      },
+      "reward": {
+        "ko": "[예시] 모바일 상품권 3,000원",
+        "en": "[Example] 3,000 KRW mobile gift voucher"
+      },
+      "irb": "[예시] IRB 0000-001",
+      "url": "https://example.org/survey/chart-reading",
+      "placeholder": true
+    },
+    {
+      "id": "pos-grad-2027",
+      "kind": "position",
+      "open": true,
+      "opens": "2026-11-01",
+      "closes": "2027-01-31",
+      "title": {
+        "ko": "[예시] 2027학년도 전기 대학원생 모집",
+        "en": "[Example] Graduate students for spring 2027"
+      },
+      "summary": {
+        "ko": "정보 환경, 건강 커뮤니케이션, 데이터 시각화를 함께 연구할 석사·박사과정생을 찾습니다.",
+        "en": "We are looking for MS and PhD students in information environments, health communication or data visualization."
+      },
+      "details": {
+        "ko": [
+          "[예시] 이메일로 이력서와 관심 연구를 보내 주세요.",
+          "면담은 1월 중에 진행합니다."
+        ],
+        "en": [
+          "[Example] Email your CV and research interests.",
+          "Interviews take place in January."
+        ]
+      },
+      "contactEmail": "lab@example.org",
+      "applyUrl": "",
+      "positionType": {
+        "ko": "석사·박사과정",
+        "en": "MS / PhD student"
+      },
+      "audience": null,
+      "duration": null,
+      "reward": null,
+      "irb": null,
+      "url": "",
+      "placeholder": true
+    },
+    {
+      "id": "pos-ra-2026",
+      "kind": "position",
+      "open": false,
+      "opens": "2026-06-01",
+      "closes": "2026-08-31",
+      "title": {
+        "ko": "[예시] 연구보조원 모집 (마감)",
+        "en": "[Example] Research assistant (closed)"
+      },
+      "summary": {
+        "ko": "피드 감사 프로젝트의 연구보조원 모집이 끝났습니다.",
+        "en": "Recruitment for the feed audit RA has closed."
+      },
+      "details": {
+        "ko": [
+          "[예시] 마감된 공고입니다."
+        ],
+        "en": [
+          "[Example] This call has closed."
+        ]
+      },
+      "contactEmail": "lab@example.org",
+      "applyUrl": "",
+      "positionType": {
+        "ko": "연구보조원",
+        "en": "Research assistant"
+      },
+      "audience": null,
+      "duration": null,
+      "reward": null,
+      "irb": null,
+      "url": "",
+      "placeholder": true
+    }
+  ]
+}

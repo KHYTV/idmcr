@@ -1,0 +1,14 @@
+{
+  "_안내": "people.json에서 해당 사람의 아래 항목만 바꾸세요. 이 _안내 줄은 복사하지 마세요. / Change only these fields on the person record; do not copy this line.",
+  "status": "alumni",
+  "left": 2027,
+  "degree": {
+    "ko": "<<필수: 학위와 기간, 예: 석사, 2025–2027 (한국어) / required: degree and years (Korean)>>",
+    "en": "<<필수: 학위와 기간, 예: 석사, 2025–2027 (영어) / required: degree and years (English)>>"
+  },
+  "currentPosition": {
+    "ko": "<<필수: 현재 소속·직함 (한국어) / required: current position (Korean)>>",
+    "en": "<<필수: 현재 소속·직함 (영어) / required: current position (English)>>"
+  },
+  "email": ""
+}

@@ -1,0 +1,13 @@
+/* Print (BLUEPRINT §8.1) */
+.site-header, .nav, .skip-link, #example-notice, .filter-bar, .filter-panel, .tabs, .subnav, .toc,
+.footer__cols, .footer__utility, .copy-btn, .lang-toggle, .result-bar .btn, .tokens, .recruit-band .btn { display: none !important; }
+body { font-size: 11pt; color: var(--c-ink); background: var(--c-bg); }
+.site-footer { background: none; color: var(--c-ink); margin-top: 12pt; padding: 0; }
+.site-footer a { color: var(--c-ink); }
+.page-hero, .hero, .section--surface, .featured, .plain-box { background: none !important; }
+a { color: var(--c-ink); }
+a[href^="https://doi.org"]::after, a.ext[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; }
+details > *:not(summary) { display: block !important; }
+details > summary::before { content: none !important; }
+.card, .pub, .chart { break-inside: avoid; box-shadow: none; }
+.year-group > h2 { position: static !important; }

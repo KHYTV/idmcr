@@ -1,0 +1,43 @@
+{
+  "id": "<<필수: YYYY-MM-DD-영문-요약 / required: date-slug>>",
+  "category": "event",
+  "date": "<<필수: 게시일 YYYY-MM-DD / required: post date>>",
+  "pinned": false,
+  "title": {
+    "ko": "<<필수: 행사 이름 (한국어) / required: event title (Korean)>>",
+    "en": "<<필수: 행사 이름 (영어) / required: event title (English)>>"
+  },
+  "summary": {
+    "ko": "<<필수: 한 문장 요약 (한국어) / required: summary (Korean)>>",
+    "en": "<<필수: 한 문장 요약 (영어) / required: summary (English)>>"
+  },
+  "body": {
+    "ko": [
+      "<<필수: 본문 / required: paragraph>>"
+    ],
+    "en": [
+      "<<필수: 본문 영어 / required: paragraph>>"
+    ]
+  },
+  "author": null,
+  "event": {
+    "start": "<<필수: YYYY-MM-DDTHH:mm / required: start>>",
+    "end": "<<선택: YYYY-MM-DDTHH:mm 또는 null / optional: end or null>>",
+    "location": {
+      "ko": "<<필수: 장소 (한국어) / required: location (Korean)>>",
+      "en": "<<필수: 장소 (영어) / required: location (English)>>"
+    },
+    "online": false,
+    "registerUrl": ""
+  },
+  "externalUrl": "",
+  "outlet": null,
+  "image": "",
+  "imageAlt": null,
+  "links": [],
+  "people": [],
+  "projects": [],
+  "publications": [],
+  "areas": [],
+  "placeholder": false
+}

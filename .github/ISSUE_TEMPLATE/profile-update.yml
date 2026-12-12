@@ -1,0 +1,25 @@
+name: 프로필 수정 요청 / Profile update
+description: 본인 프로필을 추가하거나 고칩니다. 졸업 시 동문으로 옮길 때도 씁니다.
+title: "[구성원] "
+labels: ["content", "people"]
+body:
+  - type: input
+    id: name
+    attributes: { label: "이름 (한국어 / English) / Name" }
+    validations: { required: true }
+  - type: dropdown
+    id: change
+    attributes:
+      label: 요청 종류 / Request
+      options: ["새 구성원 / new member", "정보 수정 / update", "졸업·퇴임 (동문 이동) / move to alumni"]
+    validations: { required: true }
+  - type: textarea
+    id: details
+    attributes: { label: "바꿀 내용 / Details", description: "직함, 소개, 관심 분야, 링크, 현재 소속(졸업생) 등 / title, bio, interests, links, current position" }
+    validations: { required: true }
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: 동의 / Consent
+      options:
+        - label: 이름·사진·이메일 공개에 동의합니다 / I consent to publishing my name, photo and email

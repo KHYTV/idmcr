@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex"><!-- PLACEHOLDER PHASE: remove at launch -->
+  <title>웹 접근성 | 데이터커뮤니케이션연구소</title>
+  <meta name="description" content="웹 접근성 목표(WCAG 2.2 AA), 적용한 조치, 알려진 한계와 문제 신고 방법입니다.">
+  <link rel="canonical" href="https://example.github.io/datacomm-lab/accessibility.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="데이터커뮤니케이션연구소 Data Communication Lab">
+  <meta property="og:title" content="웹 접근성 | 데이터커뮤니케이션연구소">
+  <meta property="og:description" content="웹 접근성 목표(WCAG 2.2 AA), 적용한 조치, 알려진 한계와 문제 신고 방법입니다.">
+  <meta property="og:url" content="https://example.github.io/datacomm-lab/accessibility.html">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <!-- og:image omitted until assets/img/og/og-default.png exists (docs/LAUNCH.md) -->
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#0F2A3D">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/print.css" media="print">
+  <script src="assets/js/lang-init.js"></script>
+  <script type="module" src="assets/js/boot.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ResearchOrganization", "name": "데이터커뮤니케이션연구소", "alternateName": "Data Communication Lab", "url": "https://example.github.io/datacomm-lab/", "logo": "https://example.github.io/datacomm-lab/assets/img/logo.svg", "parentOrganization": {"@type": "CollegeOrUniversity", "name": "[예시] ○○대학교"}, "email": "lab@example.org", "sameAs": []}</script>
+</head>
+<body data-page="accessibility">
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">본문 바로가기</a>
+  <div id="example-notice"></div>
+  <header id="site-header" class="site-header">
+    <a class="brand" href="index.html">데이터커뮤니케이션연구소</a>
+    <nav class="nav-fallback" aria-label="주 메뉴">
+      <a href="index.html">홈</a> <a href="about.html">소개</a> <a href="research.html">연구</a>
+      <a href="people.html">구성원</a> <a href="publications.html">연구 성과</a>
+      <a href="news.html">소식</a> <a href="join.html">참여</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="page-hero">
+      <div class="container">
+        <nav id="breadcrumb" aria-label="현재 위치"></nav>
+        <h1 data-i18n="page.accessibility.title">웹 접근성</h1>
+      <p class="lede" data-i18n="page.accessibility.lede">누구나 이 사이트를 이용할 수 있도록 노력합니다.</p>
+      </div>
+    </div>
+    <div id="app">
+      <div class="container legal">
+        <section data-lang-block="ko" lang="ko" class="prose">
+          <h2>목표</h2>
+          <p>이 사이트는 웹 콘텐츠 접근성 지침 WCAG 2.2 AA 수준을 목표로 합니다.</p>
+          <h2>적용한 조치</h2>
+          <ul>
+            <li>키보드만으로 모든 메뉴, 필터, 대화상자를 쓸 수 있습니다. 본문 바로가기 링크를 제공합니다.</li>
+            <li>글자와 배경의 명도 대비를 4.5:1 이상으로 맞췄고, 색만으로 정보를 전달하지 않습니다.</li>
+            <li>화면 낭독기가 언어 전환, 검색 결과 수, 복사 완료를 읽어 줍니다.</li>
+            <li>모든 그래프에 설명 문장과 표를 함께 제공합니다.</li>
+            <li>움직임 줄이기 설정을 존중하며 자동 재생이나 자동 넘김을 쓰지 않습니다.</li>
+            <li>화면을 200%까지 확대하거나 폭 320px에서도 가로 스크롤 없이 읽을 수 있습니다.</li>
+          </ul>
+          <h2>알려진 한계</h2>
+          <ul>
+            <li>현재 사이트의 인물, 논문, 수치는 예시입니다.</li>
+            <li>그래프 표는 요약 수준의 값만 담고 있습니다.</li>
+          </ul>
+          <h2>문제 신고</h2>
+          <p>이용에 불편이 있으면 <a href="mailto:lab@example.org?subject=%5B%EC%A0%91%EA%B7%BC%EC%84%B1%5D">lab@example.org</a>로 알려 주세요. 영업일 기준 5일 안에 답하겠습니다. (예시 주소)</p>
+          <h2>최종 점검일</h2>
+          <p><time datetime="2026-12-13">2026년 12월 13일</time></p>
+        </section>
+        <section data-lang-block="en" lang="en" class="prose">
+          <h2>Our target</h2>
+          <p>This site aims to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.</p>
+          <h2>What we have done</h2>
+          <ul>
+            <li>Every menu, filter and dialog works with a keyboard alone. A skip link goes straight to the content.</li>
+            <li>Text contrast is at least 4.5:1, and colour is never the only way information is shown.</li>
+            <li>Screen readers announce language changes, result counts and copy confirmations.</li>
+            <li>Every chart has a text description and a data table.</li>
+            <li>We respect the reduced-motion setting and use no autoplay or carousels.</li>
+            <li>Pages reflow at 200% zoom and at 320px width without horizontal scrolling.</li>
+          </ul>
+          <h2>Known limitations</h2>
+          <ul>
+            <li>People, papers and figures on the site are currently examples.</li>
+            <li>Chart tables contain summary-level values only.</li>
+          </ul>
+          <h2>Report a problem</h2>
+          <p>If something does not work for you, email <a href="mailto:lab@example.org?subject=%5BAccessibility%5D">lab@example.org</a>. We will reply within 5 working days. (Example address)</p>
+          <h2>Last reviewed</h2>
+          <p><time datetime="2026-12-13">December 13, 2026</time></p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer id="site-footer" class="site-footer">
+    <p>© 2026 데이터커뮤니케이션연구소 · Data Communication Lab · <a href="mailto:lab@example.org">lab@example.org</a> · <a href="privacy.html">개인정보 처리 안내</a> · <a href="accessibility.html">웹 접근성</a></p>
+  </footer>
+  <div id="a11y-status" class="visually-hidden" role="status" aria-live="polite"></div>
+</body>
+</html>

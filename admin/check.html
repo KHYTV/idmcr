@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="robots" content="noindex, nofollow"><!-- permanent: admin tool -->
+  <title>데이터 점검 / Data check | 데이터커뮤니케이션연구소</title>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="check.css">
+  <script src="../scripts/validate-core.js" defer></script>
+  <script src="check.js" defer></script>
+</head>
+<body>
+  <main id="main" class="container section">
+    <h1>데이터 점검 <span lang="en">/ Data check</span></h1>
+    <p class="lede">data 폴더의 JSON 파일을 검사합니다. 오류가 0개여야 사이트가 정상 동작합니다.<br><span lang="en">Checks the JSON files in data/. The site works correctly only with zero errors.</span></p>
+    <p><button type="button" class="btn btn--primary" id="run">다시 검사 / Run again</button></p>
+    <div id="summary" role="status" aria-live="polite"></div>
+    <h2>오류 <span lang="en">/ Errors</span></h2>
+    <ul id="errors" class="check-list"></ul>
+    <h2>경고 <span lang="en">/ Warnings</span></h2>
+    <ul id="warnings" class="check-list"></ul>
+    <p class="small muted">이 페이지는 검색에 노출되지 않습니다. 도움말: ADMIN_GUIDE.md §14 문제 해결.</p>
+  </main>
+</body>
+</html>

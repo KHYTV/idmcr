@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "menu.schema.json",
+  "title": "menu.json (editor aid)",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "header",
+    "footer"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "header": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "href"
+        ],
+        "properties": {
+          "label": {
+            "type": "object",
+            "required": [
+              "ko",
+              "en"
+            ],
+            "properties": {
+              "ko": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string"
+              }
+            }
+          },
+          "visible": {
+            "type": "boolean"
+          },
+          "children": {
+            "type": "array",
+            "maxItems": 4
+          }
+        }
+      }
+    }
+  }
+}

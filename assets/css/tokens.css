@@ -1,0 +1,31 @@
+/* Design tokens: BLUEPRINT §3.1 (binding). Edit values here only. */
+:root {
+  /* colour */
+  --c-ink:#0F2A3D; --c-text:#1B2730; --c-muted:#4A5A66;
+  --c-primary:#0B6E75; --c-primary-hover:#08565C; --c-primary-soft:#E6F3F3;
+  --c-accent:#C2410C; --c-accent-soft:#FFF1EA;
+  --c-surface:#F4F7F8; --c-bg:#FFFFFF; --c-border:#D5DDE2; --c-border-strong:#6E808C;
+  --c-focus:#1D5FD1; --c-focus-on-dark:#7FB2FF;
+  --c-footer-text:#C9D6DE; --c-footer-muted:#9FB3C0; --c-footer-link:#5EC4C9; --c-footer-accent:#F28B5B;
+  --c-example:#7A4E00; --c-example-bg:#FFF6D6; --c-success:#1E7A46;
+  --area-1:#0B6E75; --area-2:#C2410C; --area-3:#4338CA; --area-4:#5F6B00; --area-5:#9D174D; --area-6:#1F6FB2;
+  /* viz (D28) */
+  --viz-ink:var(--c-ink); --viz-muted:var(--c-border-strong); --viz-accent:var(--c-primary);
+  --viz-accent-2:var(--c-accent); --viz-grid:var(--c-border);
+  /* type (D29) */
+  --font-sans:"Pretendard", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Noto Sans KR", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono:ui-monospace, "SFMono-Regular", "D2Coding", Consolas, "Liberation Mono", Menlo, monospace;
+  --fs-display:clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  --fs-h1:clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+  --fs-h2:clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  --fs-h3:1.1875rem; --fs-body:1rem; --fs-small:0.875rem; --fs-xs:0.8125rem;
+  --lh-ko:1.75; --lh-en:1.6; --lh-heading:1.3; --measure:68ch;
+  /* space */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-7:48px; --sp-8:64px; --sp-9:96px;
+  /* shape */
+  --radius-sm:6px; --radius-md:12px; --radius-pill:999px;
+  --shadow-1:0 1px 2px rgba(15,42,61,.06), 0 4px 12px rgba(15,42,61,.06);
+  /* layout */
+  --container:1200px; --header-h:64px;
+}
+@media (min-width:1024px){ :root{ --fs-body:1.0625rem; --header-h:72px; } }

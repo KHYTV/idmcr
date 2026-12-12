@@ -1,0 +1,121 @@
+{
+  "$schema": "./schema/areas.schema.json",
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "misinfo",
+      "name": {
+        "ko": "정보 환경과 허위정보",
+        "en": "Information environments & misinformation"
+      },
+      "summary": {
+        "ko": "잘못된 정보가 어떻게 퍼지고 어떻게 바로잡히는지 연구합니다.",
+        "en": "How false information spreads and how it gets corrected."
+      },
+      "description": {
+        "ko": [
+          "[예시] 소셜 미디어와 메신저에서 오가는 정보의 정확성, 정정 메시지의 효과, 사람들이 출처를 판단하는 방식을 살펴봅니다."
+        ],
+        "en": [
+          "[Example] We study the accuracy of information on social media and messaging apps, how corrections work, and how people judge sources."
+        ]
+      },
+      "icon": "area-1",
+      "color": 1,
+      "order": 1,
+      "placeholder": true
+    },
+    {
+      "id": "health",
+      "name": {
+        "ko": "건강 커뮤니케이션",
+        "en": "Health communication"
+      },
+      "summary": {
+        "ko": "건강 정보를 사람들이 어떻게 찾고 믿고 쓰는지 연구합니다.",
+        "en": "How people find, trust and use health information."
+      },
+      "description": {
+        "ko": [
+          "[예시] 감염병, 만성질환, 정신건강 정보가 전달되는 방식과 그 정보가 행동에 주는 영향을 연구합니다."
+        ],
+        "en": [
+          "[Example] We look at how information about infectious disease, chronic illness and mental health is delivered, and how it changes behaviour."
+        ]
+      },
+      "icon": "area-2",
+      "color": 2,
+      "order": 2,
+      "placeholder": true
+    },
+    {
+      "id": "dataviz",
+      "name": {
+        "ko": "데이터 시각화와 이해",
+        "en": "Data visualization & literacy"
+      },
+      "summary": {
+        "ko": "그래프가 정확하게 읽히도록 만드는 방법을 연구합니다.",
+        "en": "How to make charts that people read correctly."
+      },
+      "description": {
+        "ko": [
+          "[예시] 시민이 그래프를 읽을 때 흔히 하는 실수와, 이를 줄이는 디자인과 교육 방법을 실험으로 확인합니다."
+        ],
+        "en": [
+          "[Example] We run experiments on common chart-reading mistakes and on designs and training that reduce them."
+        ]
+      },
+      "icon": "area-3",
+      "color": 3,
+      "order": 3,
+      "placeholder": true
+    },
+    {
+      "id": "platforms",
+      "name": {
+        "ko": "플랫폼과 알고리즘",
+        "en": "Platforms & algorithms"
+      },
+      "summary": {
+        "ko": "추천 알고리즘이 무엇을 보여 주는지 측정합니다.",
+        "en": "Measuring what recommendation algorithms show people."
+      },
+      "description": {
+        "ko": [
+          "[예시] 뉴스 피드와 검색 결과를 체계적으로 수집해 어떤 정보가 얼마나 노출되는지 분석합니다."
+        ],
+        "en": [
+          "[Example] We systematically collect feeds and search results to measure which information gets shown, and how often."
+        ]
+      },
+      "icon": "area-4",
+      "color": 4,
+      "order": 4,
+      "placeholder": true
+    },
+    {
+      "id": "methods",
+      "name": {
+        "ko": "계산 방법론",
+        "en": "Computational methods"
+      },
+      "summary": {
+        "ko": "설문과 텍스트 데이터를 더 정확하게 분석하는 도구를 만듭니다.",
+        "en": "Building tools for more accurate survey and text analysis."
+      },
+      "description": {
+        "ko": [
+          "[예시] 패널 조사 설계, 가중치 보정, 한국어 텍스트 분류 방법을 개발하고 공개합니다."
+        ],
+        "en": [
+          "[Example] We develop and share methods for panel survey design, weighting and Korean text classification."
+        ]
+      },
+      "icon": "area-5",
+      "color": 5,
+      "order": 5,
+      "placeholder": true
+    }
+  ]
+}
