@@ -1,7 +1,7 @@
 # NOTE (BLUEPRINT D34): crawlers read robots.txt only at the host root.
-# On a project site (https://<user>.github.io/datacomm-lab/) this file is ignored;
+# On a project site (https://khytv.github.io/idmcr/) this file is ignored;
 # the real protection during the placeholder phase is <meta name="robots" content="noindex"> on every page.
 User-agent: *
 Allow: /
 Disallow: /admin/
-Sitemap: https://example.github.io/datacomm-lab/sitemap.xml
+Sitemap: https://khytv.github.io/idmcr/sitemap.xml

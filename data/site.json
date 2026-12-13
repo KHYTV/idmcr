@@ -2,7 +2,7 @@
   "$schema": "./schema/site.schema.json",
   "schemaVersion": 1,
   "placeholderMode": true,
-  "baseUrl": "https://example.github.io/datacomm-lab/",
+  "baseUrl": "https://khytv.github.io/idmcr/",
   "updated": "2026-12-13",
   "name": {
     "ko": "데이터커뮤니케이션연구소",

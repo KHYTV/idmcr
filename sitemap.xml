@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Replace example.github.io/datacomm-lab with the real base URL at launch (docs/LAUNCH.md). -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://example.github.io/datacomm-lab/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://example.github.io/datacomm-lab/about.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://example.github.io/datacomm-lab/research.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://example.github.io/datacomm-lab/data-tools.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://example.github.io/datacomm-lab/people.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://example.github.io/datacomm-lab/publications.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://example.github.io/datacomm-lab/news.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://example.github.io/datacomm-lab/join.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://example.github.io/datacomm-lab/privacy.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://example.github.io/datacomm-lab/accessibility.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://khytv.github.io/idmcr/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://khytv.github.io/idmcr/about.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://khytv.github.io/idmcr/research.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://khytv.github.io/idmcr/data-tools.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://khytv.github.io/idmcr/people.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://khytv.github.io/idmcr/publications.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://khytv.github.io/idmcr/news.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://khytv.github.io/idmcr/join.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://khytv.github.io/idmcr/privacy.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://khytv.github.io/idmcr/accessibility.html</loc><lastmod>2026-12-13</lastmod></url>
 </urlset>
