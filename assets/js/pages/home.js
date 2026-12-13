@@ -15,11 +15,27 @@ export async function render(ctx) {
 
 const COVER_POOL = [...COVER_AREAS, 'extra-1', 'extra-2', 'extra-3', 'extra-4', 'default'];
 let usedCovers = new Set();
-/** Placeholder cover: the item's area image if still unused on the page, otherwise the next unused one. */
+/** Placeholder cover: the item's area image if still unused on the page, otherwise the next unused one.
+ *  Returns the path stem; scripts/make_images.py writes <stem>-<width>.{jpg,webp} for COVER_WIDTHS. */
 function cover(areaId) {
   const pick = COVER_AREAS.includes(areaId) && !usedCovers.has(areaId) ? areaId : COVER_POOL.find((c) => !usedCovers.has(c)) || 'default';
   usedCovers.add(pick);
-  return 'assets/img/covers/' + pick + '.jpg';
+  return { stem: 'assets/img/covers/' + pick, widths: COVER_WIDTHS };
+}
+
+const HERO_WIDTHS = [640, 960, 1280, 1920, 2560, 3200];
+const COVER_WIDTHS = [400, 800, 1200];
+// card column width: 1 column < 640px, 2 columns < 1024px, then 3 columns in a ~1200px container
+const COVER_SIZES = '(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw';
+
+/** <picture> with WebP + JPEG srcsets for a generated image set; a plain <img> for any other URL (e.g. a real photo). */
+function responsiveImg(src, attrs, sizes) {
+  if (typeof src === 'string') return h('img', { ...attrs, src });
+  const set = (ext) => src.widths.map((w) => `${src.stem}-${w}.${ext} ${w}w`).join(', ');
+  const fallback = `${src.stem}-${src.widths[Math.min(1, src.widths.length - 1)]}.jpg`;
+  return h('picture', null,
+    h('source', { type: 'image/webp', srcset: set('webp'), sizes }),
+    h('img', { ...attrs, src: fallback, srcset: set('jpg'), sizes }));
 }
 
 /** One feed card: cover image, kicker, linked title (whole card clickable), dek, "Learn more". */
@@ -27,7 +43,7 @@ function feedCard({ href, external, img, kicker, date, title, text, item, size }
   const linkAttrs = { class: 'card__link', href };
   if (external) Object.assign(linkAttrs, { target: '_blank', rel: 'noopener' });
   return h('article', { class: ['feed-card', size && 'feed-card--' + size] },
-    h('img', { class: 'feed-card__img', src: img, alt: '', width: 800, height: 500, loading: 'lazy', decoding: 'async' }),
+    responsiveImg(img, { class: 'feed-card__img', alt: '', width: 800, height: 500, loading: 'lazy', decoding: 'async' }, COVER_SIZES),
     h('div', { class: 'feed-card__body' },
       h('p', { class: 'feed-card__kicker' }, h('span', null, kicker), date ? timeEl(date) : null, exampleBadge(item)),
       h('h3', { class: 'feed-card__title' }, lt('a', linkAttrs, title),
@@ -42,7 +58,8 @@ function build(root, D) {
 
   // 1. hero: full-bleed image + white overlay box (mission + one action)
   const hero = h('section', { class: 'home-hero', 'aria-labelledby': 'hero-title' },
-    h('img', { class: 'home-hero__img', src: site.heroImage || 'assets/img/hero.jpg', alt: '', width: 2400, height: 1000, fetchpriority: 'high' }),
+    responsiveImg(site.heroImage || { stem: 'assets/img/hero', widths: HERO_WIDTHS },
+      { class: 'home-hero__img', alt: '', width: 2400, height: 1000, fetchpriority: 'high' }, '100vw'),
     h('div', { class: 'container home-hero__inner' },
       h('div', { class: 'home-hero__box' },
         lt('h1', { id: 'hero-title', class: 'home-hero__title' }, site.tagline),

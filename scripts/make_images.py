@@ -1,13 +1,18 @@
 """Generate the IDMCR hero image and per-area card covers (placeholders until real photos exist).
 Run: python make_images.py <output assets/img dir>
+Each image is drawn once at high resolution, then saved at several widths as JPEG and WebP
+(e.g. hero-1920.jpg / hero-1920.webp) for srcset, plus the legacy name (hero.jpg) as a fallback.
 """
 import math, random, sys, os
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageChops
 
 OUT = sys.argv[1]
 NAVY = (11, 57, 107); NAVY_D = (8, 31, 60); BURG = (152, 29, 75); SKY = (156, 195, 238)
 INK = (14, 36, 64); PAPER = (244, 246, 249); BLUSH = (248, 238, 242); MIST = (233, 239, 246)
-SS = 2  # supersampling
+SS = 3  # supersampling: drawing scale relative to the design coordinates
+HERO_WIDTHS = (640, 960, 1280, 1920, 2560, 3200)
+COVER_WIDTHS = (400, 800, 1200)
+GRAIN = 2.2  # subtle film grain (0 = off) so flat fills read less like slides
 
 
 def canvas(w, h, top, bottom):
@@ -19,10 +24,28 @@ def canvas(w, h, top, bottom):
     return im
 
 
+def grain(im):
+    if not GRAIN:
+        return im
+    n = Image.effect_noise(im.size, 64).point(lambda v: max(0, min(255, round(128 + (v - 128) * GRAIN / 64 * 2))))
+    return ImageChops.add(im, Image.merge('RGB', (n, n, n)), scale=1, offset=-128)
+
+
 def finish(im, w, h, name, q=82):
-    im = im.resize((w, h), Image.LANCZOS)
-    im.save(os.path.join(OUT, name), 'JPEG', quality=q, optimize=True, progressive=True)
-    print(name, os.path.getsize(os.path.join(OUT, name)) // 1024, 'KB')
+    """Save `name` (e.g. 'covers/health.jpg') at every width in its set, JPEG + WebP, plus the legacy file."""
+    stem = name[:-4]
+    widths = HERO_WIDTHS if stem == 'hero' else COVER_WIDTHS
+    legacy = 1920 if stem == 'hero' else 800
+    total = 0
+    for wd in widths:
+        out = grain(im.resize((wd, round(wd * h / w)), Image.LANCZOS))
+        for ext, kw in (('jpg', dict(quality=q, optimize=True, progressive=True)), ('webp', dict(quality=q - 4, method=6))):
+            path = os.path.join(OUT, f'{stem}-{wd}.{ext}')
+            out.save(path, 'JPEG' if ext == 'jpg' else 'WEBP', **kw)
+            total += os.path.getsize(path)
+        if wd == legacy:
+            out.save(os.path.join(OUT, name), 'JPEG', quality=q, optimize=True, progressive=True)
+    print(stem, widths, total // 1024, 'KB total')
 
 
 def glow(im, pts, color, r, blur):
