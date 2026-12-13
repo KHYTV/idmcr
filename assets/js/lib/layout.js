@@ -9,12 +9,9 @@ const section = document.body.dataset.section || '';
 
 export const getSite = () => S.site;
 
-/** Brand mark: 3 rounded ascending bars, third in signal colour. Original design. */
+/** Brand mark: the institute's official IDMCR logo (decorative; the name text beside it is the label). */
 export function brandMark(cls = 'brand__mark') {
-  return svg('svg', { class: cls, viewBox: '0 0 28 28', 'aria-hidden': 'true', focusable: 'false' },
-    svg('rect', { class: 'mark__bar', x: 3, y: 15, width: 6, height: 10, rx: 3 }),
-    svg('rect', { class: 'mark__bar', x: 11, y: 9, width: 6, height: 16, rx: 3 }),
-    svg('rect', { class: 'mark__bar mark__bar--accent', x: 19, y: 3, width: 6, height: 22, rx: 3 }));
+  return h('img', { class: cls, src: 'assets/img/logo-mark.png', alt: '', width: 298, height: 148, decoding: 'async' });
 }
 
 async function load() {
@@ -102,7 +99,7 @@ function renderHeader() {
   const brand = h('a', { class: 'brand', href: 'index.html' }, brandMark(),
     h('span', { class: 'brand__text' },
       h('span', { class: 'brand__name', lang: 'ko' }, S.site.name.ko),
-      h('span', { class: 'brand__sub', lang: 'en' }, S.site.name.en)));
+      h('span', { class: 'brand__sub', lang: 'en' }, S.site.shortName || S.site.name.en)));
 
   const nav = h('nav', { class: 'nav', id: 'site-menu', 'aria-label': t('a11y.mainNav') });
   const ul = h('ul', { class: 'nav__list' });
@@ -230,7 +227,7 @@ function renderFooter() {
   }
   bottom.append(lt('p', { class: 'footer__muted' }, site.license));
   if (site.placeholderMode) bottom.append(h('p', { class: 'footer__muted' }, t('footer.disclaimer')));
-  bottom.append(h('p', { class: 'footer__muted' }, `© ${new Date().getFullYear()} ${site.name.ko} · ${site.name.en} · ${t('footer.updated')} `,
+  bottom.append(h('p', { class: 'footer__muted' }, `© ${new Date().getFullYear()} ${site.name.ko} · ${site.shortName || site.name.en} · ${t('footer.updated')} `,
     h('time', { class: 'mono', datetime: site.updated }, site.updated)));
   footer.append(h('div', { class: 'container' }, cols, bottom));
 }

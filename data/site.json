@@ -6,9 +6,9 @@
   "updated": "2026-12-13",
   "name": {
     "ko": "데이터커뮤니케이션연구소",
-    "en": "Data Communication Lab"
+    "en": "Institute for Data Media and Communication Research"
   },
-  "shortName": "DCL",
+  "shortName": "IDMCR",
   "tagline": {
     "ko": "데이터를 사회가 이해할 수 있는 이야기로",
     "en": "Turning data into understanding"
@@ -23,7 +23,7 @@
       "설문, 실험, 대규모 텍스트 분석을 함께 써서 정보 환경을 살펴보고, 결과를 시민과 정책 담당자가 이해할 수 있는 말로 전합니다."
     ],
     "en": [
-      "[Example] The Data Communication Lab studies how numbers, charts and algorithms shape the way people make judgements.",
+      "[Example] IDMCR studies how numbers, charts and algorithms shape the way people make judgements.",
       "We combine surveys, experiments and large-scale text analysis, and we explain our findings in words that citizens and policymakers can use."
     ]
   },

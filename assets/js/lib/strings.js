@@ -2,12 +2,12 @@
 // so the two key sets are always identical (checked again by scripts/validate.mjs).
 // Content (names, titles, summaries) lives in data/*.json, not here.
 const P = {
-  'site.name': ['데이터커뮤니케이션연구소', 'Data Communication Lab'],
+  'site.name': ['데이터커뮤니케이션연구소', 'IDMCR'],
 
   // page titles and ledes (static HTML holds the Korean copy)
   'page.home.title': ['홈', 'Home'],
   'page.about.title': ['소개', 'About'],
-  'page.about.lede': ['데이터커뮤니케이션연구소가 무엇을, 왜, 어떻게 연구하는지 소개합니다.', 'What the Data Communication Lab studies, why, and how.'],
+  'page.about.lede': ['데이터커뮤니케이션연구소가 무엇을, 왜, 어떻게 연구하는지 소개합니다.', 'What IDMCR studies, why, and how.'],
   'page.research.title': ['연구', 'Research'],
   'page.research.lede': ['진행 중인 프로젝트와 연구 분야를 살펴보세요. 각 프로젝트에는 쉬운 요약과 결과물이 함께 있습니다.', 'Browse our projects and research areas. Each project has a plain-language summary and its outputs.'],
   'page.project.title': ['프로젝트', 'Project'],

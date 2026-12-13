@@ -8,7 +8,7 @@
 
 Text, summaries, charts and data descriptions on this site (text in `data/*.json` and images in `assets/img/`)
 are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
-You may share and adapt them if you credit "Data Communication Lab".
+You may share and adapt them if you credit "데이터커뮤니케이션연구소 (IDMCR)".
 
 예외 / Exceptions
 - 논문 원문은 각 출판사의 정책을 따릅니다. / Published papers follow each publisher's policy.

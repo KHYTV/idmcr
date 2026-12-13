@@ -1,4 +1,4 @@
-# 데이터커뮤니케이션연구소 / Data Communication Lab website
+# 데이터커뮤니케이션연구소 / Institute for Data Media and Communication Research (IDMCR) website
 
 Static website for a university research lab. Plain HTML, CSS and vanilla JavaScript (ES modules).
 **No build step, no framework, no CDN, no npm dependencies.** Hosted on GitHub Pages.
@@ -45,7 +45,7 @@ GitHub Pages caches files for up to 10 minutes; use Ctrl+F5 to see changes. Ther
 ```
 index.html … 404.html        13 pages (BLUEPRINT §2.1). body[data-page] picks the JS module, body[data-section] the active menu item
 assets/css/                  tokens.css (design tokens, binding) · base.css · components.css · pages.css · print.css
-assets/img/                  logo.svg · favicon.svg · icons.svg (sprite) · hero-signal.svg · og/ people/ projects/ news/ (empty)
+assets/img/                  logo-mark.png · favicon.png · apple-touch-icon.png · icons.svg (sprite) · hero-signal.svg · og/ people/ projects/ news/ (empty)
 assets/js/lang-init.js       classic script in <head>: resolves ko/en before paint (no flash), sets .js class
 assets/js/boot.js            module entry: initI18n → renderLayout → import pages/<data-page>.js → render(ctx)
 assets/js/lib/               config · strings (UI text ko/en) · i18n · data · dom · url · list · cite · layout · components · charts
