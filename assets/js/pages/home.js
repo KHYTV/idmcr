@@ -10,7 +10,17 @@ const NAMES = ['site', 'areas', 'projects', 'publications', 'people', 'news', 't
 const COVER_AREAS = ['misinfo', 'health', 'dataviz', 'platforms', 'methods'];
 
 export async function render(ctx) {
+  photoSets = await loadPhotoSets();
   await withData(ctx.root, NAMES, loadData, (D) => build(ctx.root, D));
+}
+
+/** Size sets of real photos, written by scripts/photos.py. Missing or broken → photos load as plain <img>. */
+let photoSets = {};
+async function loadPhotoSets() {
+  try {
+    const r = await fetch(new URL('../../img/photos/index.json', import.meta.url), { cache: 'no-cache' });
+    return r.ok ? ((await r.json()).images || {}) : {};
+  } catch { return {}; }
 }
 
 const COVER_POOL = [...COVER_AREAS, 'extra-1', 'extra-2', 'extra-3', 'extra-4', 'default'];
@@ -28,9 +38,18 @@ const COVER_WIDTHS = [400, 800, 1200];
 // card column width: 1 column < 640px, 2 columns < 1024px, then 3 columns in a ~1200px container
 const COVER_SIZES = '(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw';
 
-/** <picture> with WebP + JPEG srcsets for a generated image set; a plain <img> for any other URL (e.g. a real photo). */
+/** <picture> with WebP + JPEG srcsets for a generated cover or a processed photo; a plain <img> for any other URL. */
 function responsiveImg(src, attrs, sizes) {
-  if (typeof src === 'string') return h('img', { ...attrs, src });
+  if (typeof src === 'string') {
+    const p = photoSets[src];
+    if (!p || !Array.isArray(p.widths) || !p.widths.length) return h('img', { ...attrs, src });
+    const stem = src.slice(0, -4);
+    const set = (ext) => p.widths.map((w) => `${stem}-${w}.${ext} ${w}w`).join(', ');
+    const dims = p.width && p.height ? { width: p.width, height: p.height } : {};
+    return h('picture', null,
+      h('source', { type: 'image/webp', srcset: set('webp'), sizes }),
+      h('img', { ...attrs, ...dims, src, srcset: set('jpg'), sizes }));
+  }
   const set = (ext) => src.widths.map((w) => `${src.stem}-${w}.${ext} ${w}w`).join(', ');
   const fallback = `${src.stem}-${src.widths[Math.min(1, src.widths.length - 1)]}.jpg`;
   return h('picture', null,
