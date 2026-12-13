@@ -1,110 +1,112 @@
-// index.html (BLUEPRINT §4.1): 8 sections in fixed order.
-import { h, lt, icon, mailto } from '../lib/dom.js';
-import { t, tr, formatNumber, parseDate } from '../lib/i18n.js';
-import { loadData, resolve, isOpen } from '../lib/data.js';
-import { projectHref, pubHref } from '../lib/url.js';
-import { withData, sectionHead, pathCard, newsCard, toolCard, statusPill, areaMarker, exampleBadge, badge, timeEl, authorList, isNew } from '../lib/components.js';
-import { renderFigure, heroArt } from '../lib/charts.js';
+// index.html: photo hero with an overlay box, a masonry feed of image cards, then a participation box.
+// Layout pattern follows large university-lab homepages; content comes from data/*.json.
+import { h, lt, mailto } from '../lib/dom.js';
+import { t, tr } from '../lib/i18n.js';
+import { loadData, isOpen } from '../lib/data.js';
+import { projectHref, newsHref, pubHref } from '../lib/url.js';
+import { withData, exampleBadge, timeEl } from '../lib/components.js';
 
 const NAMES = ['site', 'areas', 'projects', 'publications', 'people', 'news', 'tools', 'opportunities', 'figures'];
+const COVER_AREAS = ['misinfo', 'health', 'dataviz', 'platforms', 'methods'];
 
 export async function render(ctx) {
   await withData(ctx.root, NAMES, loadData, (D) => build(ctx.root, D));
 }
 
+const COVER_POOL = [...COVER_AREAS, 'extra-1', 'extra-2', 'extra-3', 'extra-4', 'default'];
+let usedCovers = new Set();
+/** Placeholder cover: the item's area image if still unused on the page, otherwise the next unused one. */
+function cover(areaId) {
+  const pick = COVER_AREAS.includes(areaId) && !usedCovers.has(areaId) ? areaId : COVER_POOL.find((c) => !usedCovers.has(c)) || 'default';
+  usedCovers.add(pick);
+  return 'assets/img/covers/' + pick + '.jpg';
+}
+
+/** One feed card: cover image, kicker, linked title (whole card clickable), dek, "Learn more". */
+function feedCard({ href, external, img, kicker, date, title, text, item, size }) {
+  const linkAttrs = { class: 'card__link', href };
+  if (external) Object.assign(linkAttrs, { target: '_blank', rel: 'noopener' });
+  return h('article', { class: ['feed-card', size && 'feed-card--' + size] },
+    h('img', { class: 'feed-card__img', src: img, alt: '', width: 800, height: 500, loading: 'lazy', decoding: 'async' }),
+    h('div', { class: 'feed-card__body' },
+      h('p', { class: 'feed-card__kicker' }, h('span', null, kicker), date ? timeEl(date) : null, exampleBadge(item)),
+      h('h3', { class: 'feed-card__title' }, lt('a', linkAttrs, title),
+        external ? h('span', { class: 'visually-hidden' }, ' ' + t('a11y.newTab')) : null),
+      text ? lt('p', { class: 'feed-card__text' }, text) : null,
+      h('span', { class: 'feed-card__more', 'aria-hidden': 'true' }, t('home.learnMore'), ' ›')));
+}
+
 function build(root, D) {
   const site = D.site;
-  // 1. hero
-  const activeCount = D.projects.filter((p) => p.status === 'active').length;
-  const openTools = D.tools.filter((x) => x.access === 'open').length;
-  const stat = (value, label) => h('div', { class: 'stat', role: 'listitem' }, h('span', { class: 'stat__value' }, formatNumber(value)), h('span', { class: 'stat__label' }, label));
-  const hero = h('section', { class: 'hero', 'aria-labelledby': 'hero-title' }, h('div', { class: 'container hero__grid' },
-    h('div', null,
-      h('p', { class: 'eyebrow', lang: 'en' }, t('home.eyebrow')),
-      lt('h1', { id: 'hero-title' }, site.tagline),
-      lt('p', { class: 'lede' }, site.mission),
-      h('div', { class: 'btn-row' },
-        h('a', { class: 'btn btn--primary', href: 'research.html' }, t('home.explore')),
-        h('a', { class: 'btn btn--secondary', href: 'join.html' }, t('home.getInvolved'))),
-      h('div', { class: 'stats', role: 'list', 'aria-label': t('home.stats') },
-        stat(activeCount, t('home.stat.active')), stat(D.publications.length, t('home.stat.pubs')), stat(openTools, t('home.stat.tools')))),
-    h('div', { class: 'hero__art' }, heroArt())));
+  usedCovers = new Set();
 
-  // 2. paths
-  const paths = h('section', { class: 'section', 'aria-labelledby': 'paths-title' }, h('div', { class: 'container' },
-    sectionHead(t('home.paths'), null, 'h2', 'paths-title'),
-    h('div', { class: 'paths' },
-      pathCard('path-student', t('path.students.title'), t('path.students.text'), 'join.html#students'),
-      pathCard('path-research', t('path.researchers.title'), t('path.researchers.text'), 'publications.html'),
-      pathCard('path-press', t('path.press.title'), t('path.press.text'), 'about.html#press'),
-      pathCard('path-partner', t('path.partners.title'), t('path.partners.text'), 'join.html#collaborate'))));
+  // 1. hero: full-bleed image + white overlay box (mission + one action)
+  const hero = h('section', { class: 'home-hero', 'aria-labelledby': 'hero-title' },
+    h('img', { class: 'home-hero__img', src: site.heroImage || 'assets/img/hero.jpg', alt: '', width: 2400, height: 1000, fetchpriority: 'high' }),
+    h('div', { class: 'container home-hero__inner' },
+      h('div', { class: 'home-hero__box' },
+        lt('h1', { id: 'hero-title', class: 'home-hero__title' }, site.tagline),
+        lt('p', { class: 'home-hero__text' }, site.mission),
+        h('a', { class: 'btn btn--primary', href: 'research.html' }, t('home.ourResearch')))));
 
-  // 3. featured research
-  const fp = D.projectsById.get(site.featured && site.featured.project) || D.projects.find((p) => p.status === 'active');
-  let featured = null;
-  if (fp) {
-    const fig = fp.figure && D.figuresById.get(fp.figure);
-    featured = h('section', { class: 'section', 'aria-labelledby': 'featured-title' }, h('div', { class: 'container' },
-      sectionHead(t('home.featured'), null, 'h2', 'featured-title'),
-      h('div', { class: 'featured' },
-        h('div', null,
-          h('div', { class: 'badge-row' }, resolve(fp.areas, D.areasById).map(areaMarker), statusPill(fp.status), exampleBadge(fp)),
-          lt('h3', null, fp.title),
-          h('div', { class: 'plain-box' }, h('span', { class: 'plain-box__label' }, t('common.plain')), lt('p', null, fp.summary)),
-          h('a', { class: 'btn btn--primary', href: projectHref(fp.id) }, t('common.viewProject'))),
-        h('div', null, fig ? renderFigure(fig) : heroArt()))));
-  }
+  // 2. feed: pinned item, active projects, latest news, newest publication and tool
+  const byDate = (a, b) => String(b.date || '').localeCompare(String(a.date || ''));
+  const news = [...D.news].sort(byDate);
+  const pinned = news.find((n) => n.pinned);
+  const restNews = news.filter((n) => n !== pinned);
+  const projects = D.projects.filter((p) => p.status === 'active');
+  const pub = [...D.publications].sort((a, b) => (b.year - a.year) || byDate(a, b))[0];
+  const tool = [...D.tools].sort((a, b) => String(b.released).localeCompare(String(a.released)))[0];
 
-  // 4. research areas
-  const areas = [...D.areas].sort((a, b) => a.order - b.order);
-  const areasSec = h('section', { class: 'section section--surface', 'aria-labelledby': 'areas-title' }, h('div', { class: 'container' },
-    sectionHead(t('home.areas'), { href: 'research.html#areas' }, 'h2', 'areas-title'),
-    h('div', { class: 'areas-grid' }, areas.map((a) => {
-      const n = D.projects.filter((p) => p.areas.includes(a.id)).length;
-      return h('article', { class: 'card area-tile', 'data-area': a.color },
-        icon(a.icon),
-        h('h3', { class: 'card__title' }, lt('a', { class: 'card__link', href: 'research.html?area=' + encodeURIComponent(a.id) }, a.name)),
-        lt('p', { class: 'card__text small' }, a.summary),
-        h('span', { class: 'count' }, t('common.projectsCount', { n })));
-    }))));
+  const newsCardOf = (n) => feedCard({
+    href: n.category === 'media' && n.externalUrl ? n.externalUrl : newsHref(n.id),
+    external: n.category === 'media' && !!n.externalUrl,
+    img: n.image || cover(n.areas && n.areas[0]),
+    kicker: t('news.category.' + n.category), date: n.date, title: n.title, text: n.summary, item: n,
+  });
+  const projectCardOf = (p) => feedCard({
+    href: projectHref(p.id), img: cover(p.areas[0]), kicker: t('home.kicker.project'),
+    title: p.title, text: p.summary, item: p,
+  });
 
-  // 5. latest news (pinned + newest, 3 total) + upcoming strip
-  const sorted = [...D.news].sort((a, b) => b.date.localeCompare(a.date));
-  const pinned = sorted.find((n) => n.pinned);
-  const latest = [pinned, ...sorted.filter((n) => n !== pinned)].filter(Boolean).slice(0, 3);
-  const now = new Date();
-  const upcoming = D.news.filter((n) => n.category === 'event' && n.event && parseDate(n.event.start) >= now)
-    .sort((a, b) => a.event.start.localeCompare(b.event.start))[0];
-  const newsSec = h('section', { class: 'section', 'aria-labelledby': 'news-title' }, h('div', { class: 'container' },
-    sectionHead(t('home.news'), { href: 'news.html' }, 'h2', 'news-title'),
-    upcoming ? h('p', { class: 'upcoming-strip' }, h('strong', null, t('home.upcoming')), timeEl(upcoming.event.start), lt('a', { href: 'news-item.html?id=' + encodeURIComponent(upcoming.id) }, upcoming.title)) : null,
-    h('div', { class: 'grid grid--3' }, latest.map((n) => newsCard(n, D)))));
+  const items = [
+    pinned && newsCardOf(pinned),
+    projects[0] && projectCardOf(projects[0]),
+    restNews[0] && newsCardOf(restNews[0]),
+    projects[1] && projectCardOf(projects[1]),
+    pub && feedCard({ href: pubHref(pub.id), img: cover(pub.areas && pub.areas[0]), kicker: t('pub.type.' + pub.type), title: pub.title, text: pub.plain || pub.summary, item: pub }),
+    restNews[1] && newsCardOf(restNews[1]),
+    projects[2] && projectCardOf(projects[2]),
+    tool && feedCard({ href: 'data-tools.html#tool-' + encodeURIComponent(tool.id), img: cover(tool.areas && tool.areas[0]), kicker: t('home.kicker.tool'), title: tool.name, text: tool.summary || tool.description, item: tool }),
+    restNews[2] && newsCardOf(restNews[2]),
+  ].filter(Boolean);
 
-  // 6. recent publications
-  const pubs = [...D.publications].sort((a, b) => (b.year - a.year) || String(b.date || '').localeCompare(String(a.date || ''))).slice(0, 3);
-  const pubSec = h('section', { class: 'section section--surface', 'aria-labelledby': 'pubs-title' }, h('div', { class: 'container' },
-    sectionHead(t('home.pubs'), { href: 'publications.html' }, 'h2', 'pubs-title'),
-    h('ul', { class: 'compact-list' }, pubs.map((p) => h('li', null,
-      h('div', { class: 'badge-row' }, h('span', { class: 'badge badge--type' }, t('pub.type.' + p.type)), exampleBadge(p), isNew(p.date) ? badge('new', t('badge.new')) : null),
-      h('h3', null, lt('a', { href: pubHref(p.id) }, p.title)),
-      h('p', { class: 'small' }, authorList(p.authors, D.peopleById)),
-      h('p', { class: 'small muted' }, h('em', null, tr(p.venue)), ', ', String(p.year)))))));
+  const feed = h('section', { class: 'section home-feed', 'aria-labelledby': 'feed-title' }, h('div', { class: 'container' },
+    h('h2', { id: 'feed-title', class: 'visually-hidden' }, t('home.feedTitle')),
+    h('div', { class: 'feed' }, items),
+    h('p', { class: 'home-feed__more' },
+      h('a', { href: 'news.html' }, t('home.allNews'), ' ›'),
+      h('a', { href: 'research.html' }, t('home.allResearch'), ' ›'))));
 
-  // 7. data & tools (2 newest)
-  const tools = [...D.tools].sort((a, b) => String(b.released).localeCompare(String(a.released))).slice(0, 2);
-  const toolSec = h('section', { class: 'section', 'aria-labelledby': 'tools-title' }, h('div', { class: 'container' },
-    sectionHead(t('home.tools'), { href: 'data-tools.html' }, 'h2', 'tools-title'),
-    h('div', { class: 'grid grid--2' }, tools.map((x) => toolCard(x, D))),
-    h('p', { class: 'small muted' }, t('home.toolsNote'))));
+  // 3. participation box (studies recruiting now) + positions
+  const studies = D.opportunities.filter((o) => o.kind === 'study' && isOpen(o));
+  const positions = D.opportunities.filter((o) => o.kind === 'position' && isOpen(o));
+  const join = h('section', { class: 'section section--surface', 'aria-labelledby': 'join-title' }, h('div', { class: 'container join-grid' },
+    h('div', { class: 'join-box' },
+      h('h2', { id: 'join-title' }, t('home.participate')),
+      h('p', null, t('home.participateText')),
+      studies.length
+        ? h('ul', { class: 'join-box__list' }, studies.map((o) => h('li', null,
+            lt('a', { href: 'join.html#participate' }, o.title), exampleBadge(o),
+            o.closes ? h('span', { class: 'small muted' }, ' · ', t('home.closes'), ' ', timeEl(o.closes)) : null)))
+        : h('p', { class: 'muted' }, t('home.noStudies')),
+      h('a', { class: 'btn btn--primary', href: 'join.html#participate' }, t('home.participateCta'))),
+    h('div', { class: 'join-box join-box--alt' },
+      h('h2', null, positions.length ? t('home.recruitOpen') : t('home.recruitClosed')),
+      h('p', null, positions.length ? t('home.recruitOpenText', { n: positions.length }) : t('home.recruitClosedText')),
+      positions.length
+        ? h('a', { class: 'btn btn--secondary', href: 'join.html#positions' }, t('home.recruitCta'))
+        : h('a', { class: 'btn btn--secondary', href: mailto(site.email, t('mail.apply')) }, t('home.recruitClosedCta')))));
 
-  // 8. recruitment band (D42)
-  const openPos = D.opportunities.filter((o) => o.kind === 'position' && isOpen(o));
-  const band = h('section', { class: 'recruit-band', 'aria-labelledby': 'recruit-title' }, h('div', { class: 'container recruit-band__inner' },
-    openPos.length
-      ? [h('div', null, h('h2', { id: 'recruit-title' }, t('home.recruitOpen')), h('p', null, t('home.recruitOpenText', { n: openPos.length }))),
-         h('a', { class: 'btn btn--accent', href: 'join.html#positions' }, t('home.recruitCta'))]
-      : [h('div', null, h('h2', { id: 'recruit-title' }, t('home.recruitClosed')), h('p', null, t('home.recruitClosedText'))),
-         h('a', { class: 'btn btn--accent', href: mailto(site.email, t('mail.apply')) }, t('home.recruitClosedCta'))]));
-
-  root.append(...[hero, paths, featured, areasSec, newsSec, pubSec, toolSec, band].filter(Boolean));
+  root.append(hero, feed, join);
 }

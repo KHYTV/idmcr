@@ -3,6 +3,8 @@
 // Content (names, titles, summaries) lives in data/*.json, not here.
 const P = {
   'site.name': ['데이터커뮤니케이션연구소', 'IDMCR'],
+  'org.jbnu': ['전북대학교', 'Jeonbuk National University'],
+  'org.affiliated': ['전북대학교 부설 연구소', 'An institute of Jeonbuk National University'],
 
   // page titles and ledes (static HTML holds the Korean copy)
   'page.home.title': ['홈', 'Home'],
@@ -231,6 +233,18 @@ const P = {
   'chart.stat': ['주요 수치', 'Key numbers'],
 
   // home
+  'home.ourResearch': ['우리 연구 보기', 'Our research'],
+  'home.learnMore': ['자세히 보기', 'Learn more'],
+  'home.kicker.project': ['연구 프로젝트', 'Research project'],
+  'home.kicker.tool': ['데이터·도구', 'Data & tools'],
+  'home.feedTitle': ['소식과 연구', 'News and research'],
+  'home.allNews': ['소식 모두 보기', 'All news'],
+  'home.allResearch': ['연구 모두 보기', 'All research'],
+  'home.participate': ['연구에 참여해 주세요', 'Take part in our research'],
+  'home.participateText': ['진행 중인 설문과 실험에 참여하면, 사람들이 데이터를 어떻게 읽고 이해하는지 밝히는 일에 힘을 보태게 됩니다. 참여는 언제나 자발적이며 언제든 그만둘 수 있습니다.', 'Join an ongoing survey or study and help us learn how people read and understand data. Taking part is always voluntary, and you can stop at any time.'],
+  'home.noStudies': ['지금 모집 중인 연구는 없습니다. 새 연구 소식은 뉴스레터로 알려 드립니다.', 'No studies are recruiting right now. Subscribe to our newsletter to hear about new ones.'],
+  'home.participateCta': ['연구 참여 안내', 'How to take part'],
+  'home.closes': ['마감', 'closes'],
   'home.eyebrow': ['DATA · COMMUNICATION · SOCIETY', 'DATA · COMMUNICATION · SOCIETY'],
   'home.explore': ['연구 둘러보기', 'Explore research'],
   'home.getInvolved': ['참여하기', 'Get involved'],

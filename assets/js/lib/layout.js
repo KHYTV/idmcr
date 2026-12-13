@@ -85,9 +85,22 @@ function hrefMatches(href) {
   return 1;
 }
 
+const JBNU_URL = 'https://www.jbnu.ac.kr';
+
+/** Parent-university bar above the sticky header (scrolls away), like a university-site utility bar. */
+function renderUtilBar(header) {
+  const old = document.getElementById('util-bar');
+  if (old) old.remove();
+  const bar = h('div', { class: 'util-bar', id: 'util-bar' }, h('div', { class: 'container util-bar__inner' },
+    externalLink(JBNU_URL, h('img', { src: 'assets/img/jbnu-logo-white.png', alt: t('org.jbnu'), width: 198, height: 50 }), { class: 'util-bar__logo' }),
+    h('span', { class: 'util-bar__text' }, t('org.affiliated'))));
+  header.parentNode.insertBefore(bar, header);
+}
+
 function renderHeader() {
   const header = document.getElementById('site-header');
   if (!header) return;
+  renderUtilBar(header);
   const hadFocus = document.activeElement && document.activeElement.id;
   if (!S.menu || !S.site) {
     // Fallback: keep the static nav, add the language toggle once.
@@ -205,7 +218,8 @@ function renderFooter() {
   const brand = h('div', { class: 'footer__brand' }, brandMark('brand__mark'),
     h('p', { class: 'footer__brand-name' }, h('span', { lang: 'ko' }, site.name.ko), h('br'), h('span', { lang: 'en' }, site.name.en)),
     lt('p', null, site.mission),
-    lt('p', { class: 'footer__muted' }, site.affiliation));
+    lt('p', { class: 'footer__muted' }, site.affiliation),
+    externalLink(JBNU_URL, h('img', { src: 'assets/img/jbnu-logo.png', alt: t('org.jbnu'), width: 198, height: 50 }), { class: 'footer__parent' }));
   const cols = h('div', { class: 'footer__cols' }, brand);
   if (S.menu) {
     const nav = h('nav', { class: 'footer__nav', 'aria-label': t('a11y.footerNav') });
