@@ -1,7 +1,7 @@
 /* Design tokens: BLUEPRINT §3.1 (binding). Edit values here only. */
 :root {
   /* colour */
-  --c-ink:#0E2440; --c-text:#1B2730; --c-muted:#4A5A66;
+  --c-ink:#0E2440; --c-text:#2E2D29; --c-muted:#4A5A66;
   --c-primary:#0B396B; --c-primary-hover:#082A50; --c-primary-soft:#E8EEF6;
   --c-accent:#981D4B; --c-accent-soft:#FBEAF0;
   --c-surface:#F4F7F8; --c-bg:#FFFFFF; --c-border:#D5DDE2; --c-border-strong:#6E808C;
@@ -25,7 +25,8 @@
   /* shape */
   --radius-sm:6px; --radius-md:12px; --radius-pill:999px;
   --shadow-1:0 1px 2px rgba(14,36,64,.06), 0 4px 12px rgba(14,36,64,.06);
+  --shadow-card:0 3px 6px rgba(0,0,0,.13), 0 3px 6px rgba(0,0,0,.10); --c-card-border:#E3E3E3; --c-footer-local:#F4F4F4;
   /* layout */
-  --container:1200px; --header-h:64px;
+  --container:1320px; --header-h:64px;
 }
-@media (min-width:1024px){ :root{ --fs-body:1.0625rem; --header-h:72px; } }
+@media (min-width:1024px){ :root{ --fs-body:1.125rem; --header-h:0px; } }

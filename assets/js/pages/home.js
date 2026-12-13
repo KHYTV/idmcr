@@ -79,9 +79,9 @@ function build(root, D) {
   const hero = h('section', { class: 'home-hero', 'aria-labelledby': 'hero-title' },
     responsiveImg(site.heroImage || { stem: 'assets/img/hero', widths: HERO_WIDTHS },
       { class: 'home-hero__img', alt: '', width: 2400, height: 1000, fetchpriority: 'high' }, '100vw'),
-    h('div', { class: 'container home-hero__inner' },
+    h('div', { class: 'home-hero__inner' },
       h('div', { class: 'home-hero__box' },
-        lt('h1', { id: 'hero-title', class: 'home-hero__title' }, site.tagline),
+        lt('h1', { id: 'hero-title', class: 'visually-hidden' }, site.name),
         lt('p', { class: 'home-hero__text' }, site.mission),
         h('a', { class: 'btn btn--primary', href: 'research.html' }, t('home.ourResearch')))));
 
@@ -127,7 +127,7 @@ function build(root, D) {
   // 3. participation box (studies recruiting now) + positions
   const studies = D.opportunities.filter((o) => o.kind === 'study' && isOpen(o));
   const positions = D.opportunities.filter((o) => o.kind === 'position' && isOpen(o));
-  const join = h('section', { class: 'section section--surface', 'aria-labelledby': 'join-title' }, h('div', { class: 'container join-grid' },
+  const join = h('section', { class: 'section', 'aria-labelledby': 'join-title' }, h('div', { class: 'container join-grid' },
     h('div', { class: 'join-box' },
       h('h2', { id: 'join-title' }, t('home.participate')),
       h('p', null, t('home.participateText')),

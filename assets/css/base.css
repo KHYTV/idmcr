@@ -9,7 +9,7 @@ body {
 }
 :lang(ko) { line-height: var(--lh-ko); }
 :lang(en) { line-height: var(--lh-en); }
-h1, h2, h3, h4 { color: var(--c-ink); line-height: var(--lh-heading); margin: 0 0 var(--sp-3); font-weight: 700; }
+h1, h2, h3, h4 { color: var(--c-text); line-height: var(--lh-heading); margin: 0 0 var(--sp-3); font-weight: 700; }
 h1 { font-size: var(--fs-h1); }
 h2 { font-size: var(--fs-h2); }
 h3 { font-size: var(--fs-h3); font-weight: 600; }
@@ -35,6 +35,7 @@ main:focus { outline: none; }
 
 .container { max-width: var(--container); margin: 0 auto; padding: 0 var(--sp-4); }
 @media (min-width:768px) { .container { padding: 0 var(--sp-6); } }
+@media (min-width:1024px) { .container { padding: 0 40px; } }
 .prose { max-width: var(--measure); }
 .section { padding-block: var(--sp-7); }
 @media (min-width:1024px) { .section { padding-block: var(--sp-8); } }

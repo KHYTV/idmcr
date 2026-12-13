@@ -14,6 +14,16 @@ export function brandMark(cls = 'brand__mark') {
   return h('img', { class: cls, src: 'assets/img/logo-mark.png', alt: '', width: 298, height: 148, decoding: 'async' });
 }
 
+/** Lockup: logo mark | site name (current language). Long English name collapses to the short name on narrow screens. */
+function lockup(extraCls) {
+  const site = S.site;
+  return h('a', { class: ['brand', extraCls], href: 'index.html' }, brandMark(),
+    h('span', { class: 'brand__rule', 'aria-hidden': 'true' }),
+    h('span', { class: 'brand__text' },
+      h('span', { class: 'brand__name' }, tr(site.name)),
+      site.shortName && getLang() === 'en' ? h('span', { class: 'brand__short', 'aria-hidden': 'true' }, site.shortName) : null));
+}
+
 async function load() {
   if (S.loaded) return;
   S.loaded = true;
@@ -87,13 +97,12 @@ function hrefMatches(href) {
 
 const JBNU_URL = 'https://www.jbnu.ac.kr';
 
-/** Parent-university bar above the sticky header (scrolls away), like a university-site utility bar. */
+/** Thin parent-university bar above the header: the university logo only. */
 function renderUtilBar(header) {
   const old = document.getElementById('util-bar');
   if (old) old.remove();
   const bar = h('div', { class: 'util-bar', id: 'util-bar' }, h('div', { class: 'container util-bar__inner' },
-    externalLink(JBNU_URL, h('img', { src: 'assets/img/jbnu-logo-white.png', alt: t('org.jbnu'), width: 198, height: 50 }), { class: 'util-bar__logo' }),
-    h('span', { class: 'util-bar__text' }, t('org.affiliated'))));
+    externalLink(JBNU_URL, h('img', { src: 'assets/img/jbnu-logo-white.png', alt: t('org.affiliated'), width: 198, height: 50 }), { class: 'util-bar__logo' })));
   header.parentNode.insertBefore(bar, header);
 }
 
@@ -109,10 +118,7 @@ function renderHeader() {
     return;
   }
   clear(header);
-  const brand = h('a', { class: 'brand', href: 'index.html' }, brandMark(),
-    h('span', { class: 'brand__text' },
-      h('span', { class: 'brand__name', lang: 'ko' }, S.site.name.ko),
-      h('span', { class: 'brand__sub', lang: 'en' }, S.site.shortName || S.site.name.en)));
+  const brand = lockup();
 
   const nav = h('nav', { class: 'nav', id: 'site-menu', 'aria-label': t('a11y.mainNav') });
   const ul = h('ul', { class: 'nav__list' });
@@ -152,7 +158,8 @@ function renderHeader() {
   }, icon('menu'));
   actions.append(navToggle);
 
-  header.append(h('div', { class: 'container site-header__inner' }, brand, nav, actions));
+  // desktop: row 1 = lockup + actions, row 2 = nav (right-aligned); mobile: one row, nav drops down
+  header.append(h('div', { class: 'container site-header__inner' }, brand, actions, nav));
   if (hadFocus) { const el = document.getElementById(hadFocus); if (el) el.focus({ preventScroll: true }); }
 }
 
@@ -215,12 +222,12 @@ function renderFooter() {
   if (!footer || !S.site) return;
   clear(footer);
   const site = S.site;
-  const brand = h('div', { class: 'footer__brand' }, brandMark('brand__mark'),
-    h('p', { class: 'footer__brand-name' }, h('span', { lang: 'ko' }, site.name.ko), h('br'), h('span', { lang: 'en' }, site.name.en)),
-    lt('p', null, site.mission),
-    lt('p', { class: 'footer__muted' }, site.affiliation),
-    externalLink(JBNU_URL, h('img', { src: 'assets/img/jbnu-logo.png', alt: t('org.jbnu'), width: 198, height: 50 }), { class: 'footer__parent' }));
-  const cols = h('div', { class: 'footer__cols' }, brand);
+
+  // 1. local footer (light): lockup + action, link columns, contact line
+  const head = h('div', { class: 'footer-local__head' }, lockup('brand--footer'));
+  const cta = S.menu && S.menu.cta;
+  if (cta) head.append(lt('a', { class: 'btn btn--primary', href: cta.href }, cta.label));
+  const local = h('div', { class: 'footer-local' }, h('div', { class: 'container' }, head));
   if (S.menu) {
     const nav = h('nav', { class: 'footer__nav', 'aria-label': t('a11y.footerNav') });
     for (const group of S.menu.footer) {
@@ -231,19 +238,27 @@ function renderFooter() {
       }
       nav.append(h('div', null, lt('h2', null, group.heading), ul));
     }
-    cols.append(nav);
+    local.firstChild.append(nav);
   }
-  const bottom = h('div', { class: 'footer__bottom' });
-  bottom.append(h('p', null, lt('span', null, site.address), ' · ', h('a', { href: mailto(site.email) }, site.email), ' · ', h('a', { href: 'about.html#contact' }, t('footer.directions'))));
+  local.firstChild.append(h('p', { class: 'footer-local__contact' },
+    lt('span', null, site.address), ' · ', h('a', { href: mailto(site.email) }, site.email), ' · ', h('a', { href: 'about.html#contact' }, t('footer.directions'))));
+
+  // 2. global footer (dark): university logo + utility links + legal lines
+  const legal = h('div', { class: 'footer-global__links' });
   if (S.menu) {
     const util = S.menu.utility.filter((u) => u.visible !== false);
-    if (util.length) bottom.append(h('nav', { class: 'footer__utility', 'aria-label': t('a11y.utilityNav') }, util.map((u) => (u.external ? externalLink(u.href, tr(u.label)) : lt('a', { href: u.href }, u.label)))));
+    if (util.length) legal.append(h('nav', { class: 'footer__utility', 'aria-label': t('a11y.utilityNav') }, util.map((u) => (u.external ? externalLink(u.href, tr(u.label)) : lt('a', { href: u.href }, u.label)))));
   }
-  bottom.append(lt('p', { class: 'footer__muted' }, site.license));
-  if (site.placeholderMode) bottom.append(h('p', { class: 'footer__muted' }, t('footer.disclaimer')));
-  bottom.append(h('p', { class: 'footer__muted' }, `© ${new Date().getFullYear()} ${site.name.ko} · ${site.shortName || site.name.en} · ${t('footer.updated')} `,
+  legal.append(lt('p', null, site.affiliation));
+  legal.append(lt('p', null, site.license));
+  if (site.placeholderMode) legal.append(h('p', null, t('footer.disclaimer')));
+  legal.append(h('p', null, `© ${new Date().getFullYear()} ${tr(site.name)} · ${t('footer.updated')} `,
     h('time', { class: 'mono', datetime: site.updated }, site.updated)));
-  footer.append(h('div', { class: 'container' }, cols, bottom));
+  const global = h('div', { class: 'footer-global' }, h('div', { class: 'container footer-global__inner' },
+    externalLink(JBNU_URL, h('img', { src: 'assets/img/jbnu-logo-white.png', alt: t('org.jbnu'), width: 198, height: 50 }), { class: 'footer-global__logo' }),
+    legal));
+
+  footer.append(local, global);
 }
 
 /* ---------- breadcrumb ---------- */
