@@ -32,7 +32,7 @@
       "start": "2027-03",
       "end": null,
       "areas": [
-        "misinfo"
+        "environment"
       ],
       "lead": [
         "prof-a"
@@ -86,8 +86,7 @@
       "start": "2025-09",
       "end": null,
       "areas": [
-        "platforms",
-        "methods"
+        "digital-media"
       ],
       "lead": [
         "researcher-a"
@@ -150,8 +149,8 @@
       "start": "2025-03",
       "end": null,
       "areas": [
-        "health",
-        "misinfo"
+        "local-public",
+        "digital-media"
       ],
       "lead": [
         "prof-a"
@@ -217,7 +216,7 @@
       "start": "2024-09",
       "end": null,
       "areas": [
-        "dataviz"
+        "digital-media"
       ],
       "lead": [
         "prof-b"
@@ -278,7 +277,7 @@
       "start": "2023-01",
       "end": "2025-06",
       "areas": [
-        "platforms"
+        "local-public"
       ],
       "lead": [
         "prof-b"
@@ -334,7 +333,7 @@
       "start": "2022-03",
       "end": "2024-12",
       "areas": [
-        "methods"
+        "digital-media"
       ],
       "lead": [
         "researcher-c"

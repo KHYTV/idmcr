@@ -49,8 +49,8 @@
       "projects": [],
       "publications": [],
       "areas": [
-        "dataviz",
-        "health"
+        "digital-media",
+        "local-public"
       ],
       "placeholder": true
     },
@@ -95,7 +95,7 @@
         "2026-prof-a-correction"
       ],
       "areas": [
-        "health"
+        "local-public"
       ],
       "placeholder": true
     },
@@ -138,7 +138,7 @@
       ],
       "publications": [],
       "areas": [
-        "health"
+        "local-public"
       ],
       "placeholder": true
     },
@@ -180,7 +180,7 @@
         "2026-researcher-d-chart"
       ],
       "areas": [
-        "dataviz"
+        "digital-media"
       ],
       "placeholder": true
     },
@@ -259,7 +259,7 @@
         "2026-researcher-a-feed"
       ],
       "areas": [
-        "platforms"
+        "digital-media"
       ],
       "placeholder": true
     },
@@ -307,7 +307,7 @@
       "projects": [],
       "publications": [],
       "areas": [
-        "dataviz"
+        "digital-media"
       ],
       "placeholder": true
     },
@@ -345,7 +345,7 @@
       ],
       "publications": [],
       "areas": [
-        "dataviz"
+        "digital-media"
       ],
       "placeholder": true
     },
@@ -388,7 +388,7 @@
       ],
       "publications": [],
       "areas": [
-        "platforms"
+        "digital-media"
       ],
       "placeholder": true
     },
@@ -426,7 +426,7 @@
       ],
       "publications": [],
       "areas": [
-        "health"
+        "local-public"
       ],
       "placeholder": true
     },
@@ -469,7 +469,7 @@
         "2024-prof-b-map"
       ],
       "areas": [
-        "platforms"
+        "local-public"
       ],
       "placeholder": true
     }

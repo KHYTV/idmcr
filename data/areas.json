@@ -3,119 +3,76 @@
   "schemaVersion": 1,
   "items": [
     {
-      "id": "misinfo",
+      "id": "digital-media",
       "name": {
-        "ko": "정보 환경과 허위정보",
-        "en": "Information environments & misinformation"
+        "ko": "디지털 미디어와 데이터",
+        "en": "Digital media and data"
       },
       "summary": {
-        "ko": "잘못된 정보가 어떻게 퍼지고 어떻게 바로잡히는지 연구합니다.",
-        "en": "How false information spreads and how it gets corrected."
+        "ko": "데이터로 국내 미디어 환경과 이용자를 분석합니다.",
+        "en": "Analysing Korea’s media environment and its users through data."
       },
       "description": {
         "ko": [
-          "[예시] 소셜 미디어와 메신저에서 오가는 정보의 정확성, 정정 메시지의 효과, 사람들이 출처를 판단하는 방식을 살펴봅니다."
+          "지능정보미디어 데이터에 기반해 커뮤니케이션과 사회적 특성을 연구합니다.",
+          "HCI·실감미디어 장비를 활용해 이용자 특성을 살피고, 디지털 역량과 윤리를 위한 디지털 미디어 리터러시를 연구합니다."
         ],
         "en": [
-          "[Example] We study the accuracy of information on social media and messaging apps, how corrections work, and how people judge sources."
+          "We study communication and social behaviour using intelligent-media data.",
+          "We examine users with HCI and immersive-media equipment, and research digital media literacy for digital skills and ethics."
         ]
       },
       "icon": "area-1",
       "color": 1,
-      "order": 1,
-      "placeholder": true
+      "order": 1
     },
     {
-      "id": "health",
+      "id": "local-public",
       "name": {
-        "ko": "건강 커뮤니케이션",
-        "en": "Health communication"
+        "ko": "로컬 네트워크와 공공성",
+        "en": "Local networks and the public good"
       },
       "summary": {
-        "ko": "건강 정보를 사람들이 어떻게 찾고 믿고 쓰는지 연구합니다.",
-        "en": "How people find, trust and use health information."
+        "ko": "지역 사회와 연결된 연구로 지속가능한 지역 모델을 제안합니다.",
+        "en": "Research rooted in the local community, proposing sustainable models for the region."
       },
       "description": {
         "ko": [
-          "[예시] 감염병, 만성질환, 정신건강 정보가 전달되는 방식과 그 정보가 행동에 주는 영향을 연구합니다."
+          "지역 성장을 위한 디지털 콘텐츠를 개발하고, 공공 문제를 분석해 해결 방안을 제시합니다.",
+          "학생과 시민이 참여해 만든 데이터를 바탕으로 지역 특성화 연구를 진행해 지역과의 연계를 넓힙니다."
         ],
         "en": [
-          "[Example] We look at how information about infectious disease, chronic illness and mental health is delivered, and how it changes behaviour."
+          "We develop digital content that supports local growth, and analyse public problems to propose solutions.",
+          "Using data contributed by students and citizens, we carry out region-specific research that strengthens ties with the community."
         ]
       },
       "icon": "area-2",
       "color": 2,
-      "order": 2,
-      "placeholder": true
+      "order": 2
     },
     {
-      "id": "dataviz",
+      "id": "environment",
       "name": {
-        "ko": "데이터 시각화와 이해",
-        "en": "Data visualization & literacy"
+        "ko": "환경커뮤니케이션과 데이터 아카이브",
+        "en": "Environmental communication and data archive"
       },
       "summary": {
-        "ko": "그래프가 정확하게 읽히도록 만드는 방법을 연구합니다.",
-        "en": "How to make charts that people read correctly."
+        "ko": "환경 데이터와 아카이브로 국내 환경커뮤니케이션 연구를 이끕니다.",
+        "en": "Leading environmental communication research in Korea through environmental data and our archive."
       },
       "description": {
         "ko": [
-          "[예시] 시민이 그래프를 읽을 때 흔히 하는 실수와, 이를 줄이는 디자인과 교육 방법을 실험으로 확인합니다."
+          "새로 개편한 데이터 아카이브를 바탕으로 환경 데이터를 수집하고 데이터베이스를 구축합니다.",
+          "환경 정책 제안과 거버넌스, 환경 리터러시와 공공성을 연구하고, 이 분야의 전문가를 키웁니다."
         ],
         "en": [
-          "[Example] We run experiments on common chart-reading mistakes and on designs and training that reduce them."
+          "Building on our reorganised data archive, we collect environmental data and build databases.",
+          "We research environmental policy and governance, environmental literacy and the public good, and train specialists in the field."
         ]
       },
       "icon": "area-3",
-      "color": 3,
-      "order": 3,
-      "placeholder": true
-    },
-    {
-      "id": "platforms",
-      "name": {
-        "ko": "플랫폼과 알고리즘",
-        "en": "Platforms & algorithms"
-      },
-      "summary": {
-        "ko": "추천 알고리즘이 무엇을 보여 주는지 측정합니다.",
-        "en": "Measuring what recommendation algorithms show people."
-      },
-      "description": {
-        "ko": [
-          "[예시] 뉴스 피드와 검색 결과를 체계적으로 수집해 어떤 정보가 얼마나 노출되는지 분석합니다."
-        ],
-        "en": [
-          "[Example] We systematically collect feeds and search results to measure which information gets shown, and how often."
-        ]
-      },
-      "icon": "area-4",
-      "color": 4,
-      "order": 4,
-      "placeholder": true
-    },
-    {
-      "id": "methods",
-      "name": {
-        "ko": "계산 방법론",
-        "en": "Computational methods"
-      },
-      "summary": {
-        "ko": "설문과 텍스트 데이터를 더 정확하게 분석하는 도구를 만듭니다.",
-        "en": "Building tools for more accurate survey and text analysis."
-      },
-      "description": {
-        "ko": [
-          "[예시] 패널 조사 설계, 가중치 보정, 한국어 텍스트 분류 방법을 개발하고 공개합니다."
-        ],
-        "en": [
-          "[Example] We develop and share methods for panel survey design, weighting and Korean text classification."
-        ]
-      },
-      "icon": "area-5",
       "color": 5,
-      "order": 5,
-      "placeholder": true
+      "order": 3
     }
   ]
 }

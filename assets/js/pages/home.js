@@ -7,7 +7,8 @@ import { projectHref, newsHref, pubHref } from '../lib/url.js';
 import { withData, exampleBadge, timeEl } from '../lib/components.js';
 
 const NAMES = ['site', 'areas', 'projects', 'publications', 'people', 'news', 'tools', 'opportunities', 'figures'];
-const COVER_AREAS = ['misinfo', 'health', 'dataviz', 'platforms', 'methods'];
+// research area id → its placeholder cover image (assets/img/covers/<name>-<width>.jpg|webp)
+const AREA_COVER = { 'digital-media': 'misinfo', 'local-public': 'extra-1', environment: 'extra-3' };
 
 export async function render(ctx) {
   photoSets = await loadPhotoSets();
@@ -23,12 +24,13 @@ async function loadPhotoSets() {
   } catch { return {}; }
 }
 
-const COVER_POOL = [...COVER_AREAS, 'extra-1', 'extra-2', 'extra-3', 'extra-4', 'default'];
+const COVER_POOL = ['misinfo', 'extra-1', 'extra-3', 'platforms', 'dataviz', 'health', 'methods', 'extra-2', 'extra-4', 'default'];
 let usedCovers = new Set();
 /** Placeholder cover: the item's area image if still unused on the page, otherwise the next unused one.
  *  Returns the path stem; scripts/make_images.py writes <stem>-<width>.{jpg,webp} for COVER_WIDTHS. */
 function cover(areaId) {
-  const pick = COVER_AREAS.includes(areaId) && !usedCovers.has(areaId) ? areaId : COVER_POOL.find((c) => !usedCovers.has(c)) || 'default';
+  const own = AREA_COVER[areaId];
+  const pick = own && !usedCovers.has(own) ? own : COVER_POOL.find((c) => !usedCovers.has(c)) || 'default';
   usedCovers.add(pick);
   return { stem: 'assets/img/covers/' + pick, widths: COVER_WIDTHS };
 }

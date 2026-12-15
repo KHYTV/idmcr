@@ -38,7 +38,7 @@
         "researcher-f"
       ],
       "areas": [
-        "health"
+        "local-public"
       ],
       "publications": [],
       "projects": [
@@ -89,7 +89,7 @@
         "researcher-e"
       ],
       "areas": [
-        "misinfo"
+        "digital-media"
       ],
       "publications": [
         "2026-prof-a-correction"
@@ -146,8 +146,7 @@
         "researcher-f"
       ],
       "areas": [
-        "platforms",
-        "methods"
+        "digital-media"
       ],
       "publications": [
         "2026-researcher-a-feed"
@@ -197,7 +196,7 @@
         "researcher-g"
       ],
       "areas": [
-        "dataviz"
+        "digital-media"
       ],
       "publications": [
         "2026-researcher-d-chart"
@@ -246,7 +245,7 @@
         "prof-b"
       ],
       "areas": [
-        "platforms"
+        "local-public"
       ],
       "publications": [
         "2024-prof-b-map"
@@ -295,7 +294,7 @@
         "researcher-c"
       ],
       "areas": [
-        "methods"
+        "digital-media"
       ],
       "publications": [
         "2025-researcher-c-panel",

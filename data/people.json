@@ -32,8 +32,8 @@
         }
       ],
       "areas": [
-        "misinfo",
-        "health"
+        "digital-media",
+        "local-public"
       ],
       "email": "prof-a@example.org",
       "links": [
@@ -82,8 +82,8 @@
         }
       ],
       "areas": [
-        "dataviz",
-        "platforms"
+        "local-public",
+        "digital-media"
       ],
       "email": "prof-b@example.org",
       "links": [
@@ -128,8 +128,7 @@
         }
       ],
       "areas": [
-        "platforms",
-        "methods"
+        "digital-media"
       ],
       "email": "researcher-a@example.org",
       "links": [
@@ -170,7 +169,7 @@
         }
       ],
       "areas": [
-        "methods"
+        "digital-media"
       ],
       "email": "researcher-c@example.org",
       "links": [],
@@ -206,7 +205,7 @@
         }
       ],
       "areas": [
-        "methods"
+        "digital-media"
       ],
       "email": "researcher-f@example.org",
       "links": [],
@@ -242,7 +241,7 @@
         }
       ],
       "areas": [
-        "health"
+        "local-public"
       ],
       "email": "researcher-b@example.org",
       "links": [],
@@ -278,7 +277,7 @@
         }
       ],
       "areas": [
-        "dataviz"
+        "digital-media"
       ],
       "email": "researcher-d@example.org",
       "links": [],
@@ -314,7 +313,7 @@
         }
       ],
       "areas": [
-        "misinfo"
+        "environment"
       ],
       "email": "researcher-e@example.org",
       "links": [],
@@ -350,7 +349,7 @@
         }
       ],
       "areas": [
-        "dataviz"
+        "digital-media"
       ],
       "email": "researcher-g@example.org",
       "links": [],
@@ -386,7 +385,7 @@
         }
       ],
       "areas": [
-        "platforms"
+        "environment"
       ],
       "email": "",
       "links": [],
@@ -422,7 +421,7 @@
         }
       ],
       "areas": [
-        "platforms"
+        "local-public"
       ],
       "email": "",
       "links": [],
@@ -464,7 +463,7 @@
         }
       ],
       "areas": [
-        "methods"
+        "digital-media"
       ],
       "email": "",
       "links": [],
