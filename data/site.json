@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "placeholderMode": true,
   "baseUrl": "https://khytv.github.io/idmcr/",
-  "updated": "2026-12-13",
+  "updated": "2026-12-16",
   "name": {
     "ko": "데이터커뮤니케이션연구소",
     "en": "Institute for Data Media and Communication Research"
@@ -14,81 +14,74 @@
     "en": "Turning data into understanding"
   },
   "mission": {
-    "ko": "데이터가 사회에서 어떻게 전달되고 이해되는지 연구하고, 그 결과를 누구나 쓸 수 있게 공개합니다.",
-    "en": "We study how data is communicated and understood in society, and share what we learn openly."
+    "ko": "디지털 미디어와 데이터, 지역 사회의 공공성을 함께 연구하고, 그 성과를 지역과 시민에게 돌려줍니다.",
+    "en": "We study digital media, data and the public life of local communities, and bring what we learn back to the region and its people."
   },
   "intro": {
     "ko": [
-      "[예시] 데이터커뮤니케이션연구소는 숫자와 그래프, 알고리즘이 사람들의 판단에 어떤 영향을 주는지 연구합니다.",
-      "설문, 실험, 대규모 텍스트 분석을 함께 써서 정보 환경을 살펴보고, 결과를 시민과 정책 담당자가 이해할 수 있는 말로 전합니다."
+      "데이터커뮤니케이션연구소는 전북대학교 사회과학대학 부설 연구소입니다. 미디어 커뮤니케이션과 데이터 연구의 경쟁력을 높이기 위해 ‘디지털 미디어와 데이터’와 ‘로컬 네트워크와 공공성’을 두 축으로 연구합니다.",
+      "관련 분야의 연구 과제를 적극적으로 유치해 빅데이터 연구를 활성화하고, 데이터 기반 연구를 이끌 전문 인력을 키웁니다. 최근에는 데이터 아카이브 연구를 새롭게 개편하고, ESG 흐름에 맞춰 환경커뮤니케이션을 연구소의 중점 분야로 삼았습니다."
     ],
     "en": [
-      "[Example] IDMCR studies how numbers, charts and algorithms shape the way people make judgements.",
-      "We combine surveys, experiments and large-scale text analysis, and we explain our findings in words that citizens and policymakers can use."
+      "IDMCR is a research institute of the College of Social Sciences at Jeonbuk National University. To strengthen media communication and data research, we work on two pillars: digital media and data, and local networks and the public good.",
+      "We actively bring in research projects in these fields to grow big-data research, and we train the specialists who will lead data-driven research. We have recently reorganised our data archive research and, in response to ESG issues, made environmental communication a core focus of the institute."
     ]
   },
   "values": [
     {
-      "icon": "shield",
+      "icon": "data",
       "title": {
-        "ko": "투명하게",
-        "en": "Transparent"
+        "ko": "융복합 연구",
+        "en": "Interdisciplinary research"
       },
       "text": {
-        "ko": "가설, 데이터, 코드를 가능한 한 모두 공개합니다.",
-        "en": "We share hypotheses, data and code wherever we can."
+        "ko": "ICT와 데이터를 활용한 도전적인 연구에 인문학의 주제와 방법론을 더해, 미디어·ICT·인문학을 아우르는 연구를 합니다.",
+        "en": "We pair ambitious ICT- and data-driven research with the questions and methods of the humanities, combining media, ICT and the humanities."
       }
     },
     {
       "icon": "people",
       "title": {
-        "ko": "함께",
-        "en": "Together"
+        "ko": "창의적인 연구 인재",
+        "en": "Creative researchers"
       },
       "text": {
-        "ko": "시민, 언론, 공공기관과 함께 연구 질문을 세웁니다.",
-        "en": "We shape questions with citizens, newsrooms and public agencies."
+        "ko": "최신 연구 인프라와 교육 세미나로 디지털 커뮤니케이션 역량과 디지털 미디어 리터러시를 갖춘 연구자를 키웁니다.",
+        "en": "With up-to-date research infrastructure and training seminars, we develop researchers with strong digital communication skills and media literacy."
       }
     },
     {
-      "icon": "chart",
+      "icon": "location",
       "title": {
-        "ko": "쉽게",
-        "en": "Clear"
+        "ko": "지역성과 공공성",
+        "en": "Local and public"
       },
       "text": {
-        "ko": "모든 결과에 쉬운 요약을 붙입니다.",
-        "en": "Every finding comes with a plain-language summary."
+        "ko": "글로벌 연구 동향에 대응하면서도, 지역 특성을 살린 연구와 산학 연계로 지역과 시민에게 가까이 다가가는 글로컬 연구소를 지향합니다.",
+        "en": "We follow global research trends while staying close to our region and its citizens through locally grounded research and industry–academic partnerships."
       }
     }
   ],
   "history": [
     {
-      "year": 2020,
+      "year": "2023–2026",
       "text": {
-        "ko": "[예시] 연구소 설립",
-        "en": "[Example] Lab founded"
+        "ko": "1단계: 디지털 미디어와 데이터 분야의 기초 연구, 로컬 네트워크 구축",
+        "en": "Phase 1: foundational research in digital media and data; building local networks"
       }
     },
     {
-      "year": 2022,
+      "year": "2026",
       "text": {
-        "ko": "[예시] 미디어 이용 패널 조사 시작",
-        "en": "[Example] Media-use panel survey launched"
+        "ko": "데이터 아카이브 연구 개편, 환경커뮤니케이션을 중점 분야로 지정, 2단계 발전계획 수립",
+        "en": "Data archive research reorganised; environmental communication made a core focus; phase 2 plan adopted"
       }
     },
     {
-      "year": 2024,
+      "year": "2026–2029",
       "text": {
-        "ko": "[예시] 첫 공개 데이터셋 발표",
-        "en": "[Example] First open dataset released"
-      }
-    },
-    {
-      "year": 2026,
-      "text": {
-        "ko": "[예시] 건강 정보 신뢰 연구 시작",
-        "en": "[Example] Health information trust project begins"
+        "ko": "2단계: 환경 융복합 커뮤니케이션 연구 체계 구축과 학술 역량 강화",
+        "en": "Phase 2: building interdisciplinary environmental communication research and academic capacity"
       }
     }
   ],
@@ -106,12 +99,12 @@
     }
   },
   "affiliation": {
-    "ko": "[예시] ○○대학교 ○○학과",
-    "en": "[Example] Department of ○○, ○○ University"
+    "ko": "전북대학교 사회과학대학",
+    "en": "College of Social Sciences, Jeonbuk National University"
   },
   "address": {
-    "ko": "[예시] 서울시 ○○구 ○○로 00, ○○대학교 ○○관 000호",
-    "en": "[Example] Room 000, ○○ Hall, ○○ University, Seoul"
+    "ko": "전북특별자치도 전주시 덕진구 백제대로 567, 전북대학교 사회과학대학",
+    "en": "College of Social Sciences, Jeonbuk National University, 567 Baekje-daero, Deokjin-gu, Jeonju, Jeonbuk, Republic of Korea"
   },
   "email": "lab@example.org",
   "pressEmail": "press@example.org",
@@ -120,20 +113,20 @@
   "mapUrl": "",
   "pressTopics": [
     {
-      "ko": "건강 정보와 허위정보",
-      "en": "Health information and misinformation"
+      "ko": "디지털 미디어 리터러시",
+      "en": "Digital media literacy"
     },
     {
-      "ko": "데이터 시각화와 그래프 읽기",
-      "en": "Data visualization and chart reading"
+      "ko": "환경커뮤니케이션과 ESG",
+      "en": "Environmental communication and ESG"
     },
     {
-      "ko": "추천 알고리즘과 뉴스 노출",
-      "en": "Recommendation algorithms and news exposure"
+      "ko": "지역 공공성과 시민 참여 데이터",
+      "en": "Local public life and citizen-contributed data"
     },
     {
-      "ko": "여론조사 방법",
-      "en": "Survey and polling methods"
+      "ko": "실감미디어와 이용자 연구",
+      "en": "Immersive media and user research"
     }
   ],
   "faq": [
@@ -214,5 +207,255 @@
     "ko": "콘텐츠 CC BY 4.0, 코드 MIT (연구소 승인 필요). 논문 원문은 각 출판사 정책을 따릅니다.",
     "en": "Content CC BY 4.0, code MIT (pending lab approval). Published papers follow each publisher's policy."
   },
-  "social": []
+  "social": [],
+  "goals": {
+    "ko": [
+      "연구소는 지역과 세계의 환경 융복합 커뮤니케이션 연구를 주도하는 전문기관으로 도약하는 것을 목표로 합니다.",
+      "디지털 미디어 커뮤니케이션과 데이터 연구의 기존 역량을 강화하는 한편, 환경커뮤니케이션 연구의 체계를 세우고 학술 역량을 높이기 위해 3개년 단위 중장기 계획(2단계)을 세워 연도별로 추진합니다.",
+      "전북대학교 종합발전계획 VISION 2030의 “지역과 세계를 이끌어 갈 글로컬 대학” 비전에 발맞춰, 연구 네트워크·성과 확산·인재 양성이 서로를 키우는 선순환 구조로 연구소를 운영합니다."
+    ],
+    "en": [
+      "Our goal is to become a leading institute for interdisciplinary environmental communication research, both in our region and internationally.",
+      "While building on our strengths in digital media communication and data research, we are establishing environmental communication as a field and raising our academic capacity through a three-year, second-phase development plan carried out year by year.",
+      "In line with Jeonbuk National University’s VISION 2030, “a glocal university leading the region and the world”, we run the institute as a cycle in which research networks, the spread of findings and training new researchers strengthen one another."
+    ]
+  },
+  "focus": [
+    {
+      "title": {
+        "ko": "디지털 미디어와 데이터",
+        "en": "Digital media and data"
+      },
+      "text": {
+        "ko": "국내 미디어 환경을 분석하는 기초 연구 역량을 키웁니다.",
+        "en": "We build the foundational research needed to analyse Korea’s media environment."
+      },
+      "items": {
+        "ko": [
+          "지능정보미디어 데이터에 기반한 커뮤니케이션과 사회적 특성 연구",
+          "HCI·실감미디어 장비를 활용한 이용자 특성 연구",
+          "디지털 역량과 윤리를 위한 디지털 미디어 리터러시 연구"
+        ],
+        "en": [
+          "Communication and social behaviour studied through intelligent-media data",
+          "User research with HCI and immersive-media equipment",
+          "Digital media literacy research for digital skills and ethics"
+        ]
+      }
+    },
+    {
+      "title": {
+        "ko": "로컬 네트워크와 공공성",
+        "en": "Local networks and the public good"
+      },
+      "text": {
+        "ko": "지역 사회와 연결된 연구로 지역의 지속가능한 모델을 제안합니다.",
+        "en": "Research rooted in the local community, proposing sustainable models for the region."
+      },
+      "items": {
+        "ko": [
+          "지역 성장을 위한 디지털 콘텐츠 개발",
+          "공공 문제의 분석과 해결 방안 제시",
+          "학생과 시민이 참여해 만든 데이터에 기반한 지역 특성화 연구"
+        ],
+        "en": [
+          "Digital content that supports local growth",
+          "Analysing public problems and proposing solutions",
+          "Region-specific research built on data contributed by students and citizens"
+        ]
+      }
+    },
+    {
+      "title": {
+        "ko": "환경커뮤니케이션과 데이터 아카이브",
+        "en": "Environmental communication and data archive"
+      },
+      "text": {
+        "ko": "새로 개편한 데이터 아카이브를 바탕으로 국내 환경커뮤니케이션 연구를 이끕니다.",
+        "en": "Building on our reorganised data archive, we aim to lead environmental communication research in Korea."
+      },
+      "items": {
+        "ko": [
+          "환경 데이터 수집과 데이터베이스 구축",
+          "환경 정책 제안과 거버넌스 연구",
+          "환경 리터러시와 공공성 연구, 관련 전문가 양성"
+        ],
+        "en": [
+          "Collecting environmental data and building databases",
+          "Environmental policy proposals and governance research",
+          "Environmental literacy and public-good research, and training specialists"
+        ]
+      }
+    }
+  ],
+  "partners": [
+    {
+      "icon": "people",
+      "title": {
+        "ko": "연구 네트워크",
+        "en": "Research network"
+      },
+      "text": {
+        "ko": "연구소 간 세미나와 학술 교류로 연구 성과를 넓히고, 연구 활용 방안을 함께 찾아 연구 생태계를 키웁니다.",
+        "en": "Seminars and academic exchange with other institutes spread our findings and help us find shared uses for research."
+      }
+    },
+    {
+      "icon": "handshake",
+      "title": {
+        "ko": "기업 협력",
+        "en": "Industry partners"
+      },
+      "text": {
+        "ko": "업무협약을 통해 사회 이슈 발굴과 데이터 수집, 데이터 분석 시스템 개발·자문, 지역 연구 참여자와 활동가 네트워크 구축, 시민 교육 프로그램을 함께 운영합니다.",
+        "en": "Through partnership agreements we work together on spotting social issues, collecting data, developing and advising on analysis systems, building local networks of participants and activists, and running citizen education programmes."
+      }
+    },
+    {
+      "icon": "shield",
+      "title": {
+        "ko": "공공기관 연계",
+        "en": "Public agencies"
+      },
+      "text": {
+        "ko": "공공기관 프로젝트를 수행하고, 연구 성과가 지역에서 활용되고 정책에 반영되도록 협력합니다.",
+        "en": "We carry out projects with public agencies and work to see our findings used locally and reflected in policy."
+      }
+    }
+  ],
+  "activities": [
+    {
+      "name": {
+        "ko": "산학연 공동 연구 세미나",
+        "en": "Joint industry–academic seminar"
+      },
+      "freq": {
+        "ko": "연 1회",
+        "en": "Once a year"
+      },
+      "text": {
+        "ko": "민간·행동 데이터의 수집과 분석 역량을 나누는 산학 교류",
+        "en": "Sharing skills in collecting and analysing private-sector and behavioural data"
+      }
+    },
+    {
+      "name": {
+        "ko": "학술교류 연계 학술대회",
+        "en": "Academic exchange conference"
+      },
+      "freq": {
+        "ko": "격년 1회",
+        "en": "Every two years"
+      },
+      "text": {
+        "ko": "국내 유관 기관과 학회가 교류하는 학술대회",
+        "en": "A conference where related institutes and societies in Korea meet"
+      }
+    },
+    {
+      "name": {
+        "ko": "전문가 초청 세미나",
+        "en": "Invited expert seminars"
+      },
+      "freq": {
+        "ko": "연중",
+        "en": "Year-round"
+      },
+      "text": {
+        "ko": "미디어·데이터 연구 전문 인력을 키우는 교육 세미나",
+        "en": "Training seminars that develop media and data researchers"
+      }
+    }
+  ],
+  "publishing": [
+    {
+      "name": {
+        "ko": "온라인 뉴스레터",
+        "en": "Online newsletter"
+      },
+      "freq": {
+        "ko": "수시",
+        "en": "Ongoing"
+      },
+      "text": {
+        "ko": "환경 연구 이슈와 국내외 연구 동향을 빠르게 공유",
+        "en": "Timely updates on environmental research issues and global trends"
+      }
+    },
+    {
+      "name": {
+        "ko": "연구 트렌드 보고서",
+        "en": "Research trend report"
+      },
+      "freq": {
+        "ko": "연 1회",
+        "en": "Once a year"
+      },
+      "text": {
+        "ko": "환경커뮤니케이션 연구를 넓히기 위한 트렌드 보고서",
+        "en": "Trend reports that broaden environmental communication research"
+      }
+    },
+    {
+      "name": {
+        "ko": "전문 학술저널",
+        "en": "Academic journal"
+      },
+      "freq": {
+        "ko": "격년 1회",
+        "en": "Every two years"
+      },
+      "text": {
+        "ko": "학술대회와 세미나의 연구와 성과를 담은 학술저널",
+        "en": "A journal collecting the research presented at our conferences and seminars"
+      }
+    }
+  ],
+  "facilities": [
+    {
+      "use": {
+        "ko": "연구소 회의실",
+        "en": "Meeting room"
+      },
+      "place": {
+        "ko": "인문사회관 721호",
+        "en": "Room 721, Humanities and Social Sciences Building"
+      },
+      "area": "33㎡",
+      "note": {
+        "ko": "신문방송학과 세미나실 공유",
+        "en": "Shared with the Department of Journalism and Mass Communication"
+      }
+    },
+    {
+      "use": {
+        "ko": "연구원 세미나실",
+        "en": "Researchers’ seminar room"
+      },
+      "place": {
+        "ko": "사회과학대학 306호",
+        "en": "Room 306, College of Social Sciences"
+      },
+      "area": "20㎡",
+      "note": {
+        "ko": "대학원 세미나실 공유",
+        "en": "Shared graduate seminar room"
+      }
+    },
+    {
+      "use": {
+        "ko": "연구소 전용 공간",
+        "en": "Institute space"
+      },
+      "place": {
+        "ko": "사회과학대학 5층",
+        "en": "5th floor, College of Social Sciences"
+      },
+      "area": "49.5㎡",
+      "note": {
+        "ko": "이전 예정",
+        "en": "Planned move"
+      }
+    }
+  ]
 }
