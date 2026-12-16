@@ -223,10 +223,20 @@ function renderFooter() {
   clear(footer);
   const site = S.site;
 
+  // 0. call-to-action band (dark, grain) above the footer, except where the page already is the call to action
+  const cta = page !== 'home' && page !== 'join' ? h('div', { class: 'cta-band' }, h('div', { class: 'container cta-band__inner' },
+    h('div', null,
+      h('p', { class: 'eyebrow-pill eyebrow-pill--dark' }, h('span', { class: 'eyebrow-pill__dot', 'aria-hidden': 'true' }), t('cta.eyebrow')),
+      h('h2', { class: 'cta-band__title' }, t('cta.title')),
+      h('p', { class: 'cta-band__text' }, t('cta.text'))),
+    h('div', { class: 'cta-band__actions' },
+      h('a', { class: 'btn btn--pill btn--light', href: 'join.html' }, t('cta.join'), h('span', { 'aria-hidden': 'true' }, ' →')),
+      h('a', { class: 'btn btn--pill btn--ghost-light', href: mailto(site.email) }, t('cta.contact'))))) : null;
+
   // 1. local footer (light): lockup + action, link columns, contact line
   const head = h('div', { class: 'footer-local__head' }, lockup('brand--footer'));
-  const cta = S.menu && S.menu.cta;
-  if (cta) head.append(lt('a', { class: 'btn btn--primary', href: cta.href }, cta.label));
+  const menuCta = S.menu && S.menu.cta;
+  if (menuCta) head.append(lt('a', { class: 'btn btn--primary btn--pill', href: menuCta.href }, menuCta.label));
   const local = h('div', { class: 'footer-local' }, h('div', { class: 'container' }, head));
   if (S.menu) {
     const nav = h('nav', { class: 'footer__nav', 'aria-label': t('a11y.footerNav') });
@@ -256,9 +266,10 @@ function renderFooter() {
     h('time', { class: 'mono', datetime: site.updated }, site.updated)));
   const global = h('div', { class: 'footer-global' }, h('div', { class: 'container footer-global__inner' },
     externalLink(JBNU_URL, h('img', { src: 'assets/img/jbnu-logo-white.png', alt: t('org.jbnu'), width: 198, height: 50 }), { class: 'footer-global__logo' }),
-    legal));
+    legal),
+    h('div', { class: 'container footer-global__mark', 'aria-hidden': 'true' }, site.shortName || ''));
 
-  footer.append(local, global);
+  footer.append(...[cta, local, global].filter(Boolean));
 }
 
 /* ---------- breadcrumb ---------- */

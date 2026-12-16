@@ -5,6 +5,7 @@ import { t, tr } from '../lib/i18n.js';
 import { loadData, isOpen } from '../lib/data.js';
 import { projectHref, newsHref, pubHref } from '../lib/url.js';
 import { withData, exampleBadge, timeEl } from '../lib/components.js';
+import { mountShader } from '../lib/shader.js';
 
 const NAMES = ['site', 'areas', 'projects', 'publications', 'people', 'news', 'tools', 'opportunities', 'figures'];
 // research area id → its placeholder cover image (assets/img/covers/<name>-<width>.jpg|webp)
@@ -77,15 +78,22 @@ function build(root, D) {
   const site = D.site;
   usedCovers = new Set();
 
-  // 1. hero: full-bleed image + white overlay box (mission + one action)
+  // 1. hero: full-bleed animated "data aurora" (still image underneath as fallback), headline with one accented word
+  const tagline = tr(site.tagline), accent = tr(site.taglineAccent);
+  const at = accent ? tagline.lastIndexOf(accent) : -1;
+  const headline = at >= 0 ? [tagline.slice(0, at), h('em', { class: 'accent-word' }, accent), tagline.slice(at + accent.length)] : tagline;
   const hero = h('section', { class: 'home-hero', 'aria-labelledby': 'hero-title' },
     responsiveImg(site.heroImage || { stem: 'assets/img/hero', widths: HERO_WIDTHS },
       { class: 'home-hero__img', alt: '', width: 2400, height: 1000, fetchpriority: 'high' }, '100vw'),
-    h('div', { class: 'home-hero__inner' },
-      h('div', { class: 'home-hero__box' },
-        lt('h1', { id: 'hero-title', class: 'visually-hidden' }, site.name),
-        lt('p', { class: 'home-hero__text' }, site.mission),
-        h('a', { class: 'btn btn--primary', href: 'research.html' }, t('home.ourResearch')))));
+    h('div', { class: 'home-hero__shade', 'aria-hidden': 'true' }),
+    h('div', { class: 'container home-hero__content' },
+      h('p', { class: 'eyebrow-pill' }, h('span', { class: 'eyebrow-pill__dot', 'aria-hidden': 'true' }), t('org.affiliated'), ' · ', site.shortName || ''),
+      h('h1', { id: 'hero-title', class: 'home-hero__headline' }, headline),
+      lt('p', { class: 'home-hero__lede' }, site.mission),
+      h('div', { class: 'home-hero__actions' },
+        h('a', { class: 'btn btn--pill btn--light', href: 'research.html' }, t('home.ourResearch'), h('span', { 'aria-hidden': 'true' }, ' →')),
+        h('a', { class: 'btn btn--pill btn--ghost-light', href: 'join.html#participate' }, t('home.participateCta')))));
+  if (!site.heroImage) mountShader(hero);
 
   // 2. feed: pinned item, active projects, latest news, newest publication and tool
   const byDate = (a, b) => String(b.date || '').localeCompare(String(a.date || ''));

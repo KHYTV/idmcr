@@ -13,6 +13,10 @@
     "ko": "데이터를 사회가 이해할 수 있는 이야기로",
     "en": "Turning data into understanding"
   },
+  "taglineAccent": {
+    "ko": "이야기",
+    "en": "understanding"
+  },
   "mission": {
     "ko": "디지털 미디어와 데이터, 지역 사회의 공공성을 함께 연구하고, 그 성과를 지역과 시민에게 돌려줍니다.",
     "en": "We study digital media, data and the public life of local communities, and bring what we learn back to the region and its people."

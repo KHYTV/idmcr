@@ -3,6 +3,11 @@
 // Content (names, titles, summaries) lives in data/*.json, not here.
 const P = {
   'site.name': ['데이터커뮤니케이션연구소', 'IDMCR'],
+  'cta.eyebrow': ['함께하기', 'Get involved'],
+  'cta.title': ['데이터로 지역과 사회의 질문에 답할 동료를 찾습니다', 'Looking for partners to answer local and social questions with data'],
+  'cta.text': ['공동 연구, 산학 협력, 연구 참여, 객원연구원 문의를 기다립니다.', 'We welcome joint research, industry partnerships, study participants and visiting researchers.'],
+  'cta.join': ['참여 방법 보기', 'Ways to take part'],
+  'cta.contact': ['이메일로 문의하기', 'Email us'],
   'org.jbnu': ['전북대학교', 'Jeonbuk National University'],
   'org.affiliated': ['전북대학교 부설 연구소', 'An institute of Jeonbuk National University'],
 

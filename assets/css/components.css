@@ -345,3 +345,27 @@ html[lang="en"] .badge--type, html[lang="en"] .label-caps { text-transform: uppe
 @media (min-width:1024px) and (max-width:1279px) { .site-header .nav__list { gap: 18px; } .site-header .nav__link { font-size: 1.0625rem; } }
 .brand--footer .brand__mark { height: 44px; }
 .brand--footer .brand__name, .brand--footer .brand__short { font-size: clamp(20px, 1.2rem + 0.6vw, 30px); }
+
+/* ---------- pill buttons, eyebrow badge, call-to-action band, footer wordmark ---------- */
+.btn--pill { border-radius: var(--radius-pill); padding: 0 24px; min-height: 48px; font-weight: 600; }
+.btn--light { background: #fff; color: var(--c-ink); }
+.btn--light:hover { background: #F29BB8; color: var(--c-ink); text-decoration: none; }
+.btn--ghost-light { background: rgba(255,255,255,.06); color: #fff; border-color: rgba(255,255,255,.35); backdrop-filter: blur(6px); }
+.btn--ghost-light:hover { background: rgba(255,255,255,.16); color: #fff; text-decoration: none; }
+.btn--light:focus-visible, .btn--ghost-light:focus-visible { outline-color: var(--c-focus-on-dark); }
+.eyebrow-pill { display: inline-flex; align-items: center; gap: var(--sp-2); margin: 0; padding: 6px 14px; border: 1px solid rgba(255,255,255,.28); border-radius: var(--radius-pill); background: rgba(255,255,255,.06); color: rgba(255,255,255,.88); font-size: var(--fs-xs); font-weight: 600; letter-spacing: .04em; }
+.eyebrow-pill__dot { width: 7px; height: 7px; border-radius: 50%; background: #F29BB8; box-shadow: 0 0 0 4px rgba(242,155,184,.18); }
+.cta-band { position: relative; overflow: hidden; color: #fff; background:
+  radial-gradient(60% 120% at 85% 20%, rgba(152,29,75,.55), transparent 60%),
+  radial-gradient(50% 90% at 10% 100%, rgba(29,95,170,.45), transparent 60%), #0A213D; }
+.cta-band::after { content: ""; position: absolute; inset: 0; background: url("../img/grain.png"); opacity: .18; pointer-events: none; mix-blend-mode: overlay; }
+.cta-band__inner { position: relative; z-index: 1; display: grid; gap: var(--sp-5); padding-block: clamp(48px, 7vw, 88px); align-items: end; }
+@media (min-width:900px) { .cta-band__inner { grid-template-columns: 1fr auto; gap: var(--sp-7); } }
+.cta-band__title { color: #fff; font-size: clamp(1.625rem, 1.1rem + 1.8vw, 2.5rem); line-height: 1.2; letter-spacing: -0.025em; margin: var(--sp-4) 0 var(--sp-3); max-width: 22em; }
+.cta-band__text { margin: 0; color: rgba(255,255,255,.8); max-width: 40em; }
+.cta-band__actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+.cta-band + .footer-local { margin-top: 0; }
+.site-footer:has(.cta-band) { margin-top: 0; }
+.footer-global { overflow: hidden; }
+.footer-global__mark { font-weight: 800; font-size: clamp(5rem, 22vw, 19rem); line-height: .78; letter-spacing: -0.06em; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.22); margin-top: var(--sp-6); margin-bottom: -0.12em; user-select: none; white-space: nowrap; }
+@supports not (-webkit-text-stroke: 1px #fff) { .footer-global__mark { color: rgba(255,255,255,.08); } }

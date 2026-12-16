@@ -152,15 +152,18 @@
 /* ---------- home (photo hero + masonry feed + participation) ---------- */
 .home-hero { position: relative; }
 .home-hero picture, .feed-card picture { display: contents; }
-.home-hero__img { display: block; width: 100%; height: clamp(240px, 36vw, 520px); object-fit: cover; object-position: 62% 50%; background: var(--c-ink); }
-.home-hero__inner { position: relative; padding: 0 var(--sp-4); }
-.home-hero__box { position: relative; background: var(--c-bg); padding: var(--sp-5); border: 1px solid var(--c-card-border); box-shadow: var(--shadow-card); margin-top: calc(-1 * var(--sp-7)); }
-@media (min-width:768px) {
-  .home-hero__inner { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 48px; }
-  .home-hero__box { width: 450px; max-width: 100%; margin-top: 0; padding: 36px; }
-}
-.home-hero__text { margin: 0 0 var(--sp-5); font-size: 1.125rem; line-height: 1.5; }
-.home-hero__box .btn { font-size: 1.25rem; padding: 10px 20px 11px; }
+.home-hero { position: relative; overflow: hidden; background: #081d36; color: #fff; isolation: isolate; }
+.home-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; z-index: -3; }
+.shader-bg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; opacity: 0; transition: opacity 1.2s ease; }
+.shader-bg.is-ready { opacity: 1; }
+.home-hero__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(6,20,38,.78) 0%, rgba(6,20,38,.45) 45%, rgba(6,20,38,0) 75%), linear-gradient(0deg, rgba(6,20,38,.55), rgba(6,20,38,0) 40%); }
+.home-hero__content { padding-block: clamp(72px, 11vw, 150px) clamp(64px, 9vw, 120px); }
+.home-hero__headline { color: #fff; font-size: clamp(2.125rem, 1.2rem + 3.6vw, 4.25rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.035em; max-width: 15em; margin: var(--sp-5) 0 var(--sp-5); }
+.home-hero__headline, .home-hero__headline:lang(ko) { line-height: 1.15; }
+.accent-word { font-style: normal; font-family: "Nanum Myeongjo", "Noto Serif KR", "Batang", "바탕", Georgia, "Times New Roman", serif; font-weight: 700; color: #F29BB8; }
+:lang(en) .accent-word, html[lang="en"] .accent-word { font-style: italic; font-weight: 400; }
+.home-hero__lede { max-width: 36em; margin: 0 0 var(--sp-6); font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); line-height: 1.6; color: rgba(255,255,255,.84); }
+.home-hero__actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
 
 .home-feed { padding-top: 60px; }
 .feed { columns: 1; column-gap: var(--sp-5); }

@@ -12,16 +12,30 @@ INK = (14, 36, 64); PAPER = (244, 246, 249); BLUSH = (248, 238, 242); MIST = (23
 SS = 3  # supersampling: drawing scale relative to the design coordinates
 HERO_WIDTHS = (640, 960, 1280, 1920, 2560, 3200)
 COVER_WIDTHS = (400, 800, 1200)
-GRAIN = 2.2  # subtle film grain (0 = off) so flat fills read less like slides
+GRAIN = 3.0  # subtle film grain (0 = off) so flat fills read less like slides
 
 
-def canvas(w, h, top, bottom):
+def canvas(w, h, top, bottom, mesh=True):
+    """Vertical gradient plus soft colour fields (a 'mesh gradient', like shader backgrounds)."""
     im = Image.new('RGB', (w * SS, h * SS), top)
     d = ImageDraw.Draw(im)
     for y in range(h * SS):
         t = y / (h * SS - 1)
         d.line([(0, y), (w * SS, y)], fill=tuple(round(top[i] + (bottom[i] - top[i]) * t) for i in range(3)))
+    if mesh:
+        dark = sum(top) < 300
+        a = (40, 105, 180) if dark else (255, 255, 255)
+        b = (152, 29, 75) if dark else (214, 160, 190)
+        field(im, (w * .18 * SS, h * .15 * SS), a, w * .55 * SS, 90 if dark else 150)
+        field(im, (w * .92 * SS, h * .95 * SS), b, w * .5 * SS, 80 if dark else 70)
     return im
+
+
+def field(im, c, color, r, alpha):
+    small = Image.new('RGBA', (im.size[0] // 8, im.size[1] // 8), (0, 0, 0, 0))
+    ImageDraw.Draw(small).ellipse([(c[0] - r) / 8, (c[1] - r) / 8, (c[0] + r) / 8, (c[1] + r) / 8], fill=color + (alpha,))
+    small = small.filter(ImageFilter.GaussianBlur(r / 8 / 2.2)).resize(im.size, Image.BILINEAR)
+    im.paste(small, (0, 0), small)
 
 
 def grain(im):
@@ -60,7 +74,7 @@ def glow(im, pts, color, r, blur):
 def hero():
     W, H = 2400, 1000
     rnd = random.Random(7)
-    im = canvas(W, H, (9, 34, 66), (13, 52, 96))
+    im = canvas(W, H, (9, 34, 66), (13, 52, 96), mesh=False)
     S = SS
     # soft light pools
     glow(im, [(1500 * S, 380 * S)], (40, 100, 170), 420 * S, 220 * S)
@@ -265,3 +279,12 @@ cover_dotmap('covers/extra-1.jpg', 11)
 cover_donut('covers/extra-2.jpg')
 cover_waves('covers/extra-3.jpg')
 cover_bubbles('covers/extra-4.jpg', 13)
+
+
+def grain_tile():
+    n = Image.effect_noise((160, 160), 60).convert('L')
+    n.save(os.path.join(OUT, 'grain.png'), optimize=True)
+    print('grain.png', os.path.getsize(os.path.join(OUT, 'grain.png')) // 1024, 'KB')
+
+
+grain_tile()
