@@ -25,7 +25,7 @@
           "You can also join online. Slides will be shared after the event."
         ]
       },
-      "author": "researcher-f",
+      "author": null,
       "event": {
         "start": "2027-01-22T14:00",
         "end": "2027-01-22T17:00",
@@ -41,11 +41,7 @@
       "image": "",
       "imageAlt": null,
       "links": [],
-      "people": [
-        "prof-a",
-        "prof-b",
-        "researcher-a"
-      ],
+      "people": [],
       "projects": [],
       "publications": [],
       "areas": [
@@ -77,17 +73,14 @@
           "Data and analysis code are available."
         ]
       },
-      "author": "prof-a",
+      "author": null,
       "event": null,
       "externalUrl": "",
       "outlet": null,
       "image": "",
       "imageAlt": null,
       "links": [],
-      "people": [
-        "prof-a",
-        "researcher-b"
-      ],
+      "people": [],
       "projects": [
         "health-misinfo-trust"
       ],
@@ -130,9 +123,7 @@
       "image": "",
       "imageAlt": null,
       "links": [],
-      "people": [
-        "prof-a"
-      ],
+      "people": [],
       "projects": [
         "health-misinfo-trust"
       ],
@@ -163,16 +154,14 @@
           "[Example] Recognised for its contribution to public data literacy."
         ]
       },
-      "author": "prof-b",
+      "author": null,
       "event": null,
       "externalUrl": "",
       "outlet": null,
       "image": "",
       "imageAlt": null,
       "links": [],
-      "people": [
-        "researcher-d"
-      ],
+      "people": [],
       "projects": [
         "chart-literacy"
       ],
@@ -205,17 +194,14 @@
           "[Example] One undergraduate RA and one collaborator joined the lab."
         ]
       },
-      "author": "researcher-f",
+      "author": null,
       "event": null,
       "externalUrl": "",
       "outlet": null,
       "image": "",
       "imageAlt": null,
       "links": [],
-      "people": [
-        "researcher-g",
-        "prof-c"
-      ],
+      "people": [],
       "projects": [],
       "publications": [],
       "areas": [],
@@ -242,16 +228,14 @@
           "[Example] Four weeks of preliminary results were shared."
         ]
       },
-      "author": "researcher-a",
+      "author": null,
       "event": null,
       "externalUrl": "",
       "outlet": null,
       "image": "",
       "imageAlt": null,
       "links": [],
-      "people": [
-        "researcher-a"
-      ],
+      "people": [],
       "projects": [
         "feed-audit"
       ],
@@ -284,7 +268,7 @@
           "[Example] Thirty participants joined the hands-on session."
         ]
       },
-      "author": "prof-b",
+      "author": null,
       "event": {
         "start": "2026-05-28T10:00",
         "end": "2026-05-28T16:00",
@@ -300,10 +284,7 @@
       "image": "",
       "imageAlt": null,
       "links": [],
-      "people": [
-        "prof-b",
-        "researcher-d"
-      ],
+      "people": [],
       "projects": [],
       "publications": [],
       "areas": [
@@ -332,7 +313,7 @@
           "[Example] Free to use in classrooms and research."
         ]
       },
-      "author": "researcher-d",
+      "author": null,
       "event": null,
       "externalUrl": "",
       "outlet": null,
@@ -380,9 +361,7 @@
       "image": "",
       "imageAlt": null,
       "links": [],
-      "people": [
-        "researcher-a"
-      ],
+      "people": [],
       "projects": [
         "feed-audit"
       ],
@@ -413,7 +392,7 @@
           "[Example] The grant runs for two years."
         ]
       },
-      "author": "prof-a",
+      "author": null,
       "event": null,
       "externalUrl": "",
       "outlet": null,
@@ -451,17 +430,14 @@
           "[Example] Anyone can download and reuse the data."
         ]
       },
-      "author": "prof-b",
+      "author": null,
       "event": null,
       "externalUrl": "",
       "outlet": null,
       "image": "",
       "imageAlt": null,
       "links": [],
-      "people": [
-        "prof-b",
-        "alumnus-a"
-      ],
+      "people": [],
       "projects": [
         "local-news-map"
       ],

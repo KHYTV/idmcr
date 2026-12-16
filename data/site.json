@@ -86,7 +86,7 @@
     }
   ],
   "director": {
-    "person": "prof-a",
+    "person": "you-kyunghan",
     "message": {
       "ko": [
         "[예시] 데이터는 그 자체로 말하지 않습니다. 누가, 어떻게 전달하느냐에 따라 같은 숫자도 다르게 읽힙니다.",
@@ -171,13 +171,6 @@
       }
     }
   ],
-  "testimonial": {
-    "person": "researcher-b",
-    "text": {
-      "ko": "[예시] 질문을 세우는 단계부터 함께 고민해 주는 곳입니다. 처음엔 통계가 두려웠지만 지금은 직접 실험을 설계합니다.",
-      "en": "[Example] People here think through the question with you from day one. I was nervous about statistics at first; now I design my own experiments."
-    }
-  },
   "ethics": {
     "irb": "[예시] IRB 승인번호 0000-000",
     "text": {

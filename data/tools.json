@@ -33,10 +33,7 @@
           "url": "https://example.org/docs/corpus"
         }
       ],
-      "maintainers": [
-        "researcher-b",
-        "researcher-f"
-      ],
+      "maintainers": [],
       "areas": [
         "local-public"
       ],
@@ -85,9 +82,7 @@
           "url": "https://example.org/download/codebook.pdf"
         }
       ],
-      "maintainers": [
-        "researcher-e"
-      ],
+      "maintainers": [],
       "areas": [
         "digital-media"
       ],
@@ -141,10 +136,7 @@
           "url": "https://example.org/docs/feed-collector"
         }
       ],
-      "maintainers": [
-        "researcher-a",
-        "researcher-f"
-      ],
+      "maintainers": [],
       "areas": [
         "digital-media"
       ],
@@ -191,10 +183,7 @@
           "url": "https://example.org/osf/chart-quiz"
         }
       ],
-      "maintainers": [
-        "researcher-d",
-        "researcher-g"
-      ],
+      "maintainers": [],
       "areas": [
         "digital-media"
       ],
@@ -241,9 +230,7 @@
           "url": "https://example.org/local-news-map"
         }
       ],
-      "maintainers": [
-        "prof-b"
-      ],
+      "maintainers": [],
       "areas": [
         "local-public"
       ],
@@ -290,9 +277,7 @@
           "url": "https://example.org/osf/panel"
         }
       ],
-      "maintainers": [
-        "researcher-c"
-      ],
+      "maintainers": [],
       "areas": [
         "digital-media"
       ],

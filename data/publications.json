@@ -14,16 +14,16 @@
       "lang": "ko",
       "authors": [
         {
-          "person": "prof-a"
+          "name": "예시 저자 A"
         },
         {
-          "person": "researcher-b"
+          "name": "예시 저자 F"
         },
         {
           "name": "Coauthor A"
         },
         {
-          "person": "researcher-c"
+          "name": "예시 저자 D"
         }
       ],
       "venue": {
@@ -76,10 +76,10 @@
       "lang": "ko",
       "authors": [
         {
-          "person": "researcher-e"
+          "name": "예시 저자 H"
         },
         {
-          "person": "prof-a"
+          "name": "예시 저자 A"
         }
       ],
       "venue": {
@@ -127,13 +127,13 @@
       "lang": "en",
       "authors": [
         {
-          "person": "researcher-a"
+          "name": "예시 저자 C"
         },
         {
-          "person": "prof-c"
+          "name": "예시 저자 J"
         },
         {
-          "person": "researcher-c"
+          "name": "예시 저자 D"
         }
       ],
       "venue": {
@@ -181,13 +181,13 @@
       "lang": "ko",
       "authors": [
         {
-          "person": "researcher-d"
+          "name": "예시 저자 G"
         },
         {
-          "person": "prof-b"
+          "name": "예시 저자 B"
         },
         {
-          "person": "researcher-g"
+          "name": "예시 저자 I"
         }
       ],
       "venue": {
@@ -239,10 +239,10 @@
       "lang": "ko",
       "authors": [
         {
-          "person": "prof-b"
+          "name": "예시 저자 B"
         },
         {
-          "person": "researcher-d"
+          "name": "예시 저자 G"
         }
       ],
       "venue": {
@@ -290,10 +290,10 @@
       "lang": "ko",
       "authors": [
         {
-          "person": "researcher-b"
+          "name": "예시 저자 F"
         },
         {
-          "person": "prof-a"
+          "name": "예시 저자 A"
         }
       ],
       "venue": {
@@ -341,13 +341,13 @@
       "lang": "en",
       "authors": [
         {
-          "person": "researcher-c"
+          "name": "예시 저자 D"
         },
         {
-          "person": "alumnus-b"
+          "name": "예시 저자 L"
         },
         {
-          "person": "researcher-f"
+          "name": "예시 저자 E"
         }
       ],
       "venue": {
@@ -398,7 +398,7 @@
       "lang": "ko",
       "authors": [
         {
-          "person": "prof-a"
+          "name": "예시 저자 A"
         }
       ],
       "venue": {
@@ -443,10 +443,10 @@
       "lang": "ko",
       "authors": [
         {
-          "person": "alumnus-a"
+          "name": "예시 저자 K"
         },
         {
-          "person": "prof-b"
+          "name": "예시 저자 B"
         }
       ],
       "venue": {
@@ -494,7 +494,7 @@
       "lang": "en",
       "authors": [
         {
-          "person": "researcher-c"
+          "name": "예시 저자 D"
         },
         {
           "name": "Coauthor B"
@@ -544,10 +544,10 @@
       "lang": "ko",
       "authors": [
         {
-          "person": "prof-b"
+          "name": "예시 저자 B"
         },
         {
-          "person": "alumnus-a"
+          "name": "예시 저자 K"
         }
       ],
       "venue": {
@@ -595,10 +595,10 @@
       "lang": "en",
       "authors": [
         {
-          "person": "alumnus-b"
+          "name": "예시 저자 L"
         },
         {
-          "person": "researcher-c"
+          "name": "예시 저자 D"
         }
       ],
       "venue": {
@@ -645,7 +645,7 @@
       "lang": "ko",
       "authors": [
         {
-          "person": "prof-a"
+          "name": "예시 저자 A"
         }
       ],
       "venue": {

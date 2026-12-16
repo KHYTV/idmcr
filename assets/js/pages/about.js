@@ -33,7 +33,8 @@ function build(root, D) {
     s.facilities && ['facilities', t('about.facilities'), [
       table(t('about.facilities'), [t('about.col.use'), t('about.col.place'), t('about.col.area'), t('about.col.note')], s.facilities.map((x) => [x.use, x.place, x.area, x.note]))]],
     ['director', t('about.director'), [h('blockquote', { class: 'quote' }, paras(s.director.message),
-      director ? h('footer', null, '— ', t('about.directorAttr', { name: tr(director.name) })) : null)]],
+      // no real name under a message that is still an example
+      director && !/^\[(예시|Example)\]/.test((s.director.message.ko || [])[0] || '') ? h('footer', null, '— ', t('about.directorAttr', { name: tr(director.name) })) : null)]],
     ['ethics', t('about.ethics'), [
       h('p', null, h('strong', null, s.ethics.irb)), ...paras(s.ethics.text),
       s.participantEmail ? h('p', null, t('about.participantContact') + ': ', h('a', { href: mailto(s.participantEmail) }, s.participantEmail)) : null]],

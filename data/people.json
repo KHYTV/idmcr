@@ -3,481 +3,704 @@
   "schemaVersion": 1,
   "items": [
     {
-      "id": "prof-a",
+      "id": "you-kyunghan",
       "name": {
-        "ko": "교수 A",
-        "en": "Professor A"
+        "ko": "유경한",
+        "en": "Kyung Han You"
       },
-      "initials": "A",
+      "initials": "유",
       "role": "director",
       "title": {
-        "ko": "연구소장, 교수",
-        "en": "Director, Professor"
+        "ko": "연구소장, 사회과학대학 미디어커뮤니케이션학과 교수",
+        "en": "Director; Professor, Department of Media and Communication, College of Social Sciences"
       },
       "status": "current",
       "order": 1,
       "photo": "",
       "bio": {
-        "ko": "[예시] 정보 환경과 건강 커뮤니케이션을 연구합니다. 연구소를 설립해 이끌고 있습니다.",
-        "en": "[Example] Studies information environments and health communication. Founded and leads the lab."
+        "ko": "전북대학교 사회과학대학 미디어커뮤니케이션학과 교수입니다. 데이터커뮤니케이션연구소장을 맡고 있습니다.",
+        "en": "Professor in the Department of Media and Communication, College of Social Sciences at Jeonbuk National University. Director of IDMCR."
       },
-      "interests": [
-        {
-          "ko": "허위정보 정정",
-          "en": "Correcting misinformation"
-        },
-        {
-          "ko": "건강 정보 신뢰",
-          "en": "Trust in health information"
-        }
-      ],
-      "areas": [
-        "digital-media",
-        "local-public"
-      ],
-      "email": "prof-a@example.org",
-      "links": [
-        {
-          "kind": "website",
-          "url": "https://example.org/prof-a"
-        },
-        {
-          "kind": "scholar",
-          "url": "https://example.org/scholar/prof-a"
-        }
-      ],
-      "joined": 2020,
+      "interests": [],
+      "areas": [],
+      "email": "",
+      "links": [],
+      "joined": null,
       "left": null,
       "degree": null,
-      "currentPosition": null,
-      "placeholder": true
+      "currentPosition": null
     },
     {
-      "id": "prof-b",
+      "id": "jung-yongjun",
       "name": {
-        "ko": "교수 B",
-        "en": "Professor B"
+        "ko": "정용준",
+        "en": "Yongjun Jung"
       },
-      "initials": "B",
+      "initials": "정",
       "role": "faculty",
       "title": {
-        "ko": "부교수",
-        "en": "Associate Professor"
+        "ko": "사회과학대학 미디어커뮤니케이션학과 교수",
+        "en": "Professor, Department of Media and Communication, College of Social Sciences"
       },
       "status": "current",
       "order": 2,
       "photo": "",
       "bio": {
-        "ko": "[예시] 데이터 시각화와 시민의 데이터 문해력을 연구합니다.",
-        "en": "[Example] Studies data visualization and public data literacy."
+        "ko": "전북대학교 사회과학대학 미디어커뮤니케이션학과 교수입니다. 연구소 참여 교수입니다.",
+        "en": "Professor in the Department of Media and Communication, College of Social Sciences at Jeonbuk National University. Participating faculty member of IDMCR."
       },
-      "interests": [
-        {
-          "ko": "그래프 읽기",
-          "en": "Chart reading"
-        },
-        {
-          "ko": "지역 뉴스",
-          "en": "Local news"
-        }
-      ],
-      "areas": [
-        "local-public",
-        "digital-media"
-      ],
-      "email": "prof-b@example.org",
-      "links": [
-        {
-          "kind": "website",
-          "url": "https://example.org/prof-b"
-        }
-      ],
-      "joined": 2021,
-      "left": null,
-      "degree": null,
-      "currentPosition": null,
-      "placeholder": true
-    },
-    {
-      "id": "researcher-a",
-      "name": {
-        "ko": "연구원 A",
-        "en": "Researcher A"
-      },
-      "initials": "A",
-      "role": "postdoc",
-      "title": {
-        "ko": "박사후연구원",
-        "en": "Postdoctoral researcher"
-      },
-      "status": "current",
-      "order": 100,
-      "photo": "",
-      "bio": {
-        "ko": "[예시] 추천 알고리즘 감사(audit) 방법을 연구합니다.",
-        "en": "[Example] Works on methods for auditing recommendation algorithms."
-      },
-      "interests": [
-        {
-          "ko": "알고리즘 감사",
-          "en": "Algorithm audits"
-        },
-        {
-          "ko": "웹 데이터 수집",
-          "en": "Web data collection"
-        }
-      ],
-      "areas": [
-        "digital-media"
-      ],
-      "email": "researcher-a@example.org",
-      "links": [
-        {
-          "kind": "github",
-          "url": "https://example.org/github/researcher-a"
-        }
-      ],
-      "joined": 2025,
-      "left": null,
-      "degree": null,
-      "currentPosition": null,
-      "placeholder": true
-    },
-    {
-      "id": "researcher-c",
-      "name": {
-        "ko": "연구원 C",
-        "en": "Researcher C"
-      },
-      "initials": "C",
-      "role": "researcher",
-      "title": {
-        "ko": "선임연구원",
-        "en": "Senior researcher"
-      },
-      "status": "current",
-      "order": 100,
-      "photo": "",
-      "bio": {
-        "ko": "[예시] 패널 조사 설계와 가중치 보정을 담당합니다.",
-        "en": "[Example] Leads panel survey design and weighting."
-      },
-      "interests": [
-        {
-          "ko": "조사 방법론",
-          "en": "Survey methodology"
-        }
-      ],
-      "areas": [
-        "digital-media"
-      ],
-      "email": "researcher-c@example.org",
+      "interests": [],
+      "areas": [],
+      "email": "",
       "links": [],
-      "joined": 2022,
+      "joined": null,
       "left": null,
       "degree": null,
-      "currentPosition": null,
-      "placeholder": true
+      "currentPosition": null
     },
     {
-      "id": "researcher-f",
+      "id": "na-misoo",
       "name": {
-        "ko": "연구원 F",
-        "en": "Researcher F"
+        "ko": "나미수",
+        "en": "Misoo Na"
       },
-      "initials": "F",
-      "role": "staff",
+      "initials": "나",
+      "role": "faculty",
       "title": {
-        "ko": "연구지원 담당",
-        "en": "Research support"
+        "ko": "사회과학대학 미디어커뮤니케이션학과 교수",
+        "en": "Professor, Department of Media and Communication, College of Social Sciences"
       },
       "status": "current",
-      "order": 100,
+      "order": 3,
       "photo": "",
       "bio": {
-        "ko": "[예시] 데이터 관리와 연구 행정을 맡고 있습니다.",
-        "en": "[Example] Manages research data and administration."
+        "ko": "전북대학교 사회과학대학 미디어커뮤니케이션학과 교수입니다. 연구소 참여 교수입니다.",
+        "en": "Professor in the Department of Media and Communication, College of Social Sciences at Jeonbuk National University. Participating faculty member of IDMCR."
       },
-      "interests": [
-        {
-          "ko": "데이터 관리",
-          "en": "Data management"
-        }
-      ],
-      "areas": [
-        "digital-media"
-      ],
-      "email": "researcher-f@example.org",
+      "interests": [],
+      "areas": [],
+      "email": "",
       "links": [],
-      "joined": 2023,
+      "joined": null,
       "left": null,
       "degree": null,
-      "currentPosition": null,
-      "placeholder": true
+      "currentPosition": null
     },
     {
-      "id": "researcher-b",
+      "id": "lee-sanghoon",
       "name": {
-        "ko": "연구원 B",
-        "en": "Researcher B"
+        "ko": "이상훈",
+        "en": "Sanghoon Lee"
       },
-      "initials": "B",
-      "role": "phd",
+      "initials": "이",
+      "role": "faculty",
       "title": {
-        "ko": "박사과정",
-        "en": "PhD student"
+        "ko": "사회과학대학 미디어커뮤니케이션학과 교수",
+        "en": "Professor, Department of Media and Communication, College of Social Sciences"
       },
       "status": "current",
-      "order": 100,
+      "order": 4,
       "photo": "",
       "bio": {
-        "ko": "[예시] 증상 검색 행동과 건강 정보 신뢰를 연구합니다.",
-        "en": "[Example] Studies symptom searching and trust in health information."
+        "ko": "전북대학교 사회과학대학 미디어커뮤니케이션학과 교수입니다. 연구소 참여 교수입니다.",
+        "en": "Professor in the Department of Media and Communication, College of Social Sciences at Jeonbuk National University. Participating faculty member of IDMCR."
       },
-      "interests": [
-        {
-          "ko": "건강 정보 탐색",
-          "en": "Health information seeking"
-        }
-      ],
-      "areas": [
-        "local-public"
-      ],
-      "email": "researcher-b@example.org",
+      "interests": [],
+      "areas": [],
+      "email": "",
       "links": [],
-      "joined": 2023,
+      "joined": null,
       "left": null,
       "degree": null,
-      "currentPosition": null,
-      "placeholder": true
+      "currentPosition": null
     },
     {
-      "id": "researcher-d",
+      "id": "choi-yongjun",
       "name": {
-        "ko": "연구원 D",
-        "en": "Researcher D"
+        "ko": "최용준",
+        "en": "Yongjun Choi"
       },
-      "initials": "D",
-      "role": "phd",
+      "initials": "최",
+      "role": "faculty",
       "title": {
-        "ko": "박사과정",
-        "en": "PhD student"
+        "ko": "사회과학대학 미디어커뮤니케이션학과 교수",
+        "en": "Professor, Department of Media and Communication, College of Social Sciences"
       },
       "status": "current",
-      "order": 100,
+      "order": 5,
       "photo": "",
       "bio": {
-        "ko": "[예시] 그래프 이해도를 높이는 설계를 실험으로 연구합니다.",
-        "en": "[Example] Runs experiments on chart designs that improve understanding."
+        "ko": "전북대학교 사회과학대학 미디어커뮤니케이션학과 교수입니다. 연구소 참여 교수입니다.",
+        "en": "Professor in the Department of Media and Communication, College of Social Sciences at Jeonbuk National University. Participating faculty member of IDMCR."
       },
-      "interests": [
-        {
-          "ko": "시각화 실험",
-          "en": "Visualization experiments"
-        }
-      ],
-      "areas": [
-        "digital-media"
-      ],
-      "email": "researcher-d@example.org",
+      "interests": [],
+      "areas": [],
+      "email": "",
       "links": [],
-      "joined": 2024,
+      "joined": null,
       "left": null,
       "degree": null,
-      "currentPosition": null,
-      "placeholder": true
+      "currentPosition": null
     },
     {
-      "id": "researcher-e",
+      "id": "jang-jiyoon",
       "name": {
-        "ko": "연구원 E",
-        "en": "Researcher E"
+        "ko": "장지윤",
+        "en": "Jiyoon Jang"
       },
-      "initials": "E",
-      "role": "ms",
+      "initials": "장",
+      "role": "faculty",
       "title": {
-        "ko": "석사과정",
-        "en": "MS student"
+        "ko": "사회과학대학 미디어커뮤니케이션학과 조교수",
+        "en": "Assistant Professor, Department of Media and Communication, College of Social Sciences"
       },
       "status": "current",
-      "order": 100,
+      "order": 6,
       "photo": "",
       "bio": {
-        "ko": "[예시] 기후 관련 정보의 프레임을 분석합니다.",
-        "en": "[Example] Analyses how climate information is framed."
+        "ko": "전북대학교 사회과학대학 미디어커뮤니케이션학과 조교수입니다. 연구소 참여 교수입니다.",
+        "en": "Assistant Professor in the Department of Media and Communication, College of Social Sciences at Jeonbuk National University. Participating faculty member of IDMCR."
       },
-      "interests": [
-        {
-          "ko": "기후 커뮤니케이션",
-          "en": "Climate communication"
-        }
-      ],
-      "areas": [
-        "environment"
-      ],
-      "email": "researcher-e@example.org",
+      "interests": [],
+      "areas": [],
+      "email": "",
       "links": [],
-      "joined": 2025,
+      "joined": null,
       "left": null,
       "degree": null,
-      "currentPosition": null,
-      "placeholder": true
+      "currentPosition": null
     },
     {
-      "id": "researcher-g",
+      "id": "sun-juhyung",
       "name": {
-        "ko": "연구원 G",
-        "en": "Researcher G"
+        "ko": "선주형",
+        "en": "Juhyung Sun"
       },
-      "initials": "G",
-      "role": "undergrad",
+      "initials": "선",
+      "role": "faculty",
       "title": {
-        "ko": "학부연구생",
-        "en": "Undergraduate RA"
+        "ko": "사회과학대학 미디어커뮤니케이션학과 조교수",
+        "en": "Assistant Professor, Department of Media and Communication, College of Social Sciences"
       },
       "status": "current",
-      "order": 100,
+      "order": 7,
       "photo": "",
       "bio": {
-        "ko": "[예시] 그래프 이해도 검사 문항 제작을 돕습니다.",
-        "en": "[Example] Helps build chart-reading test items."
+        "ko": "전북대학교 사회과학대학 미디어커뮤니케이션학과 조교수입니다. 연구소 참여 교수입니다.",
+        "en": "Assistant Professor in the Department of Media and Communication, College of Social Sciences at Jeonbuk National University. Participating faculty member of IDMCR."
       },
-      "interests": [
-        {
-          "ko": "데이터 시각화",
-          "en": "Data visualization"
-        }
-      ],
-      "areas": [
-        "digital-media"
-      ],
-      "email": "researcher-g@example.org",
+      "interests": [],
+      "areas": [],
+      "email": "",
       "links": [],
-      "joined": 2026,
+      "joined": null,
       "left": null,
       "degree": null,
-      "currentPosition": null,
-      "placeholder": true
+      "currentPosition": null
     },
     {
-      "id": "prof-c",
+      "id": "kim-jaewoo",
       "name": {
-        "ko": "교수 C",
-        "en": "Professor C"
+        "ko": "김재우",
+        "en": "Jaewoo Kim"
       },
-      "initials": "C",
+      "initials": "김",
+      "role": "faculty",
+      "title": {
+        "ko": "사회과학대학 사회학과 교수",
+        "en": "Professor, Department of Sociology, College of Social Sciences"
+      },
+      "status": "current",
+      "order": 8,
+      "photo": "",
+      "bio": {
+        "ko": "전북대학교 사회과학대학 사회학과 교수입니다. 연구소 참여 교수입니다.",
+        "en": "Professor in the Department of Sociology, College of Social Sciences at Jeonbuk National University. Participating faculty member of IDMCR."
+      },
+      "interests": [],
+      "areas": [],
+      "email": "",
+      "links": [],
+      "joined": null,
+      "left": null,
+      "degree": null,
+      "currentPosition": null
+    },
+    {
+      "id": "park-cheonwoong",
+      "name": {
+        "ko": "박천웅",
+        "en": "Cheonwoong Park"
+      },
+      "initials": "박",
+      "role": "faculty",
+      "title": {
+        "ko": "사회과학대학 사회학과 부교수",
+        "en": "Associate Professor, Department of Sociology, College of Social Sciences"
+      },
+      "status": "current",
+      "order": 9,
+      "photo": "",
+      "bio": {
+        "ko": "전북대학교 사회과학대학 사회학과 부교수입니다. 연구소 참여 교수입니다.",
+        "en": "Associate Professor in the Department of Sociology, College of Social Sciences at Jeonbuk National University. Participating faculty member of IDMCR."
+      },
+      "interests": [],
+      "areas": [],
+      "email": "",
+      "links": [],
+      "joined": null,
+      "left": null,
+      "degree": null,
+      "currentPosition": null
+    },
+    {
+      "id": "yeo-younghoon",
+      "name": {
+        "ko": "여영훈",
+        "en": "Younghoon Yeo"
+      },
+      "initials": "여",
+      "role": "faculty",
+      "title": {
+        "ko": "사회과학대학 사회복지학과 부교수",
+        "en": "Associate Professor, Department of Social Welfare, College of Social Sciences"
+      },
+      "status": "current",
+      "order": 10,
+      "photo": "",
+      "bio": {
+        "ko": "전북대학교 사회과학대학 사회복지학과 부교수입니다. 연구소 참여 교수입니다.",
+        "en": "Associate Professor in the Department of Social Welfare, College of Social Sciences at Jeonbuk National University. Participating faculty member of IDMCR."
+      },
+      "interests": [],
+      "areas": [],
+      "email": "",
+      "links": [],
+      "joined": null,
+      "left": null,
+      "degree": null,
+      "currentPosition": null
+    },
+    {
+      "id": "park-hyunchan",
+      "name": {
+        "ko": "박현찬",
+        "en": "Hyunchan Park"
+      },
+      "initials": "박",
+      "role": "faculty",
+      "title": {
+        "ko": "AI대학 컴퓨터인공지능학부 교수",
+        "en": "Professor, Division of Computer Science and Artificial Intelligence, College of AI"
+      },
+      "status": "current",
+      "order": 11,
+      "photo": "",
+      "bio": {
+        "ko": "전북대학교 AI대학 컴퓨터인공지능학부 교수입니다. 연구소 참여 교수입니다.",
+        "en": "Professor in the Division of Computer Science and Artificial Intelligence, College of AI at Jeonbuk National University. Participating faculty member of IDMCR."
+      },
+      "interests": [],
+      "areas": [],
+      "email": "",
+      "links": [],
+      "joined": null,
+      "left": null,
+      "degree": null,
+      "currentPosition": null
+    },
+    {
+      "id": "song-hyunje",
+      "name": {
+        "ko": "송현제",
+        "en": "Hyunje Song"
+      },
+      "initials": "송",
+      "role": "faculty",
+      "title": {
+        "ko": "AI대학 컴퓨터인공지능학부 부교수",
+        "en": "Associate Professor, Division of Computer Science and Artificial Intelligence, College of AI"
+      },
+      "status": "current",
+      "order": 12,
+      "photo": "",
+      "bio": {
+        "ko": "전북대학교 AI대학 컴퓨터인공지능학부 부교수입니다. 연구소 참여 교수입니다.",
+        "en": "Associate Professor in the Division of Computer Science and Artificial Intelligence, College of AI at Jeonbuk National University. Participating faculty member of IDMCR."
+      },
+      "interests": [],
+      "areas": [],
+      "email": "",
+      "links": [],
+      "joined": null,
+      "left": null,
+      "degree": null,
+      "currentPosition": null
+    },
+    {
+      "id": "shin-hyukjin",
+      "name": {
+        "ko": "신혁진",
+        "en": "Hyukjin Shin"
+      },
+      "initials": "신",
+      "role": "faculty",
+      "title": {
+        "ko": "예술대학 음악학과 부교수",
+        "en": "Associate Professor, Department of Music, College of Arts"
+      },
+      "status": "current",
+      "order": 13,
+      "photo": "",
+      "bio": {
+        "ko": "전북대학교 예술대학 음악학과 부교수입니다. 연구소 참여 교수입니다.",
+        "en": "Associate Professor in the Department of Music, College of Arts at Jeonbuk National University. Participating faculty member of IDMCR."
+      },
+      "interests": [],
+      "areas": [],
+      "email": "",
+      "links": [],
+      "joined": null,
+      "left": null,
+      "degree": null,
+      "currentPosition": null
+    },
+    {
+      "id": "lee-nahyun",
+      "name": {
+        "ko": "이나현",
+        "en": "Nahyun Lee"
+      },
+      "initials": "이",
+      "role": "faculty",
+      "title": {
+        "ko": "예술대학 무용학과 부교수",
+        "en": "Associate Professor, Department of Dance, College of Arts"
+      },
+      "status": "current",
+      "order": 14,
+      "photo": "",
+      "bio": {
+        "ko": "전북대학교 예술대학 무용학과 부교수입니다. 연구소 참여 교수입니다.",
+        "en": "Associate Professor in the Department of Dance, College of Arts at Jeonbuk National University. Participating faculty member of IDMCR."
+      },
+      "interests": [],
+      "areas": [],
+      "email": "",
+      "links": [],
+      "joined": null,
+      "left": null,
+      "degree": null,
+      "currentPosition": null
+    },
+    {
+      "id": "kim-yonggu",
+      "name": {
+        "ko": "김용구",
+        "en": "Yonggu Kim"
+      },
+      "initials": "김",
+      "role": "faculty",
+      "title": {
+        "ko": "예술대학 산업디자인학과 조교수",
+        "en": "Assistant Professor, Department of Industrial Design, College of Arts"
+      },
+      "status": "current",
+      "order": 15,
+      "photo": "",
+      "bio": {
+        "ko": "전북대학교 예술대학 산업디자인학과 조교수입니다. 연구소 참여 교수입니다.",
+        "en": "Assistant Professor in the Department of Industrial Design, College of Arts at Jeonbuk National University. Participating faculty member of IDMCR."
+      },
+      "interests": [],
+      "areas": [],
+      "email": "",
+      "links": [],
+      "joined": null,
+      "left": null,
+      "degree": null,
+      "currentPosition": null
+    },
+    {
+      "id": "yoon-kyungdam",
+      "name": {
+        "ko": "윤경담",
+        "en": "Kyungdam Yoon"
+      },
+      "initials": "윤",
+      "role": "faculty",
+      "title": {
+        "ko": "농생명과학대학 스마트팜학과 조교수",
+        "en": "Assistant Professor, Department of Smart Farm, College of Agriculture and Life Sciences"
+      },
+      "status": "current",
+      "order": 16,
+      "photo": "",
+      "bio": {
+        "ko": "전북대학교 농생명과학대학 스마트팜학과 조교수입니다. 연구소 참여 교수입니다.",
+        "en": "Assistant Professor in the Department of Smart Farm, College of Agriculture and Life Sciences at Jeonbuk National University. Participating faculty member of IDMCR."
+      },
+      "interests": [],
+      "areas": [],
+      "email": "",
+      "links": [],
+      "joined": null,
+      "left": null,
+      "degree": null,
+      "currentPosition": null
+    },
+    {
+      "id": "han-jongsung",
+      "name": {
+        "ko": "한종성",
+        "en": "Jongsung Han"
+      },
+      "initials": "한",
+      "role": "faculty",
+      "title": {
+        "ko": "약학대학 약학과 조교수",
+        "en": "Assistant Professor, College of Pharmacy"
+      },
+      "status": "current",
+      "order": 17,
+      "photo": "",
+      "bio": {
+        "ko": "전북대학교 약학대학 약학과 조교수입니다. 연구소 참여 교수입니다.",
+        "en": "Assistant Professor in the College of Pharmacy at Jeonbuk National University. Participating faculty member of IDMCR."
+      },
+      "interests": [],
+      "areas": [],
+      "email": "",
+      "links": [],
+      "joined": null,
+      "left": null,
+      "degree": null,
+      "currentPosition": null
+    },
+    {
+      "id": "choi-sungeun",
+      "name": {
+        "ko": "최성은",
+        "en": "Sungeun Choi"
+      },
+      "initials": "최",
       "role": "collaborator",
       "title": {
-        "ko": "[예시] ○○대학교 교수, 협력연구자",
-        "en": "[Example] Professor, ○○ University; collaborator"
+        "ko": "객원연구원 · 전북대학교",
+        "en": "Visiting researcher · Jeonbuk National University"
       },
       "status": "current",
       "order": 100,
       "photo": "",
       "bio": {
-        "ko": "[예시] 플랫폼 정책을 연구하며 피드 감사 프로젝트에 참여합니다.",
-        "en": "[Example] Studies platform policy and collaborates on the feed audit project."
+        "ko": "전북대학교에 재직 중인 데이터커뮤니케이션연구소 객원연구원입니다 (박사).",
+        "en": "Visiting researcher at IDMCR, based at Jeonbuk National University (PhD)."
       },
-      "interests": [
-        {
-          "ko": "플랫폼 정책",
-          "en": "Platform policy"
-        }
-      ],
-      "areas": [
-        "environment"
-      ],
+      "interests": [],
+      "areas": [],
       "email": "",
       "links": [],
-      "joined": 2025,
+      "joined": null,
       "left": null,
       "degree": null,
-      "currentPosition": null,
-      "placeholder": true
+      "currentPosition": null
     },
     {
-      "id": "alumnus-a",
+      "id": "kim-soochul",
       "name": {
-        "ko": "졸업생 A",
-        "en": "Alumnus A"
+        "ko": "김수철",
+        "en": "Soochul Kim"
       },
-      "initials": "A",
-      "role": "ms",
+      "initials": "김",
+      "role": "collaborator",
       "title": {
-        "ko": "석사 졸업",
-        "en": "MS graduate"
+        "ko": "객원연구원 · 한양대학교",
+        "en": "Visiting researcher · Hanyang University"
       },
-      "status": "alumni",
-      "order": 100,
+      "status": "current",
+      "order": 101,
       "photo": "",
       "bio": {
-        "ko": "[예시] 지역 뉴스 지도 프로젝트에 참여했습니다.",
-        "en": "[Example] Worked on the local news map project."
+        "ko": "한양대학교에 재직 중인 데이터커뮤니케이션연구소 객원연구원입니다 (박사).",
+        "en": "Visiting researcher at IDMCR, based at Hanyang University (PhD)."
       },
-      "interests": [
-        {
-          "ko": "지역 뉴스",
-          "en": "Local news"
-        }
-      ],
-      "areas": [
-        "local-public"
-      ],
+      "interests": [],
+      "areas": [],
       "email": "",
       "links": [],
-      "joined": 2023,
-      "left": 2025,
-      "degree": {
-        "ko": "석사, 2023–2025",
-        "en": "MS, 2023–2025"
-      },
-      "currentPosition": {
-        "ko": "[예시] ○○연구원 데이터 분석가",
-        "en": "[Example] Data analyst, ○○ Institute"
-      },
-      "placeholder": true
+      "joined": null,
+      "left": null,
+      "degree": null,
+      "currentPosition": null
     },
     {
-      "id": "alumnus-b",
+      "id": "park-hyunah",
       "name": {
-        "ko": "졸업생 B",
-        "en": "Alumnus B"
+        "ko": "박현아",
+        "en": "Hyun Ah Park"
       },
-      "initials": "B",
-      "role": "phd",
+      "initials": "박",
+      "role": "collaborator",
       "title": {
-        "ko": "박사 졸업",
-        "en": "PhD graduate"
+        "ko": "객원연구원 · 고려대학교",
+        "en": "Visiting researcher · Korea University"
       },
-      "status": "alumni",
-      "order": 100,
+      "status": "current",
+      "order": 102,
       "photo": "",
       "bio": {
-        "ko": "[예시] 패널 조사 이탈 문제를 연구했습니다.",
-        "en": "[Example] Researched attrition in panel surveys."
+        "ko": "고려대학교에 재직 중인 데이터커뮤니케이션연구소 객원연구원입니다 (박사).",
+        "en": "Visiting researcher at IDMCR, based at Korea University (PhD)."
       },
-      "interests": [
-        {
-          "ko": "조사 방법론",
-          "en": "Survey methodology"
-        }
-      ],
-      "areas": [
-        "digital-media"
-      ],
+      "interests": [],
+      "areas": [],
       "email": "",
       "links": [],
-      "joined": 2020,
-      "left": 2024,
-      "degree": {
-        "ko": "박사, 2020–2024",
-        "en": "PhD, 2020–2024"
+      "joined": null,
+      "left": null,
+      "degree": null,
+      "currentPosition": null
+    },
+    {
+      "id": "park-chanik",
+      "name": {
+        "ko": "박찬익",
+        "en": "Chanik Park"
       },
-      "currentPosition": {
-        "ko": "[예시] ○○대학교 조교수",
-        "en": "[Example] Assistant Professor, ○○ University"
+      "initials": "박",
+      "role": "collaborator",
+      "title": {
+        "ko": "객원연구원 · 전주MBC",
+        "en": "Visiting researcher · Jeonju MBC"
       },
-      "placeholder": true
+      "status": "current",
+      "order": 103,
+      "photo": "",
+      "bio": {
+        "ko": "전주MBC에 재직 중인 데이터커뮤니케이션연구소 객원연구원입니다 (박사).",
+        "en": "Visiting researcher at IDMCR, based at Jeonju MBC (PhD)."
+      },
+      "interests": [],
+      "areas": [],
+      "email": "",
+      "links": [],
+      "joined": null,
+      "left": null,
+      "degree": null,
+      "currentPosition": null
+    },
+    {
+      "id": "lee-minhee",
+      "name": {
+        "ko": "이민희",
+        "en": "Minhee Lee"
+      },
+      "initials": "이",
+      "role": "collaborator",
+      "title": {
+        "ko": "객원연구원 · 농촌진흥청",
+        "en": "Visiting researcher · Rural Development Administration"
+      },
+      "status": "current",
+      "order": 104,
+      "photo": "",
+      "bio": {
+        "ko": "농촌진흥청에 재직 중인 데이터커뮤니케이션연구소 객원연구원입니다 (박사).",
+        "en": "Visiting researcher at IDMCR, based at Rural Development Administration (PhD)."
+      },
+      "interests": [],
+      "areas": [],
+      "email": "",
+      "links": [],
+      "joined": null,
+      "left": null,
+      "degree": null,
+      "currentPosition": null
+    },
+    {
+      "id": "lee-jeongkyu",
+      "name": {
+        "ko": "이정규",
+        "en": "Jeong Kyu Lee"
+      },
+      "initials": "이",
+      "role": "collaborator",
+      "title": {
+        "ko": "객원연구원 · 미국 오클라호마대학교",
+        "en": "Visiting researcher · University of Oklahoma"
+      },
+      "status": "current",
+      "order": 105,
+      "photo": "",
+      "bio": {
+        "ko": "미국 오클라호마대학교에 재직 중인 데이터커뮤니케이션연구소 객원연구원입니다 (박사).",
+        "en": "Visiting researcher at IDMCR, based at University of Oklahoma (PhD)."
+      },
+      "interests": [],
+      "areas": [],
+      "email": "",
+      "links": [],
+      "joined": null,
+      "left": null,
+      "degree": null,
+      "currentPosition": null
+    },
+    {
+      "id": "kang-jian",
+      "name": {
+        "ko": "강지안",
+        "en": "Jian Kang"
+      },
+      "initials": "강",
+      "role": "collaborator",
+      "title": {
+        "ko": "객원연구원 · 유브레인커뮤니케이션즈",
+        "en": "Visiting researcher · Ubrain Communications"
+      },
+      "status": "current",
+      "order": 106,
+      "photo": "",
+      "bio": {
+        "ko": "유브레인커뮤니케이션즈에 재직 중인 데이터커뮤니케이션연구소 객원연구원입니다 (석사).",
+        "en": "Visiting researcher at IDMCR, based at Ubrain Communications (MA)."
+      },
+      "interests": [],
+      "areas": [],
+      "email": "",
+      "links": [],
+      "joined": null,
+      "left": null,
+      "degree": null,
+      "currentPosition": null
+    },
+    {
+      "id": "choi-jieun",
+      "name": {
+        "ko": "최지은",
+        "en": "Jieun Choi"
+      },
+      "initials": "최",
+      "role": "collaborator",
+      "title": {
+        "ko": "객원연구원 · 퍼포먼스 by TBWA",
+        "en": "Visiting researcher · Performance by TBWA"
+      },
+      "status": "current",
+      "order": 107,
+      "photo": "",
+      "bio": {
+        "ko": "퍼포먼스 by TBWA에 재직 중인 데이터커뮤니케이션연구소 객원연구원입니다 (석사).",
+        "en": "Visiting researcher at IDMCR, based at Performance by TBWA (MA)."
+      },
+      "interests": [],
+      "areas": [],
+      "email": "",
+      "links": [],
+      "joined": null,
+      "left": null,
+      "degree": null,
+      "currentPosition": null
     }
   ]
 }

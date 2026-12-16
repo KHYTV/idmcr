@@ -34,12 +34,8 @@
       "areas": [
         "environment"
       ],
-      "lead": [
-        "prof-a"
-      ],
-      "members": [
-        "researcher-e"
-      ],
+      "lead": [],
+      "members": [],
       "funding": null,
       "publications": [
         "2026-researcher-e-climate"
@@ -88,14 +84,8 @@
       "areas": [
         "digital-media"
       ],
-      "lead": [
-        "researcher-a"
-      ],
-      "members": [
-        "prof-c",
-        "researcher-c",
-        "researcher-f"
-      ],
+      "lead": [],
+      "members": [],
       "funding": {
         "ko": "[예시] ○○재단 디지털 사회 연구 지원",
         "en": "[Example] ○○ Foundation, digital society grant"
@@ -152,14 +142,8 @@
         "local-public",
         "digital-media"
       ],
-      "lead": [
-        "prof-a"
-      ],
-      "members": [
-        "researcher-b",
-        "researcher-e",
-        "researcher-c"
-      ],
+      "lead": [],
+      "members": [],
       "funding": {
         "ko": "[예시] ○○재단 연구지원사업",
         "en": "[Example] ○○ Foundation research grant"
@@ -218,13 +202,8 @@
       "areas": [
         "digital-media"
       ],
-      "lead": [
-        "prof-b"
-      ],
-      "members": [
-        "researcher-d",
-        "researcher-g"
-      ],
+      "lead": [],
+      "members": [],
       "funding": {
         "ko": "[예시] ○○부 교육 연구 지원",
         "en": "[Example] ○○ Ministry education research grant"
@@ -279,12 +258,8 @@
       "areas": [
         "local-public"
       ],
-      "lead": [
-        "prof-b"
-      ],
-      "members": [
-        "alumnus-a"
-      ],
+      "lead": [],
+      "members": [],
       "funding": null,
       "publications": [
         "2024-prof-b-map",
@@ -335,13 +310,8 @@
       "areas": [
         "digital-media"
       ],
-      "lead": [
-        "researcher-c"
-      ],
-      "members": [
-        "alumnus-b",
-        "researcher-f"
-      ],
+      "lead": [],
+      "members": [],
       "funding": null,
       "publications": [
         "2025-researcher-c-panel",

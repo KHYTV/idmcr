@@ -20,12 +20,18 @@ export async function render(ctx) {
 }
 
 const sortPeople = (a, b) => (ROLE_ORDER.indexOf(a.role) - ROLE_ORDER.indexOf(b.role)) || ((a.order ?? 100) - (b.order ?? 100)) || a.name.ko.localeCompare(b.name.ko, 'ko');
-const currentTab = () => { const r = getParams().role; return ROLE_GROUPS.some((g) => g.id === r) ? r : 'all'; };
+/** Tabs shown: "all", each group that has current members, and alumni once there are any. */
+const visibleGroups = () => {
+  const cur = D.people.filter((p) => p.status === 'current');
+  const hasAlumni = D.people.some((p) => p.status === 'alumni');
+  return ROLE_GROUPS.filter((g) => g.id === 'all' || (g.id === 'alumni' ? hasAlumni : cur.some((p) => g.roles.includes(p.role))));
+};
+const currentTab = () => { const r = getParams().role; return visibleGroups().some((g) => g.id === r) ? r : 'all'; };
 
 function build(root) {
   const tabs = h('div', { class: 'tabs', role: 'tablist', 'aria-label': t('people.tabs') });
   const sel = currentTab();
-  ROLE_GROUPS.forEach((g) => {
+  visibleGroups().forEach((g) => {
     tabs.append(h('button', {
       type: 'button', role: 'tab', class: 'tab', id: 'tab-' + g.id, 'aria-controls': 'people-panel',
       'aria-selected': String(g.id === sel), tabindex: g.id === sel ? '0' : '-1',
@@ -43,7 +49,7 @@ function build(root) {
 }
 
 function onTabKey(e) {
-  const ids = ROLE_GROUPS.map((g) => g.id);
+  const ids = visibleGroups().map((g) => g.id);
   const i = ids.indexOf(e.currentTarget.id.replace('tab-', ''));
   let n = null;
   if (e.key === 'ArrowRight') n = (i + 1) % ids.length;
@@ -73,7 +79,7 @@ function personCard(p) {
   return h('article', { class: 'card card--person', id: 'person-card-' + p.id },
     avatar(p, D.areasById),
     h('h3', { class: 'card__title' }, btn),
-    h('p', { class: 'small muted' }, p.status === 'alumni' ? t('roleGroup.alumni') : t('role.' + p.role)),
+    h('p', { class: 'small muted' }, p.status === 'alumni' ? t('roleGroup.alumni') : (p.title ? tr(p.title) : t('role.' + p.role))),
     interest ? lt('p', { class: 'small card__clamp' }, interest) : null,
     h('div', { class: 'card__meta' }, exampleBadge(p),
       p.email ? h('a', { class: 'raise', href: mailto(p.email), 'aria-label': t('common.email') + ': ' + tr(p.name) }, icon('mail', 'icon--sm')) : null));
@@ -89,8 +95,8 @@ function renderPanel(id) {
     alumniEl.hidden = true;
     return;
   }
-  alumniEl.hidden = false;
-  clear(alumniEl).append(sectionHead(t('people.alumni'), null, 'h2', 'alumni-title'), alumniList(alumni));
+  alumniEl.hidden = !alumni.length;
+  if (!alumni.length) { clear(alumniEl); } else clear(alumniEl).append(sectionHead(t('people.alumni'), null, 'h2', 'alumni-title'), alumniList(alumni));
   if (id === 'all') {
     ROLE_GROUPS.filter((g) => g.roles).forEach((g) => {
       const ms = current.filter((p) => g.roles.includes(p.role));
