@@ -143,6 +143,34 @@
       "currentPosition": null
     },
     {
+      "id": "lim-cheolmin",
+      "name": {
+        "ko": "임철민",
+        "en": "Cheolmin Lim"
+      },
+      "initials": "임",
+      "role": "faculty",
+      "title": {
+        "ko": "사회과학대학 미디어커뮤니케이션학과 조교수",
+        "en": "Assistant Professor, Department of Media and Communication, College of Social Sciences"
+      },
+      "status": "current",
+      "order": 6,
+      "photo": "",
+      "bio": {
+        "ko": "전북대학교 사회과학대학 미디어커뮤니케이션학과 조교수입니다. 연구소 참여 교수입니다.",
+        "en": "Assistant Professor in the Department of Media and Communication, College of Social Sciences at Jeonbuk National University. Participating faculty member of IDMCR."
+      },
+      "interests": [],
+      "areas": [],
+      "email": "",
+      "links": [],
+      "joined": null,
+      "left": null,
+      "degree": null,
+      "currentPosition": null
+    },
+    {
       "id": "kim-jaewoo",
       "name": {
         "ko": "김재우",
@@ -155,7 +183,7 @@
         "en": "Professor, Department of Sociology, College of Social Sciences"
       },
       "status": "current",
-      "order": 6,
+      "order": 7,
       "photo": "",
       "bio": {
         "ko": "전북대학교 사회과학대학 사회학과 교수입니다. 연구소 참여 교수입니다.",
@@ -183,7 +211,7 @@
         "en": "Associate Professor, Department of Sociology, College of Social Sciences"
       },
       "status": "current",
-      "order": 7,
+      "order": 8,
       "photo": "",
       "bio": {
         "ko": "전북대학교 사회과학대학 사회학과 부교수입니다. 연구소 참여 교수입니다.",
@@ -211,7 +239,7 @@
         "en": "Associate Professor, Department of Social Welfare, College of Social Sciences"
       },
       "status": "current",
-      "order": 8,
+      "order": 9,
       "photo": "",
       "bio": {
         "ko": "전북대학교 사회과학대학 사회복지학과 부교수입니다. 연구소 참여 교수입니다.",
@@ -239,7 +267,7 @@
         "en": "Professor, Division of Computer Science and Artificial Intelligence, College of AI"
       },
       "status": "current",
-      "order": 9,
+      "order": 10,
       "photo": "",
       "bio": {
         "ko": "전북대학교 AI대학 컴퓨터인공지능학부 교수입니다. 연구소 참여 교수입니다.",
@@ -267,7 +295,7 @@
         "en": "Associate Professor, Division of Computer Science and Artificial Intelligence, College of AI"
       },
       "status": "current",
-      "order": 10,
+      "order": 11,
       "photo": "",
       "bio": {
         "ko": "전북대학교 AI대학 컴퓨터인공지능학부 부교수입니다. 연구소 참여 교수입니다.",
@@ -295,7 +323,7 @@
         "en": "Associate Professor, Department of Music, College of Arts"
       },
       "status": "current",
-      "order": 11,
+      "order": 12,
       "photo": "",
       "bio": {
         "ko": "전북대학교 예술대학 음악학과 부교수입니다. 연구소 참여 교수입니다.",
@@ -323,7 +351,7 @@
         "en": "Associate Professor, Department of Dance, College of Arts"
       },
       "status": "current",
-      "order": 12,
+      "order": 13,
       "photo": "",
       "bio": {
         "ko": "전북대학교 예술대학 무용학과 부교수입니다. 연구소 참여 교수입니다.",
@@ -351,7 +379,7 @@
         "en": "Assistant Professor, Department of Industrial Design, College of Arts"
       },
       "status": "current",
-      "order": 13,
+      "order": 14,
       "photo": "",
       "bio": {
         "ko": "전북대학교 예술대학 산업디자인학과 조교수입니다. 연구소 참여 교수입니다.",
@@ -379,7 +407,7 @@
         "en": "Assistant Professor, Department of Smart Farm, College of Agriculture and Life Sciences"
       },
       "status": "current",
-      "order": 14,
+      "order": 15,
       "photo": "",
       "bio": {
         "ko": "전북대학교 농생명과학대학 스마트팜학과 조교수입니다. 연구소 참여 교수입니다.",
@@ -407,7 +435,7 @@
         "en": "Assistant Professor, College of Pharmacy"
       },
       "status": "current",
-      "order": 15,
+      "order": 16,
       "photo": "",
       "bio": {
         "ko": "전북대학교 약학대학 약학과 조교수입니다. 연구소 참여 교수입니다.",
