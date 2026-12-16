@@ -87,13 +87,27 @@ function build(root, D) {
       { class: 'home-hero__img', alt: '', width: 2400, height: 1000, fetchpriority: 'high' }, '100vw'),
     h('div', { class: 'home-hero__shade', 'aria-hidden': 'true' }),
     h('div', { class: 'container home-hero__content' },
+      h('div', { class: 'home-hero__copy' },
       h('p', { class: 'eyebrow-pill' }, h('span', { class: 'eyebrow-pill__dot', 'aria-hidden': 'true' }), t('org.affiliated'), ' · ', site.shortName || ''),
       h('h1', { id: 'hero-title', class: 'home-hero__headline' }, headline),
       lt('p', { class: 'home-hero__lede' }, site.mission),
       h('div', { class: 'home-hero__actions' },
         h('a', { class: 'btn btn--pill btn--light', href: 'research.html' }, t('home.ourResearch'), h('span', { 'aria-hidden': 'true' }, ' →')),
-        h('a', { class: 'btn btn--pill btn--ghost-light', href: 'join.html#participate' }, t('home.participateCta')))));
+        h('a', { class: 'btn btn--pill btn--ghost-light', href: 'join.html#participate' }, t('home.participateCta')))),
+      plate()));
   if (!site.heroImage) mountShader(hero);
+
+  // The institute's signboard (navy frame with a burgundy diagonal, white plate, four screws): logo, Korean and English name.
+  function plate() {
+    const ko = (site.name && site.name.ko) || '', en = (site.name && site.name.en) || '';
+    return h('figure', { class: 'signplate', 'aria-hidden': 'true' },
+      h('div', { class: 'signplate__panel' },
+        ...['tl', 'tr', 'bl', 'br'].map((k) => h('span', { class: 'signplate__screw signplate__screw--' + k })),
+        h('img', { class: 'signplate__jbnu', src: 'assets/img/jbnu-logo.png', alt: '', width: 198, height: 50, decoding: 'async' }),
+        h('img', { class: 'signplate__mark', src: 'assets/img/logo-mark.png', alt: '', width: 298, height: 148, decoding: 'async' }),
+        h('p', { class: 'signplate__ko', lang: 'ko' }, ko),
+        h('p', { class: 'signplate__en', lang: 'en' }, en)));
+  }
 
   // 2. feed: pinned item, active projects, latest news, newest publication and tool
   const byDate = (a, b) => String(b.date || '').localeCompare(String(a.date || ''));
