@@ -171,6 +171,8 @@
       refCheck(f, p.id, 'areas', p.areas, 'areas'); refCheck(f, p.id, 'lead', p.lead, 'people'); refCheck(f, p.id, 'members', p.members, 'people');
       refCheck(f, p.id, 'publications', p.publications, 'publications'); refCheck(f, p.id, 'tools', p.tools, 'tools');
       refCheck(f, p.id, 'news', p.news, 'news'); refCheck(f, p.id, 'tags', p.tags, 'tags');
+      imgRef(f, p.id, 'image', p.image);
+      if (p.image && (!p.imageAlt || !p.imageAlt.ko)) E(f, p.id, 'imageAlt', '이미지에는 한글 대체 텍스트(imageAlt)가 필요합니다', 'Images need Korean imageAlt');
       if (p.figure) refOne(f, p.id, 'figure', p.figure, 'figures', true);
     });
     pubs.forEach(function (p) {

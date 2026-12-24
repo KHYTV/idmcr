@@ -62,6 +62,12 @@ docs/                        BLUEPRINT · LAUNCH · QA · ADMIN_GUIDE (copy) · 
 
 The home page is data-driven and uses the existing navy/burgundy identity with a compact responsive masthead, a central research-and-news slideshow, research-area cards, an editorial lead project, publication and news lists, and an optional MIRACLE collaboration section. The slideshow alternates up to three active/featured projects (featured first, then newest start dates) and three pinned/recent news items (pinned first, then newest dates). It advances every six seconds and includes previous/next, pause/resume, thumbnail, keyboard, and reduced-motion support. Update `data/site.json` (`featured.project`, `miracle`, `tagline`, `mission`), `data/areas.json` and existing project/publication/news data to curate the home page. Set project or news `image` to an approved local photo; the existing labeled topic illustrations are used otherwise and do not represent research results.
 
+## Content editor and fonts
+
+Open `admin/index.html` from the site footer. The editor authenticates a repository-scoped, fine-grained GitHub token (Contents and Pull requests read/write), keeps it in memory only, and can create or edit news and projects, upload a WebP image, validate the data and request review or publish directly. See ADMIN_GUIDE.md.
+
+The website self-hosts Pretendard Variable (body and navigation) and Noto Serif KR (headings). Both font families are distributed under SIL Open Font License; license texts accompany the font files in assets/fonts.
+
 ## Module contracts
 
 - Every `pages/*.js` exports `async render(ctx)` with `ctx = { page, root: #app, params }`. It must be **idempotent**

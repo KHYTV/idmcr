@@ -325,3 +325,7 @@ body[data-page="home"] #app > .section { padding-block: clamp(40px, 5.25vw, 76px
 .data-table thead th { border-bottom: 2px solid var(--c-text); font-size: var(--fs-small); }
 .data-table tbody th { font-weight: 600; white-space: nowrap; }
 .data-table td:nth-child(2) { white-space: nowrap; }
+
+/* Uploaded representative photographs on the article and project pages. */
+.detail-cover { display:block; width:100%; max-height:520px; object-fit:contain; border-radius:8px; margin:0 0 24px; background:#f0f4f8; }
+.home-carousel__heading { font-family:var(--font-sans); }

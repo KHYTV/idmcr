@@ -1,3 +1,6 @@
+/* Locally hosted open-license webfonts. License texts are in assets/fonts/. */
+@font-face { font-family:"Pretendard Variable"; src:url("../fonts/PretendardVariable.woff2") format("woff2"); font-style:normal; font-weight:45 920; font-display:swap; }
+@font-face { font-family:"Noto Serif KR"; src:url("../fonts/NotoSerifKR.woff2") format("woff2"); font-style:normal; font-weight:700; font-display:swap; }
 /* Design tokens: BLUEPRINT §3.1 (binding). Edit values here only. */
 :root {
   /* colour */
@@ -13,7 +16,8 @@
   --viz-ink:var(--c-ink); --viz-muted:var(--c-border-strong); --viz-accent:var(--c-primary);
   --viz-accent-2:var(--c-accent); --viz-grid:var(--c-border);
   /* type (D29) */
-  --font-sans:"Pretendard", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Noto Sans KR", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans:"Pretendard Variable", "Pretendard", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Noto Sans KR", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-title:"Noto Serif KR", "Noto Serif CJK KR", "Nanum Myeongjo", Georgia, "Batang", serif;
   --font-mono:ui-monospace, "SFMono-Regular", "D2Coding", Consolas, "Liberation Mono", Menlo, monospace;
   --fs-display:clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
   --fs-h1:clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);

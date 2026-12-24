@@ -434,6 +434,16 @@
       "href": "https://github.com/OWNER/REPO",
       "external": true,
       "visible": false
+    },
+    {
+      "id": "util-admin",
+      "label": {
+        "ko": "관리자 로그인",
+        "en": "Admin login"
+      },
+      "href": "admin/index.html",
+      "external": false,
+      "visible": true
     }
   ]
 }

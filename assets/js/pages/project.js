@@ -48,6 +48,7 @@ function build(root, D) {
 
   const outList = (label, items, hrefFn, labelFn) => items.length ? [h('h3', null, label), h('ul', { class: 'link-list' }, items.map((x) => h('li', null, lt('a', { href: hrefFn(x) }, labelFn(x)))))] : [];
   const main = h('div', { class: 'detail__main' },
+    p.image ? h('img', { class: 'detail-cover', src: p.image, alt: tr(p.imageAlt) || '', decoding: 'async' }) : null,
     h('section', null, h('div', { class: 'plain-box' }, h('span', { class: 'plain-box__label' }, t('common.plain')), lt('p', null, p.summary))),
     h('section', null, h('h2', null, t('common.question')), lt('p', null, p.question)),
     h('section', null, h('h2', null, t('common.method')), lt('p', null, p.method)),
