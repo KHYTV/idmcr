@@ -60,7 +60,7 @@ docs/                        BLUEPRINT · LAUNCH · QA · ADMIN_GUIDE (copy) · 
 
 ## Home page design v2
 
-The home page is data-driven and uses the existing navy/burgundy identity with a compact responsive masthead, research-area cards, an editorial lead project, publication and news lists, and an optional MIRACLE collaboration section. Update `data/site.json` (`featured.project`, `miracle`, `tagline`, `mission`), `data/areas.json` and existing project/publication/news data to curate the home page. `site.heroImage`, project `image` and news `image` can reference approved local photographs. Existing illustrations are the default; they do not represent research results.
+The home page is data-driven and uses the existing navy/burgundy identity with a compact responsive masthead, a central research-and-news slideshow, research-area cards, an editorial lead project, publication and news lists, and an optional MIRACLE collaboration section. The slideshow alternates up to three active/featured projects (featured first, then newest start dates) and three pinned/recent news items (pinned first, then newest dates). It advances every six seconds and includes previous/next, pause/resume, thumbnail, keyboard, and reduced-motion support. Update `data/site.json` (`featured.project`, `miracle`, `tagline`, `mission`), `data/areas.json` and existing project/publication/news data to curate the home page. Set project or news `image` to an approved local photo; the existing labeled topic illustrations are used otherwise and do not represent research results.
 
 ## Module contracts
 

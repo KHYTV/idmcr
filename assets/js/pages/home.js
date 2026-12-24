@@ -9,7 +9,10 @@ const NAMES = ['site', 'areas', 'projects', 'publications', 'news', 'tools', 'op
 // research area id → its placeholder cover image (assets/img/covers/<name>-<width>.jpg|webp)
 const AREA_COVER = { 'digital-media': 'misinfo', 'local-public': 'extra-1', environment: 'extra-3' };
 
+let disposeCarousel = () => {};
+
 export async function render(ctx) {
+  disposeCarousel();
   const photos = loadPhotoSets();
   const loader = async (...names) => {
     const [sets, data] = await Promise.all([photos, loadData(...names)]);
@@ -33,7 +36,6 @@ function cover(areaId) {
   return { stem: 'assets/img/covers/' + (AREA_COVER[areaId] || 'default'), widths: COVER_WIDTHS };
 }
 
-const HERO_WIDTHS = [640, 960, 1280, 1920, 2560, 3200];
 const COVER_WIDTHS = [400, 800, 1200];
 
 /** <picture> with WebP + JPEG srcsets for a generated cover or a processed photo; a plain <img> for any other URL. */
@@ -74,6 +76,127 @@ function projectRow(p, D) {
     lt('p', null, p.summary));
 }
 
+// Keep this list data-driven: a featured project first, then the latest active
+// projects and pinned/recent news. Never treat a placeholder as a real result.
+const SLIDE_COVERS = {
+  'health-misinfo-trust': 'health',
+  'feed-audit': 'platforms',
+  'chart-literacy': 'dataviz',
+  'climate-frames': 'extra-3',
+  '2026-12-05-winter-symposium': 'extra-2',
+  '2026-11-20-paper-published': 'methods',
+  '2026-11-02-media-correction': 'misinfo'
+};
+const NEWS_COVERS = { event: 'extra-2', award: 'extra-4', media: 'misinfo', news: 'methods' };
+const newer = (a, b) => String(b.date || b.start || '').localeCompare(String(a.date || a.start || ''));
+
+function makeCarousel(D) {
+  const projects = [...D.projects].filter(p => p.status === 'active' || p.id === D.site.featured?.project)
+    .sort((a, b) => Number(b.id === D.site.featured?.project) - Number(a.id === D.site.featured?.project) || newer(a, b))
+    .slice(0, 3);
+  const news = [...D.news].sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)) || newer(a, b)).slice(0, 3);
+  const slides = [];
+  for (let i = 0; i < Math.max(projects.length, news.length); i++) {
+    if (projects[i]) slides.push({ type: 'project', item: projects[i] });
+    if (news[i]) slides.push({ type: 'news', item: news[i] });
+  }
+  if (!slides.length) return null;
+
+  const label = s => s.type === 'project' ? t('home.kicker.project') : t('news.category.' + s.item.category);
+  const image = s => s.item.image || { stem: 'assets/img/covers/' +
+    (SLIDE_COVERS[s.item.id] || (s.type === 'news' ? NEWS_COVERS[s.item.category] : AREA_COVER[s.item.areas?.[0]]) || 'default'), widths: COVER_WIDTHS };
+  const href = s => s.type === 'project' ? projectHref(s.item.id) : newsHref(s.item.id);
+  const panels = slides.map((s, i) => {
+    const n = s.item;
+    return h('article', { class: 'home-slide', id: 'home-slide-' + i, hidden: i !== 0,
+      'aria-roledescription': t('home.slide'), 'aria-label': t('home.slidePosition', { n: i + 1, total: slides.length }) },
+      h('div', { class: 'home-slide__media' },
+        responsiveImg(image(s), { class: 'home-slide__image', alt: tr(n.imageAlt) || '',
+          loading: i === 0 ? 'eager' : 'lazy', fetchpriority: i === 0 ? 'high' : 'auto', decoding: 'async' },
+          '(min-width: 1250px) 680px, (min-width: 760px) 56vw, 100vw'),
+        !n.image && h('span', { class: 'home-slide__image-note' }, t('home.illustration'))),
+      h('div', { class: 'home-slide__copy' },
+        h('div', { class: 'home-slide__meta' }, h('span', { class: 'home-slide__type' }, label(s)),
+          s.type === 'news' ? timeEl(n.date) : statusPill(n.status), exampleBadge(n)),
+        lt('h2', { class: 'home-slide__title' }, n.title),
+        lt('p', { class: 'home-slide__summary' }, n.summary),
+        h('a', { href: href(s), class: 'home-slide__link' }, t('home.learnMore'), h('span', { 'aria-hidden': 'true' }, '→'))));
+  });
+
+  const thumbs = slides.map((s, i) => h('button', { class: 'home-slide-thumb', type: 'button',
+    'aria-label': t('home.showSlide', { title: tr(s.item.title) }), 'aria-controls': panels[i].id,
+    'aria-current': i === 0 ? 'true' : 'false', 'data-slide-index': i },
+    responsiveImg(image(s), { class: 'home-slide-thumb__image', alt: '', decoding: 'async', loading: 'lazy' }, '100px'),
+    h('span', { class: 'home-slide-thumb__type' }, label(s)),
+    lt('span', { class: 'home-slide-thumb__title' }, s.item.title)));
+  const region = h('div', { class: 'home-carousel', role: 'region', 'aria-roledescription': t('home.carousel'),
+    'aria-label': t('home.feedTitle') });
+  const stage = h('div', { class: 'home-carousel__stage', 'aria-live': 'off' }, panels);
+  const counter = h('span', { class: 'home-carousel__count', 'aria-hidden': 'true' });
+  const announce = h('span', { class: 'visually-hidden', role: 'status', 'aria-live': 'polite' });
+  const strip = h('div', { class: 'home-carousel__thumbs' }, thumbs);
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0, playing = !motion.matches, timer, hovered = false, focusWithin = false;
+  const DELAY = 6000;
+  const prev = h('button', { type: 'button', class: 'home-carousel__control', 'aria-label': t('home.prevSlide') }, '‹');
+  const next = h('button', { type: 'button', class: 'home-carousel__control', 'aria-label': t('home.nextSlide') }, '›');
+  const play = h('button', { type: 'button', class: 'home-carousel__control home-carousel__play' });
+  const controls = h('div', { class: 'home-carousel__controls' }, counter, prev, play, next);
+  region.append(stage, h('div', { class: 'home-carousel__bar' },
+    h('h2', { class: 'home-carousel__heading' }, t('home.feedTitle')), slides.length > 1 && controls), slides.length > 1 && strip, announce);
+
+  function schedule() {
+    clearTimeout(timer);
+    if (playing && !hovered && !focusWithin && !document.hidden && slides.length > 1) {
+      timer = setTimeout(() => {
+        if (region.isConnected) select(current + 1, false);
+      }, DELAY);
+    }
+  }
+  function updatePlay() {
+    play.textContent = playing ? 'Ⅱ' : '▶';
+    play.setAttribute('aria-label', t(playing ? 'home.pauseSlides' : 'home.playSlides'));
+    play.title = play.getAttribute('aria-label');
+    schedule();
+  }
+  function select(index, manual) {
+    current = (index + slides.length) % slides.length;
+    panels.forEach((p, i) => { p.hidden = i !== current; });
+    thumbs.forEach((b, i) => b.setAttribute('aria-current', String(i === current)));
+    counter.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+    // Keep the selected thumbnail in view without scrolling the whole page.
+    const active = thumbs[current], offset = active.offsetLeft;
+    if (offset < strip.scrollLeft || offset + active.offsetWidth > strip.scrollLeft + strip.clientWidth)
+      strip.scrollLeft = Math.max(0, offset - (strip.clientWidth - active.offsetWidth) / 2);
+    if (manual) announce.textContent = t('home.slidePosition', { n: current + 1, total: slides.length }) + ': ' + tr(slides[current].item.title);
+    schedule();
+  }
+  const events = new AbortController();
+  const on = (node, name, fn) => node.addEventListener(name, fn, { signal: events.signal });
+  function manual(index) { select(index, true); }
+  on(prev, 'click', () => manual(current - 1));
+  on(next, 'click', () => manual(current + 1));
+  on(play, 'click', () => { playing = !playing; updatePlay(); });
+  thumbs.forEach((b, i) => on(b, 'click', () => manual(i)));
+  on(region, 'keydown', e => {
+    if ((e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || e.target.closest('a')) return;
+    e.preventDefault();
+    manual(current + (e.key === 'ArrowRight' ? 1 : -1));
+    if (document.activeElement?.classList.contains('home-slide-thumb')) thumbs[current].focus({ preventScroll: true });
+  });
+  on(region, 'pointerenter', e => { if (e.pointerType !== 'touch') { hovered = true; schedule(); } });
+  on(region, 'pointerleave', () => { hovered = false; schedule(); });
+  on(region, 'focusin', () => { focusWithin = true; schedule(); });
+  on(region, 'focusout', e => { if (!region.contains(e.relatedTarget)) { focusWithin = false; schedule(); } });
+  on(document, 'visibilitychange', schedule);
+  on(motion, 'change', e => { if (e.matches) { playing = false; updatePlay(); } });
+  disposeCarousel();
+  disposeCarousel = () => { clearTimeout(timer); events.abort(); };
+  select(0, false);
+  updatePlay();
+  return region;
+}
+
 function build(root, D) {
   const site = D.site;
   const tagline = trInfo(site.tagline);
@@ -81,22 +204,15 @@ function build(root, D) {
   const at = accent ? tagline.text.lastIndexOf(accent) : -1;
   const headline = at >= 0 ? [tagline.text.slice(0, at), h('span', { class: 'home-hero__accent' }, accent), tagline.text.slice(at + accent.length)] : tagline.text;
 
-  // A calm editorial lockup: existing illustration on the right, no duplicate logo.
-  // The original bilingual tagline and mission remain editable in site.json.
+  // Place current research and news in the central visual, not below a separate hero.
   const hero = h('section', { class: 'home-hero', 'aria-labelledby': 'hero-title' },
-    h('div', { class: 'home-hero__visual', 'aria-hidden': 'true' },
-      responsiveImg(site.heroImage || { stem: 'assets/img/hero', widths: HERO_WIDTHS },
-        { class: 'home-hero__img', alt: '', width: 2400, height: 1000, fetchpriority: 'high', decoding: 'async' },
-        '(min-width: 900px) 65vw, 100vw')),
-    h('div', { class: 'home-hero__shade', 'aria-hidden': 'true' }),
-    h('div', { class: 'container home-hero__content' },
-      h('div', { class: 'home-hero__copy' },
-        h('p', { class: 'home-hero__affiliation' }, t('org.affiliated'), ' · ', site.shortName || ''),
-        h('h1', { id: 'hero-title', class: 'home-hero__headline', lang: tagline.lang }, headline),
-        lt('p', { class: 'home-hero__lede' }, site.mission),
-        h('div', { class: 'home-hero__actions' },
-          h('a', { class: 'btn btn--light', href: 'research.html' }, t('home.ourResearch'), h('span', { 'aria-hidden': 'true' }, ' →')),
-          h('a', { class: 'btn btn--ghost-light', href: 'about.html#overview' }, t('home.aboutInstitute'))))));
+    h('div', { class: 'container' },
+      h('div', { class: 'home-hero__intro' },
+        h('div', { class: 'home-hero__identity' },
+          h('p', { class: 'home-hero__affiliation' }, t('org.affiliated'), ' · ', site.shortName || ''),
+          h('h1', { id: 'hero-title', class: 'home-hero__headline', lang: tagline.lang }, headline)),
+        lt('p', { class: 'home-hero__lede' }, site.mission)),
+      makeCarousel(D)));
 
   // Research taxonomy is the first navigation layer after the introduction.
   const areas = [...D.areas].sort((a, b) => a.order - b.order);

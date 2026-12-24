@@ -238,6 +238,15 @@ const P = {
   'chart.stat': ['주요 수치', 'Key numbers'],
 
   // home
+  'home.carousel': ['슬라이드쇼', 'carousel'],
+  'home.slide': ['슬라이드', 'slide'],
+  'home.slidePosition': ['전체 {total}개 중 {n}번째', '{n} of {total}'],
+  'home.showSlide': ['슬라이드 보기: {title}', 'Show slide: {title}'],
+  'home.prevSlide': ['이전 슬라이드', 'Previous slide'],
+  'home.nextSlide': ['다음 슬라이드', 'Next slide'],
+  'home.pauseSlides': ['자동 전환 일시정지', 'Pause autoplay'],
+  'home.playSlides': ['자동 전환 재생', 'Resume autoplay'],
+  'home.illustration': ['주제 일러스트', 'Topic illustration'],
   'home.aboutInstitute': ['연구소 소개', 'About the institute'],
   'home.selectedPubs': ['주요 연구 성과', 'Selected publications'],
   'home.allPubs': ['성과 모두 보기', 'All publications'],
