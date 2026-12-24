@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self'; script-src 'self'; connect-src https://api.github.com; font-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>콘텐츠 관리자 | IDMCR</title>
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="editor.css">
+<script src="../scripts/validate-core.js" defer></script>
+<script src="editor.js" defer></script>
+</head>
+<body>
+<header class="admin-top"><div class="container admin-top__inner"><a class="admin-brand" href="../index.html"><img src="../assets/img/logo-mark.png" alt="" width="70" height="35"> IDMCR <span>콘텐츠 관리자</span></a><a href="../index.html">웹사이트로 돌아가기 →</a></div></header>
+<main class="container admin-main" id="main">
+<section id="login-panel" class="admin-login admin-card">
+  <h1>관리자 로그인</h1>
+  <p>GitHub에서 발급한 이 저장소 전용 토큰으로 본인 인증을 합니다. 저장소에 쓰기 권한이 있는 관리자만 게시물을 수정할 수 있습니다.</p>
+  <form id="login-form">
+    <label for="token">GitHub 액세스 토큰</label><input type="password" id="token" name="token" autocomplete="off" required spellcheck="false" placeholder="github_pat_…">
+    <button class="btn btn--primary" type="submit" id="login">로그인</button>
+  </form>
+  <details class="admin-help"><summary>토큰 발급 방법</summary><ol><li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub에서 Fine-grained token 발급</a></li><li>Resource owner: KHYTV, Repository access: Only select repositories → idmcr</li><li>Repository permissions: Contents → Read and write, Pull requests → Read and write</li><li>짧은 만료 기간을 설정하고 발급된 값을 위 로그인 필드에 입력합니다.</li></ol></details>
+  <p class="small muted">토큰은 이 탭의 메모리에만 보관되며 로그아웃 또는 새로고침 시 사라집니다. 토큰을 다른 사람에게 보내거나 공개 저장소에 저장하지 마세요.</p>
+</section>
+<section id="dashboard" hidden>
+  <div class="admin-heading"><div><h1>게시물 관리</h1><p id="identity" class="muted"></p></div><button id="logout" type="button" class="btn btn--secondary">로그아웃</button></div>
+  <div class="admin-workspace">
+    <aside class="admin-card admin-list"><label for="collection">콘텐츠 종류</label><select id="collection"><option value="news">소식 · 행사 · 언론보도</option><option value="projects">연구 프로젝트</option></select><div class="admin-list__actions"><button id="new" type="button" class="btn btn--primary">+ 새 게시물</button><button id="reload" type="button" class="btn btn--secondary">새로고침</button></div><label for="search">게시물 검색</label><input id="search" type="search" placeholder="제목 또는 ID"><div id="records" class="admin-records"></div></aside>
+    <section class="admin-card admin-edit" aria-labelledby="edit-title"><h2 id="edit-title">게시물 작성</h2><p id="record-note" class="small muted"></p>
+      <form id="edit-form" hidden>
+        <div id="fields"></div>
+        <fieldset id="image-fields"><legend>대표 이미지 / 홈 슬라이드 썸네일</legend>
+          <div class="admin-image"><img id="image-preview" alt="첨부 이미지 미리보기" hidden><div><p id="image-path" class="small muted">등록된 이미지 없음</p><label for="image-file">사진 선택 (JPG, PNG, WebP, 최대 10MB)</label><input id="image-file" type="file" accept="image/jpeg,image/png,image/webp"><button id="remove-image" class="btn btn--secondary" type="button">이미지 제거</button></div></div>
+          <div class="admin-grid"><label>이미지 대체 설명 (한글)<input id="image-alt-ko" maxlength="300"></label><label>이미지 대체 설명 (English)<input id="image-alt-en" maxlength="300"></label></div>
+        </fieldset>
+        <label class="admin-check"><input id="placeholder" type="checkbox"> 예시 콘텐츠로 표시</label>
+        <fieldset class="admin-publish"><legend>저장 방식</legend><label class="admin-check"><input type="radio" name="destination" value="pr" checked> 검토 요청 만들기 (권장)</label><label class="admin-check"><input type="radio" name="destination" value="direct"> 실제 사이트에 바로 게시</label><p class="small muted">검토 요청은 GitHub에서 검토·병합 후 게시됩니다. 바로 게시하면 현재 메인 브랜치에 변경이 반영되며 Pages 배포가 시작됩니다.</p></fieldset>
+        <div class="admin-actions"><button class="btn btn--secondary" id="preview" type="button">내용 미리보기</button><button class="btn btn--primary" id="save" type="submit">저장</button></div>
+      </form>
+      <section id="post-preview" class="admin-post-preview" hidden aria-label="게시물 미리보기"></section>
+    </section>
+  </div>
+</section>
+<div id="message" role="status" aria-live="polite" class="admin-message" hidden></div>
+</main>
+</body>
+</html>

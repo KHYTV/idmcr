@@ -68,8 +68,38 @@
         }
       }
     },
+    "miracle": {
+      "type": "object",
+      "required": ["title", "fullName", "description"],
+      "properties": {
+        "title": {"$ref": "#/$defs/localized"},
+        "fullName": {"$ref": "#/$defs/localized"},
+        "description": {"$ref": "#/$defs/localized"},
+        "themes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["icon", "title"],
+            "properties": {
+              "icon": {"enum": ["data", "people", "handshake", "shield", "chart", "document", "code", "location"]},
+              "title": {"$ref": "#/$defs/localized"}
+            }
+          }
+        }
+      }
+    },
     "email": {
       "type": "string"
+    }
+  },
+  "$defs": {
+    "localized": {
+      "type": "object",
+      "required": ["ko", "en"],
+      "properties": {
+        "ko": {"type": "string", "minLength": 1},
+        "en": {"type": "string", "minLength": 1}
+      }
     }
   }
 }

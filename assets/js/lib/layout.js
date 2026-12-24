@@ -47,6 +47,7 @@ export async function renderLayout() {
     document.addEventListener('keydown', onKey);
     document.addEventListener('click', onDocClick);
     matchMedia('(min-width:1024px)').addEventListener('change', () => closeMobile(false));
+    matchMedia('(min-width:1280px)').addEventListener('change', () => renderHeader());
   }
 }
 
@@ -158,8 +159,9 @@ function renderHeader() {
   }, icon('menu'));
   actions.append(navToggle);
 
-  // desktop: row 1 = lockup + actions, row 2 = nav (right-aligned); mobile: one row, nav drops down
-  header.append(h('div', { class: 'container site-header__inner' }, brand, actions, nav));
+  // Match the DOM/tab order to the wide masthead; retain the mobile toggle before its menu.
+  const wide = matchMedia('(min-width:1280px)').matches;
+  header.append(h('div', { class: 'container site-header__inner' }, ...(wide ? [brand, nav, actions] : [brand, actions, nav])));
   if (hadFocus) { const el = document.getElementById(hadFocus); if (el) el.focus({ preventScroll: true }); }
 }
 
