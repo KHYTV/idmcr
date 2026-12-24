@@ -204,15 +204,14 @@ Transitions on colour/background/border/shadow only, 150ms. No parallax, carouse
 Common frame on every page except 404, in this order:
 `a.skip-link` → `.example-notice` (if placeholder mode) → `header#site-header` (sticky) → `main#main[tabindex=-1]` starting with `.page-hero` (breadcrumb, `h1`, lede ≤60ch; home has the hero instead) → `div#app` → `footer#site-footer` → `div#a11y-status`.
 
-### 4.1 `index.html`
-1. **Hero** (7/12 text, 5/12 `hero-signal.svg` at ≥1024; stacked on mobile, illustration ≤320px tall). Eyebrow mono "DATA · COMMUNICATION · SOCIETY"; h1 from `site.tagline` (example "데이터를 사회가 이해할 수 있는 이야기로" / "Turning data into understanding"); lede = `site.mission`; buttons primary "연구 둘러보기 / Explore research" → `research.html`, secondary "참여하기 / Get involved" → `join.html`; **3 stat tiles** (D43): active projects, publications, open data & tools (count of tools with `access: "open"`).
-2. **어떤 분이신가요? / Find your path** — 4 `.card--path`: 진학 희망자 / Prospective students → `join.html#students`; 연구자 / Researchers → `publications.html`; 언론·시민 / Press & public → `about.html#press`; 협력기관 / Partners & funders → `join.html#collaborate`.
-3. **Featured research** (`site.featured.project`) on `--c-primary-soft`: area marker, status pill, title, "쉽게 말하면 / In plain words" (`project.summary`), "프로젝트 보기 →"; right side: the project's `figure` rendered by `charts.js` (falls back to the hero-style SVG if none).
-4. **Research areas**: tiles (2 cols mobile, 3 at lg) with 4px area colour bar, icon, name, summary, "프로젝트 n건" (mono) → `research.html?area=<id>`.
-5. **최근 소식 / Latest news**: pinned item (max 1) + newest, 3 `.card--news` total; "전체 보기 →" `news.html`. If an upcoming event exists, a one-line "다가오는 행사" strip above the cards.
-6. **최근 성과 / Recent publications**: 3 newest, compact rows (type badge, title link → `publications.html#pub-<id>`, authors, venue, year).
-7. **데이터·도구 / Open data & tools**: 2 newest `.card--tool` + "모든 자료의 이용 조건은 각 항목에 표시됩니다".
-8. **Recruitment band** (D42) on `--c-accent-soft`, `.btn--accent` → `join.html#positions`.
+### 4.1 `index.html` — research-led visual redesign v2
+1. **Hero**: navy editorial intro, existing responsive network illustration (or `site.heroImage`) on the right with a contrast overlay; title and mission from `site.tagline` / `site.mission`, optional `site.taglineAccent`. Links to research and institute overview. No motion or duplicate signboard.
+2. **Research areas**: `areas.json` in order; equal-width themed cards, icons, name and summary linking to `research.html?area=<id>#projects`. Stacked on narrow screens.
+3. **Featured research**: `site.featured.project` (fallback: first active/available project), its cover, summary, status and example marking; up to two supporting projects in a compact list.
+4. **Selected publications and latest news**: two sections, stacked on mobile. Up to four publications (featured first, then newest) and four news items (pinned first, then newest). All destinations and example markings remain data-driven. Actual news thumbnails appear only when supplied.
+5. **MIRACLE Project**: optional collaboration band using `site.miracle` localized title, full name, description and themes; links to the research partnerships and collaboration sections.
+6. **Data & tools**: compact latest resource and link to the full catalogue.
+7. **Participation & recruitment**: existing open-study and open-position logic. The whole site retains the current language switch, menu behavior, placeholder notice and accessibility semantics.
 
 ### 4.2 `about.html`
 Sticky in-page TOC (3/12 at ≥1024, hidden below) + 68ch content. Sections with these ids, in order: `#overview` (intro paragraphs + 3 value points with icons), `#mission`, `#history` (timeline, mono years), `#director` (quote block, left teal bar, attribution from `site.director.personId` name + "(예시)"), `#ethics` (IRB statement "[예시] IRB 승인번호 0000-000", de-identification, voluntary withdrawal, participant contact), `#contact` (address, email, static map placeholder box with text, outbound "지도에서 보기 ↗" only if `site.mapUrl`), `#press` (press email, expert topics list from `site.pressTopics`, link to `publications.html` "쉬운 요약 모음").

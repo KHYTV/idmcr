@@ -58,6 +58,10 @@ scripts/validate-core.js     shared rules (browser + Node)    scripts/validate.m
 docs/                        BLUEPRINT · LAUNCH · QA · ADMIN_GUIDE (copy) · team-reports/
 ```
 
+## Home page design v2
+
+The home page is data-driven and uses the existing navy/burgundy identity with a compact responsive masthead, research-area cards, an editorial lead project, publication and news lists, and an optional MIRACLE collaboration section. Update `data/site.json` (`featured.project`, `miracle`, `tagline`, `mission`), `data/areas.json` and existing project/publication/news data to curate the home page. `site.heroImage`, project `image` and news `image` can reference approved local photographs. Existing illustrations are the default; they do not represent research results.
+
 ## Module contracts
 
 - Every `pages/*.js` exports `async render(ctx)` with `ctx = { page, root: #app, params }`. It must be **idempotent**

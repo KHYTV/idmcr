@@ -327,24 +327,41 @@ html[lang="en"] .badge--type, html[lang="en"] .label-caps { text-transform: uppe
 .util-bar__logo:focus-visible { outline-color: var(--c-focus-on-dark); }
 .footer-global__logo::after, .util-bar__logo::after { content: none; }
 
-/* ---------- desktop masthead: row 1 lockup + actions, row 2 right-aligned nav ---------- */
+/* ---------- compact masthead: single row on wide displays ---------- */
+.site-header { box-shadow: 0 1px 0 var(--c-border); }
+.site-header .brand__name, .site-header .brand__short { font-weight: 650; color: var(--c-ink); }
+.site-header .brand__rule { background: var(--c-border-strong); }
+.site-header .lang-toggle { border-color: var(--c-border); }
+.btn { border-radius: var(--radius-sm); font-weight: 550; }
+.btn--primary:hover { background: #76143B; text-decoration: none; }
 @media (min-width:1024px) {
-  .site-header__inner { flex-wrap: wrap; padding-top: 32px; row-gap: 0; }
-  .site-header .brand { gap: 14px; }
-  .site-header .brand__mark { height: 44px; }
-  .site-header .brand__name { font-size: 30px; line-height: 1.15; }
-  .site-header .brand__short { font-size: 30px; line-height: 1.15; }
+  .site-header__inner { flex-wrap: wrap; padding-top: 12px; row-gap: 0; }
+  .site-header .brand { gap: 11px; }
+  .site-header .brand__mark { height: 36px; }
+  .site-header .brand__name, .site-header .brand__short { font-size: 22px; line-height: 1.15; }
   .site-header .nav { flex-basis: 100%; }
-  .site-header .nav__list { justify-content: flex-end; gap: 28px; }
-  .site-header .nav__link { padding: 16px 0; font-size: 1.1875rem; line-height: 1.4; color: var(--c-accent); }
-  .site-header .nav__link:hover { color: var(--c-text); }
-  .site-header .nav__link[aria-current="page"]::after, .site-header .nav__link.is-current::after { left: 0; right: 0; bottom: 8px; }
-  .site-header .nav__sub-toggle { width: 24px; height: 40px; margin-left: 2px; color: var(--c-accent); }
-  .site-header .nav__sub-toggle .icon { width: 15px; height: 15px; }
+  .site-header .nav__list { justify-content: flex-end; gap: 20px; }
+  .site-header .nav__link { padding: 9px 0; font-size: 1rem; line-height: 1.4; color: var(--c-ink); }
+  .site-header .nav__link:hover { color: var(--c-accent); text-decoration: none; }
+  .site-header .nav__link[aria-current="page"]::after, .site-header .nav__link.is-current::after { left: 0; right: 0; bottom: 2px; }
+  .site-header .nav__sub-toggle { width: 23px; height: 36px; margin-left: 1px; color: var(--c-muted); }
+  .site-header .nav__sub-toggle .icon { width: 13px; height: 13px; }
 }
-@media (min-width:1024px) and (max-width:1279px) { .site-header .nav__list { gap: 18px; } .site-header .nav__link { font-size: 1.0625rem; } }
+@media (min-width:1280px) {
+  .site-header__inner { flex-wrap: nowrap; padding-block: 16px; gap: 22px; }
+  .site-header .brand { margin-right: auto; flex: none; gap: 9px; }
+  .site-header .brand__mark { height: 35px; }
+  .site-header .brand__name, .site-header .brand__short { font-size: 20px; }
+  html[lang="en"] .site-header .brand__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  html[lang="en"] .site-header .brand__short { display: inline; }
+  .site-header .nav { flex-basis: auto; }
+  .site-header .nav__list { gap: 13px; }
+  .site-header .nav__link { font-size: .95rem; }
+  .site-header__actions { flex: none; gap: 8px; }
+  .site-header__actions .btn--cta { font-size: .83rem; padding-inline: 12px; }
+}
 .brand--footer .brand__mark { height: 44px; }
-.brand--footer .brand__name, .brand--footer .brand__short { font-size: clamp(20px, 1.2rem + 0.6vw, 30px); }
+.brand--footer .brand__name, .brand--footer .brand__short { font-weight: 650; font-size: clamp(17px, 1.05rem + .4vw, 23px); }
 
 /* ---------- pill buttons, eyebrow badge, call-to-action band, footer wordmark ---------- */
 .btn--pill { border-radius: var(--radius-pill); padding: 0 24px; min-height: 48px; font-weight: 600; }
@@ -367,5 +384,5 @@ html[lang="en"] .badge--type, html[lang="en"] .label-caps { text-transform: uppe
 .cta-band + .footer-local { margin-top: 0; }
 .site-footer:has(.cta-band) { margin-top: 0; }
 .footer-global { overflow: hidden; }
-.footer-global__mark { font-weight: 800; font-size: clamp(5rem, 22vw, 19rem); line-height: .78; letter-spacing: -0.06em; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.22); margin-top: var(--sp-6); margin-bottom: -0.12em; user-select: none; white-space: nowrap; }
+.footer-global__mark { display: none; }
 @supports not (-webkit-text-stroke: 1px #fff) { .footer-global__mark { color: rgba(255,255,255,.08); } }

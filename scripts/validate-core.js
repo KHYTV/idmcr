@@ -262,6 +262,19 @@
       if (site.director) refOne(f, '', 'director.person', site.director.person, 'people', false);
       if (site.testimonial) refOne(f, '', 'testimonial.person', site.testimonial.person, 'people', true);
       if (site.featured) refOne(f, '', 'featured.project', site.featured.project, 'projects', true);
+      if (site.miracle) {
+        ['title', 'fullName', 'description'].forEach(function (k) { checkL(f, 'miracle', site.miracle, k, true); });
+        if (site.miracle.themes !== undefined && !Array.isArray(site.miracle.themes)) {
+          E(f, 'miracle', 'themes', 'themes는 배열이어야 합니다', 'themes must be an array');
+        } else (site.miracle.themes || []).forEach(function (theme, i) {
+          if (!theme || typeof theme !== 'object') {
+            E(f, 'miracle', 'themes[' + i + ']', '객체가 필요합니다', 'object required');
+            return;
+          }
+          checkL(f, 'miracle.themes[' + i + ']', theme, 'title', true);
+          enumCheck(f, 'miracle.themes[' + i + ']', 'icon', theme.icon, ['data', 'people', 'handshake', 'shield', 'chart', 'document', 'code', 'location']);
+        });
+      }
       (site.social || []).forEach(function (s) { enumCheck(f, '', 'social.kind', s.kind, ENUMS.social); });
       if (site.placeholderMode === false && placeholders > 0) E(f, '', 'placeholderMode', '출시 차단: placeholderMode가 false인데 예시 항목 ' + placeholders + '개가 남아 있습니다', 'Launch gate: placeholderMode is false but ' + placeholders + ' placeholder records remain');
     }

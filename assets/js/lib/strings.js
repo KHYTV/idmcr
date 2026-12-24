@@ -238,6 +238,13 @@ const P = {
   'chart.stat': ['주요 수치', 'Key numbers'],
 
   // home
+  'home.aboutInstitute': ['연구소 소개', 'About the institute'],
+  'home.selectedPubs': ['주요 연구 성과', 'Selected publications'],
+  'home.allPubs': ['성과 모두 보기', 'All publications'],
+  'home.collaboration': ['국내외 연구협력', 'Research collaboration'],
+  'home.partnerships': ['협력 네트워크', 'Research partnerships'],
+  'home.collaborate': ['공동연구 문의', 'Collaborate with us'],
+  'home.allTools': ['데이터·도구 보기', 'Explore data & tools'],
   'home.ourResearch': ['우리 연구 보기', 'Our research'],
   'home.learnMore': ['자세히 보기', 'Learn more'],
   'home.kicker.project': ['연구 프로젝트', 'Research project'],
