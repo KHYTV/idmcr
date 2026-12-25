@@ -14,14 +14,13 @@ export function brandMark(cls = 'brand__mark') {
   return h('img', { class: cls, src: 'assets/img/logo-mark.png', alt: '', width: 298, height: 148, decoding: 'async' });
 }
 
-/** Lockup: logo mark | site name (current language). Long English name collapses to the short name on narrow screens. */
+/** Lockup: logo mark | site name (current language). The full English name wraps on narrow screens. */
 function lockup(extraCls) {
   const site = S.site;
   return h('a', { class: ['brand', extraCls], href: 'index.html' }, brandMark(),
     h('span', { class: 'brand__rule', 'aria-hidden': 'true' }),
     h('span', { class: 'brand__text' },
-      h('span', { class: 'brand__name' }, tr(site.name)),
-      site.shortName && getLang() === 'en' ? h('span', { class: 'brand__short', 'aria-hidden': 'true' }, site.shortName) : null));
+      h('span', { class: 'brand__name' }, tr(site.name))));
 }
 
 async function load() {
@@ -98,12 +97,13 @@ function hrefMatches(href) {
 
 const JBNU_URL = 'https://www.jbnu.ac.kr';
 
-/** Thin parent-university bar above the header: the university logo only. */
+/** Thin parent-university bar above the header: the university logo and an administrator entry. */
 function renderUtilBar(header) {
   const old = document.getElementById('util-bar');
   if (old) old.remove();
   const bar = h('div', { class: 'util-bar', id: 'util-bar' }, h('div', { class: 'container util-bar__inner' },
-    externalLink(JBNU_URL, h('img', { src: 'assets/img/jbnu-logo-white.png', alt: t('org.affiliated'), width: 198, height: 50 }), { class: 'util-bar__logo' })));
+    externalLink(JBNU_URL, h('img', { src: 'assets/img/jbnu-logo-white.png', alt: t('org.affiliated'), width: 198, height: 50 }), { class: 'util-bar__logo' }),
+    h('a', { class: 'util-bar__admin', href: 'admin/index.html' }, icon('lock'), t('admin.login'))));
   header.parentNode.insertBefore(bar, header);
 }
 

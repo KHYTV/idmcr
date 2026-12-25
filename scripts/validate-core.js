@@ -23,7 +23,7 @@
     role: ['director', 'faculty', 'postdoc', 'researcher', 'staff', 'phd', 'ms', 'undergrad', 'collaborator'],
     personStatus: ['current', 'alumni'],
     projectStatus: ['active', 'planned', 'completed'],
-    newsCategory: ['news', 'event', 'media', 'award'],
+    newsCategory: ['notice', 'news', 'event', 'media', 'award'],
     toolKind: ['dataset', 'software', 'dashboard', 'codebook', 'instrument'],
     toolAccess: ['open', 'on-request', 'restricted'],
     oppKind: ['position', 'study'],
@@ -307,7 +307,8 @@
       header.forEach(function (it) {
         menuItem(it, 'header', 1);
         var kids = (it.children || []);
-        if (kids.filter(function (c) { return c.visible !== false; }).length > 4) E(mf, it.id, 'children', '하위 메뉴는 4개까지입니다', 'At most 4 children');
+        var limit = it.id === 'news' ? 5 : 4;
+        if (kids.filter(function (c) { return c.visible !== false; }).length > limit) E(mf, it.id, 'children', '하위 메뉴는 ' + limit + '개까지입니다', 'At most ' + limit + ' children');
         kids.forEach(function (c) { menuItem(c, 'children', 2); if (c.children) E(mf, c.id, 'children', '메뉴는 2단계까지만 가능합니다', 'Menu depth is limited to 2'); });
       });
       if (menu.cta) menuItem(menu.cta, 'cta', 1);

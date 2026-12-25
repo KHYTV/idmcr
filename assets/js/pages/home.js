@@ -87,7 +87,7 @@ const SLIDE_COVERS = {
   '2026-11-20-paper-published': 'methods',
   '2026-11-02-media-correction': 'misinfo'
 };
-const NEWS_COVERS = { event: 'extra-2', award: 'extra-4', media: 'misinfo', news: 'methods' };
+const NEWS_COVERS = { notice: 'default', event: 'extra-2', award: 'extra-4', media: 'misinfo', news: 'methods' };
 const newer = (a, b) => String(b.date || b.start || '').localeCompare(String(a.date || a.start || ''));
 
 function makeCarousel(D) {
@@ -113,7 +113,7 @@ function makeCarousel(D) {
       h('div', { class: 'home-slide__media' },
         responsiveImg(image(s), { class: 'home-slide__image', alt: tr(n.imageAlt) || '',
           loading: i === 0 ? 'eager' : 'lazy', fetchpriority: i === 0 ? 'high' : 'auto', decoding: 'async' },
-          '(min-width: 1250px) 680px, (min-width: 760px) 56vw, 100vw'),
+          '100vw'),
         !n.image && h('span', { class: 'home-slide__image-note' }, t('home.illustration'))),
       h('div', { class: 'home-slide__copy' },
         h('div', { class: 'home-slide__meta' }, h('span', { class: 'home-slide__type' }, label(s)),
@@ -126,7 +126,7 @@ function makeCarousel(D) {
   const thumbs = slides.map((s, i) => h('button', { class: 'home-slide-thumb', type: 'button',
     'aria-label': t('home.showSlide', { title: tr(s.item.title) }), 'aria-controls': panels[i].id,
     'aria-current': i === 0 ? 'true' : 'false', 'data-slide-index': i },
-    responsiveImg(image(s), { class: 'home-slide-thumb__image', alt: '', decoding: 'async', loading: 'lazy' }, '100px'),
+    responsiveImg(image(s), { class: 'home-slide-thumb__image', alt: '', decoding: 'async', loading: 'lazy' }, '(min-width: 1320px) 210px, (min-width: 900px) 17vw, 200px'),
     h('span', { class: 'home-slide-thumb__type' }, label(s)),
     lt('span', { class: 'home-slide-thumb__title' }, s.item.title)));
   const region = h('div', { class: 'home-carousel', role: 'region', 'aria-roledescription': t('home.carousel'),
@@ -209,7 +209,7 @@ function build(root, D) {
     h('div', { class: 'container' },
       h('div', { class: 'home-hero__intro' },
         h('div', { class: 'home-hero__identity' },
-          h('p', { class: 'home-hero__affiliation' }, t('org.affiliated'), ' · ', site.shortName || ''),
+          h('p', { class: 'home-hero__affiliation' }, h('span', { lang: 'en' }, site.name.en || site.shortName || '')),
           h('h1', { id: 'hero-title', class: 'home-hero__headline', lang: tagline.lang }, headline)),
         lt('p', { class: 'home-hero__lede' }, site.mission)),
       makeCarousel(D)));

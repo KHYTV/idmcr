@@ -64,9 +64,9 @@ The home page is data-driven and uses the existing navy/burgundy identity with a
 
 ## Content editor and fonts
 
-Open `admin/index.html` from the site footer. The editor authenticates a repository-scoped, fine-grained GitHub token (Contents and Pull requests read/write), keeps it in memory only, and can create or edit news and projects, upload a WebP image, validate the data and request review or publish directly. See ADMIN_GUIDE.md.
+Open `admin/index.html` from the site footer. The editor authenticates a repository-scoped, fine-grained GitHub token (Contents and Pull requests read/write), keeps it in memory only, and can create or edit notices, news and projects, upload a WebP image, validate the data and request review or publish directly. See ADMIN_GUIDE.md.
 
-The website self-hosts Pretendard Variable (body and navigation) and Noto Serif KR (headings). Both font families are distributed under SIL Open Font License; license texts accompany the font files in assets/fonts.
+The website self-hosts Pretendard Variable (headings, body and navigation). The font is distributed under SIL Open Font License; its license text accompanies the font file in assets/fonts. The previously included Noto Serif KR font is retained but no longer loaded.
 
 ## Module contracts
 

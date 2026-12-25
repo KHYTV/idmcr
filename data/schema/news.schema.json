@@ -36,6 +36,7 @@
           },
           "category": {
             "enum": [
+              "notice",
               "news",
               "event",
               "media",

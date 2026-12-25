@@ -166,12 +166,21 @@
     {
       "id": "news",
       "label": {
-        "ko": "소식",
-        "en": "News"
+        "ko": "소식·공지",
+        "en": "News & notices"
       },
       "href": "news.html",
       "visible": true,
       "children": [
+        {
+          "id": "news-notice",
+          "label": {
+            "ko": "공지사항",
+            "en": "Notices"
+          },
+          "href": "news.html?category=notice",
+          "visible": true
+        },
         {
           "id": "news-news",
           "label": {
