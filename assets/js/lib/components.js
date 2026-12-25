@@ -181,7 +181,7 @@ export function newsCard(n, D, level = 'h3') {
     ? externalLink(n.externalUrl, tr(n.title), { class: 'card__link' })
     : lt('a', { class: 'card__link', href: newsHref(n.id) }, n.title);
   return h('article', { class: 'card card--news' },
-    thumb(area),
+    n.image ? h('div', { class: 'thumb thumb--photo' }, h('img', { src: n.image, alt: tr(n.imageAlt) || '', loading: 'lazy', decoding: 'async' })) : thumb(area),
     h('div', { class: 'card__meta' }, h('span', { class: 'label label-caps' }, t('news.category.' + n.category)), timeEl(n.date), exampleBadge(n), isNew(n.date) ? badge('new', t('badge.new')) : null),
     h(level, { class: 'card__title' }, titleLink),
     ext && n.outlet ? lt('p', { class: 'small muted' }, n.outlet) : null,

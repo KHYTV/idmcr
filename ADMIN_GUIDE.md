@@ -9,13 +9,13 @@
 
 ## 웹 관리자 페이지
 
-사이트 하단의 **관리자 로그인** 또는 `admin/index.html`을 엽니다. 저장소 쓰기 권한이 있는 GitHub 계정에서 **Fine-grained personal access token**을 생성합니다. Resource owner는 KHYTV, 저장소는 idmcr만 선택하며 Contents 및 Pull requests 권한은 Read and write로 설정합니다. 토큰은 브라우저 메모리에만 저장되고 새로고침/로그아웃 시 삭제됩니다. 다른 사람에게 공유하거나 저장소·문서에 저장하지 마세요.
+사이트 상단 오른쪽 또는 하단의 **관리자 로그인** 또는 `admin/index.html`을 엽니다. 저장소 쓰기 권한이 있는 GitHub 계정에서 **Fine-grained personal access token**을 생성합니다. Resource owner는 KHYTV, 저장소는 idmcr만 선택하며 Contents 및 Pull requests 권한은 Read and write로 설정합니다. 토큰은 브라우저 메모리에만 저장되고 새로고침/로그아웃 시 삭제됩니다. 다른 사람에게 공유하거나 저장소·문서에 저장하지 마세요.
 
-- **소식·행사·언론 보도·수상** 또는 **연구 프로젝트**를 선택하여 기존 글을 수정하거나 새 글을 작성합니다. 한국어/영어를 별도로 입력할 수 있습니다.
-- 사진을 선택하면 최대 1600px WebP로 변환해 업로드합니다. 대체 설명을 작성해 주세요. 저장된 사진은 메인 슬라이드쇼와 본문에 표시됩니다.
-- **검토 요청 만들기(권장)** 는 데이터 검증 후 별도의 브랜치 및 PR을 생성합니다. GitHub에서 검토·병합하면 게시됩니다.
-- **실제 사이트에 바로 게시**는 확인 후 기본 브랜치에 커밋합니다. 이미지와 내용은 한 커밋으로 저장하며, 다른 변경이 먼저 게시되면 저장을 중단합니다.
-- 게시물 ID는 새 글 생성 시 지정하며 기존 글의 ID는 변경할 수 없습니다. 기존 데이터의 수정하지 않은 필드는 그대로 유지됩니다. 글 삭제 및 논문·구성원 등 다른 데이터는 기존 GitHub 편집 방식을 사용합니다.
+- **공지사항 작성**, **연구소 소식 작성**, **연구 프로젝트 작성**을 선택하여 기존 글을 수정하거나 새 글을 작성합니다. 한국어/영어를 별도로 입력할 수 있습니다.
+- 사진을 선택하면 최대 2400px WebP로 변환해 업로드합니다. 대체 설명을 작성해 주세요. 저장된 사진은 메인 슬라이드쇼와 본문에 표시됩니다.
+- **검토 요청으로 저장** 는 데이터 검증 후 별도의 브랜치 및 PR을 생성합니다. GitHub에서 검토·병합하면 게시됩니다.
+- **실제 사이트에 바로 게시**(기본 선택)는 확인 후 기본 브랜치에 커밋합니다. 이미지와 내용은 한 커밋으로 저장하며, 다른 변경이 먼저 게시되면 저장을 중단합니다.
+- 게시물 ID는 새 글 생성 시 자동 지정되며 기존 글의 ID는 변경할 수 없습니다. 기존 데이터의 수정하지 않은 필드는 그대로 유지됩니다. 글 삭제 및 논문·구성원 등 다른 데이터는 기존 GitHub 편집 방식을 사용합니다.
 - 정적 GitHub Pages이므로 자체 계정/비밀번호 DB 또는 서버 세션을 사용하지 않습니다. 실제 권한은 GitHub API가 검사하며, 페이지 자체는 공개되어 있습니다.
 
 ## 0. 한눈에 보기 (Quick start)
@@ -52,7 +52,7 @@
 | 메뉴 전체 | 모든 페이지 | `menu.json` |
 | 버튼·안내 문구 | 모든 페이지 | `assets/js/lib/strings.js` (보통 고칠 일이 없음) |
 
-상단 메뉴: 소개 · 연구 · 구성원 · 연구 성과 · 소식 · 참여 (6개, 각각 하위 메뉴 최대 4개).
+상단 메뉴: 소개 · 연구 · 구성원 · 연구 성과 · 소식·공지 · 참여 (6개, 소식·공지 하위 메뉴 최대 5개, 나머지 4개).
 
 ---
 
@@ -117,7 +117,7 @@
 - **순서 바꾸기:** `{ … }` 블록 전체를 옮기고, 쉼표 위치도 함께 맞춥니다.
 
 제한(검사에서 오류가 납니다)
-- 상단 메뉴 최대 **6개**, 하위 메뉴 최대 **4개**, 2단계까지만.
+- 상단 메뉴 최대 **6개**, 하위 메뉴 최대 **4개** (소식·공지에 한해 **5개**), 2단계까지만.
 - `href`는 `research.html#areas`처럼 **상대 주소**. `/`로 시작하면 안 됩니다.
 - 외부 주소(`https://…`)는 `"external": true`를 함께 씁니다.
 
@@ -125,7 +125,7 @@
 - 상단 메뉴의 `id` (`about`, `research`, `people`, `publications`, `news`, `join`). 각 페이지가 이 값으로 현재 위치를 표시합니다.
 - `foot-newsletter` id. 이 링크는 소식지 설정(`site.json`의 `newsletter`)에 따라 자동으로 바뀝니다.
 
-필터가 걸린 하위 메뉴 주소에 쓰는 이름: 연구 성과 `?type=journal|conference|report`, 소식 `?category=news|event|media|award`, 연구 `?area=영역id&status=active`, 구성원 `?role=faculty|researchers|grad|undergrad|collaborators|alumni`.
+필터가 걸린 하위 메뉴 주소에 쓰는 이름: 연구 성과 `?type=journal|conference|report`, 소식 `?category=notice|news|event|media|award`, 연구 `?area=영역id&status=active`, 구성원 `?role=faculty|researchers|grad|undergrad|collaborators|alumni`.
 
 **연구 참여하기 버튼**(헤더 오른쪽)은 `menu.json`의 `cta.visible`이 true이고, `site.json`의 `participation.showHeaderCta`가 true이며, **모집 중인 연구가 1개 이상일 때만** 자동으로 나타납니다.
 

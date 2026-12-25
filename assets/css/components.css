@@ -386,3 +386,17 @@ html[lang="en"] .badge--type, html[lang="en"] .label-caps { text-transform: uppe
 .footer-global { overflow: hidden; }
 .footer-global__mark { display: none; }
 @supports not (-webkit-text-stroke: 1px #fff) { .footer-global__mark { color: rgba(255,255,255,.08); } }
+
+/* Full English name and an always-visible administrative entrance. */
+.util-bar__inner { justify-content:space-between; gap:12px; }
+.util-bar__admin { display:inline-flex; align-items:center; gap:6px; padding-block:4px; color:#fff; font-size:.78rem; font-weight:600; text-decoration:none; min-height:30px; }
+.util-bar__admin:hover { color:#fff; text-decoration:underline; text-underline-offset:3px; }
+.util-bar__admin .icon { width:14px; height:14px; }
+html[lang="en"] .brand__name { position:static; width:auto; height:auto; overflow:visible; clip:auto; white-space:normal; overflow-wrap:normal; line-height:1.22; }
+html[lang="en"] .brand__short { display:none; }
+html[lang="en"] .site-header .brand__name { position:static; width:auto; height:auto; overflow:visible; clip:auto; white-space:normal; font-size:clamp(13px, 1.15vw, 17px); max-width:240px; }
+html[lang="en"] .site-header .brand__short { display:none; }
+html[lang="en"] .site-header .brand { min-width:0; }
+@media (min-width:1280px) { html[lang="en"] .site-header .brand { flex:1 1 230px; } html[lang="en"] .site-header__inner { gap:12px; } html[lang="en"] .site-header .nav__list { gap:9px; } }
+@media (max-width:479px) { html[lang="en"] .site-header .brand__name { font-size:12px; } html[lang="en"] .site-header__inner { gap:8px; } }
+@media (max-width:359px) { .site-header .brand__text { position:static; width:auto; height:auto; overflow:visible; clip:auto; white-space:normal; min-width:0; } .site-header .brand__mark { height:24px; } .site-header .brand__name { white-space:normal; font-size:12px; } .site-header__inner { gap:6px; } }

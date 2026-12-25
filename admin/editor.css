@@ -46,3 +46,12 @@ body { background:#edf2f7; }
 .admin-post-preview img {max-height:350px;object-fit:contain;display:block;margin:0 0 18px;}
 .admin-post-preview p {white-space:pre-wrap;}
 @media(max-width:780px){.admin-workspace{grid-template-columns:1fr;}.admin-records{max-height:300px;}.admin-grid{grid-template-columns:1fr;}.admin-image{grid-template-columns:1fr;}.admin-heading{align-items:center;}.admin-brand span{display:none;}}
+
+.admin-quick { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:20px; }
+.admin-quick .btn { min-height:46px; }
+.admin-start-guide { background:#f1f5f9; border:1px solid #d7e0e9; padding:14px 16px; border-radius:8px; }
+.admin-start-guide h2 { font-size:1rem; margin-bottom:6px; }
+.admin-start-guide ol { margin:0; padding-left:1.4em; font-size:.9rem; }
+.admin-start-guide li+li { margin-top:7px; }
+.admin-intent { border-left:3px solid #245c88; padding:8px 12px; background:#e5eef8; font-weight:650; }
+@media(max-width:599px){ .admin-quick { display:grid; grid-template-columns:1fr; } .admin-quick .btn { justify-content:center; } }

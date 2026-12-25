@@ -20,18 +20,20 @@
 <main class="container admin-main" id="main">
 <section id="login-panel" class="admin-login admin-card">
   <h1>관리자 로그인</h1>
-  <p>GitHub에서 발급한 이 저장소 전용 토큰으로 본인 인증을 합니다. 저장소에 쓰기 권한이 있는 관리자만 게시물을 수정할 수 있습니다.</p>
+  <p>공지사항·연구소 소식 작성과 수정을 위한 관리자 페이지입니다. GitHub 저장소에 쓰기 권한이 있는 계정으로 인증하세요.</p>
+  <p id="login-intent" class="admin-intent" hidden></p>
+  <div class="admin-start-guide"><h2>처음 이용하시나요?</h2><ol><li>GitHub에 로그인한 뒤 <a href="https://github.com/settings/personal-access-tokens/new?name=IDMCR%20Content%20Editor&amp;target_name=KHYTV&amp;contents=write&amp;pull_requests=write" target="_blank" rel="noopener noreferrer">저장소 전용 토큰 발급</a>을 누릅니다.</li><li>Resource owner: <strong>KHYTV</strong> · Only select repositories: <strong>idmcr</strong> · Contents 및 Pull requests: <strong>Read and write</strong>를 선택합니다.</li><li>발급된 토큰을 아래 입력칸에 복사하고 로그인합니다.</li></ol></div>
   <form id="login-form">
     <label for="token">GitHub 액세스 토큰</label><input type="password" id="token" name="token" autocomplete="off" required spellcheck="false" placeholder="github_pat_…">
     <button class="btn btn--primary" type="submit" id="login">로그인</button>
   </form>
-  <details class="admin-help"><summary>토큰 발급 방법</summary><ol><li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub에서 Fine-grained token 발급</a></li><li>Resource owner: KHYTV, Repository access: Only select repositories → idmcr</li><li>Repository permissions: Contents → Read and write, Pull requests → Read and write</li><li>짧은 만료 기간을 설정하고 발급된 값을 위 로그인 필드에 입력합니다.</li></ol></details>
   <p class="small muted">토큰은 이 탭의 메모리에만 보관되며 로그아웃 또는 새로고침 시 사라집니다. 토큰을 다른 사람에게 보내거나 공개 저장소에 저장하지 마세요.</p>
 </section>
 <section id="dashboard" hidden>
   <div class="admin-heading"><div><h1>게시물 관리</h1><p id="identity" class="muted"></p></div><button id="logout" type="button" class="btn btn--secondary">로그아웃</button></div>
+  <nav class="admin-quick" aria-label="새 게시물 작성"><button id="write-notice" data-write="notice" type="button" class="btn btn--primary">+ 공지사항 작성</button><button id="write-news" data-write="news" type="button" class="btn btn--secondary">+ 연구소 소식 작성</button><button id="write-project" data-write="projects" type="button" class="btn btn--secondary">+ 연구 프로젝트 작성</button></nav>
   <div class="admin-workspace">
-    <aside class="admin-card admin-list"><label for="collection">콘텐츠 종류</label><select id="collection"><option value="news">소식 · 행사 · 언론보도</option><option value="projects">연구 프로젝트</option></select><div class="admin-list__actions"><button id="new" type="button" class="btn btn--primary">+ 새 게시물</button><button id="reload" type="button" class="btn btn--secondary">새로고침</button></div><label for="search">게시물 검색</label><input id="search" type="search" placeholder="제목 또는 ID"><div id="records" class="admin-records"></div></aside>
+    <aside class="admin-card admin-list"><label for="collection">콘텐츠 종류</label><select id="collection"><option value="notice">공지사항 관리</option><option value="news" selected>연구소 소식 · 행사 · 언론보도</option><option value="projects">연구 프로젝트</option></select><div class="admin-list__actions"><button id="new" type="button" class="btn btn--primary">+ 새 소식</button><button id="reload" type="button" class="btn btn--secondary">새로고침</button></div><label for="search">게시물 검색</label><input id="search" type="search" placeholder="제목 또는 ID"><div id="records" class="admin-records"></div></aside>
     <section class="admin-card admin-edit" aria-labelledby="edit-title"><h2 id="edit-title">게시물 작성</h2><p id="record-note" class="small muted"></p>
       <form id="edit-form" hidden>
         <div id="fields"></div>
@@ -40,8 +42,8 @@
           <div class="admin-grid"><label>이미지 대체 설명 (한글)<input id="image-alt-ko" maxlength="300"></label><label>이미지 대체 설명 (English)<input id="image-alt-en" maxlength="300"></label></div>
         </fieldset>
         <label class="admin-check"><input id="placeholder" type="checkbox"> 예시 콘텐츠로 표시</label>
-        <fieldset class="admin-publish"><legend>저장 방식</legend><label class="admin-check"><input type="radio" name="destination" value="pr" checked> 검토 요청 만들기 (권장)</label><label class="admin-check"><input type="radio" name="destination" value="direct"> 실제 사이트에 바로 게시</label><p class="small muted">검토 요청은 GitHub에서 검토·병합 후 게시됩니다. 바로 게시하면 현재 메인 브랜치에 변경이 반영되며 Pages 배포가 시작됩니다.</p></fieldset>
-        <div class="admin-actions"><button class="btn btn--secondary" id="preview" type="button">내용 미리보기</button><button class="btn btn--primary" id="save" type="submit">저장</button></div>
+        <fieldset class="admin-publish"><legend>저장 방식</legend><label class="admin-check"><input type="radio" name="destination" value="direct" checked> 실제 사이트에 바로 게시</label><label class="admin-check"><input type="radio" name="destination" value="pr"> 검토 요청으로 저장 (게시 전 검토)</label><p class="small muted">검토 요청은 GitHub에서 검토·병합 후 게시됩니다. 바로 게시하면 현재 메인 브랜치에 변경이 반영되며 Pages 배포가 시작됩니다.</p></fieldset>
+        <div class="admin-actions"><button class="btn btn--secondary" id="preview" type="button">내용 미리보기</button><button class="btn btn--primary" id="save" type="submit">게시하기</button></div>
       </form>
       <section id="post-preview" class="admin-post-preview" hidden aria-label="게시물 미리보기"></section>
     </section>

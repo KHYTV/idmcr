@@ -7,7 +7,7 @@ const $ = id => document.getElementById(id);
 const API = 'https://api.github.com';
 const REPO = '/repos/KHYTV/idmcr';
 const MAX_IMAGE = 10 * 1024 * 1024;
-const state = { token:'', branch:'', head:'', tree:'', files:null, kind:'news', id:null, image:'', upload:null, previewUrl:'', busy:false, dirty:false, generation:0 };
+const state = { token:'', branch:'', head:'', tree:'', files:null, kind:'news', view:'news', id:null, image:'', upload:null, previewUrl:'', busy:false, dirty:false, generation:0 };
 const datestr = () => new Date().toLocaleDateString('sv-SE', {timeZone:'Asia/Seoul'});
 const escPath = p => p.split('/').map(encodeURIComponent).join('/');
 const clone = o => structuredClone(o);
@@ -24,7 +24,7 @@ function message(text, error=false, href=null) {
 function clearMessage() { $('message').hidden=true; }
 function busy(flag) {
   state.busy=flag;
-  for(const id of ['login','logout','new','reload','collection','search','save','preview','image-file','remove-image','placeholder','image-alt-ko','image-alt-en']) $(id).disabled=flag;
+  for(const id of ['login','logout','write-notice','write-news','write-project','new','reload','collection','search','save','preview','image-file','remove-image','placeholder','image-alt-ko','image-alt-en']) $(id).disabled=flag;
   $('records').querySelectorAll('button').forEach(x=>x.disabled=flag);
   $('fields').querySelectorAll('input,select,textarea').forEach(x=>x.disabled=flag || x.dataset.locked==='true');
   $('edit-form').querySelectorAll('input[name=destination]').forEach(x=>x.disabled=flag);
@@ -62,7 +62,29 @@ async function load() {
   state.head=head;state.tree=commit.tree.sha;state.files=Object.fromEntries(files);
 }
 const data = name=>JSON.parse(state.files[name]);
-function normalItems() { return data(state.kind).items; }
+function normalItems() {
+  const items = data(state.kind).items;
+  return state.kind==='projects' ? items : items.filter(n => state.view==='notice' ? n.category==='notice' : n.category!=='notice');
+}
+const VIEW_LABELS = {notice:'공지사항',news:'연구소 소식',projects:'연구 프로젝트'};
+const requestedWrite = new URLSearchParams(location.search).get('write');
+const writeIntent = Object.hasOwn(VIEW_LABELS, requestedWrite) ? requestedWrite : null;
+if(writeIntent){$('login-intent').textContent=VIEW_LABELS[writeIntent]+' 작성: 로그인하면 작성 화면이 열립니다.';$('login-intent').hidden=false;}
+function selectView(view) {
+  if(!Object.hasOwn(VIEW_LABELS,view))view='news';
+  state.view=view; state.kind=view==='projects'?'projects':'news';
+  $('collection').value=view; $('new').textContent='+ '+VIEW_LABELS[view]+' 작성'; $('search').value='';
+  resetEditor();renderList();
+}
+function startNew(view){
+  if(state.busy||!allowDiscard())return;
+  selectView(view);edit(null);$('title-ko').focus({preventScroll:true});
+  // On phones, place the editor at the top of the viewport after a write shortcut.
+  if(matchMedia('(max-width:780px)').matches)$('edit-title').scrollIntoView({block:'start'});
+}
+function updateSaveLabel(){
+  $('save').textContent=document.querySelector('input[name=destination]:checked').value==='direct'?'게시하기':'검토 요청 저장';
+}
 function allowDiscard() {return !state.dirty||confirm('저장하지 않은 변경 사항을 버리시겠습니까?');}
 function markDirty(){state.dirty=true;$('post-preview').hidden=true;}
 function resetPreviewUrl(){if(state.previewUrl)URL.revokeObjectURL(state.previewUrl);state.previewUrl='';}
@@ -82,8 +104,9 @@ function renderList() {
 }
 const blankL = ()=>({ko:'',en:''});
 function blank() {
-  if(state.kind==='news')return {id:'',category:'news',date:datestr(),pinned:false,title:blankL(),summary:blankL(),body:{ko:[],en:[]},author:null,event:null,externalUrl:'',outlet:null,image:'',imageAlt:null,links:[],people:[],projects:[],publications:[],areas:[],placeholder:false};
-  return {id:'',title:blankL(),summary:blankL(),question:blankL(),method:blankL(),description:{ko:[],en:[]},status:'active',start:datestr().slice(0,7),end:null,areas:[],lead:[],members:[],funding:null,publications:[],tools:[],news:[],figure:null,links:[],tags:[],image:'',imageAlt:null,placeholder:false};
+  const id=datestr()+'-'+(state.view==='projects'?'project':state.view)+'-'+crypto.randomUUID().slice(0,8);
+  if(state.kind==='news')return {id,category:state.view==='notice'?'notice':'news',date:datestr(),pinned:false,title:blankL(),summary:blankL(),body:{ko:[],en:[]},author:null,event:null,externalUrl:'',outlet:null,image:'',imageAlt:null,links:[],people:[],projects:[],publications:[],areas:[],placeholder:false};
+  return {id,title:blankL(),summary:blankL(),question:blankL(),method:blankL(),description:{ko:[],en:[]},status:'active',start:datestr().slice(0,7),end:null,areas:[],lead:[],members:[],funding:null,publications:[],tools:[],news:[],figure:null,links:[],tags:[],image:'',imageAlt:null,placeholder:false};
 }
 let original=null;
 function field(id, label, value='', opts={}) {
@@ -106,18 +129,18 @@ function check(id,label,checked){return make('label',{className:'admin-check'},m
 function edit(item) {
   resetPreviewUrl();state.generation++;state.id=item?.id||null;original=clone(item||blank());state.image=original.image||'';state.upload=null;state.dirty=false;
   const n=original, f=$('fields');f.replaceChildren();
-  $('edit-title').textContent=state.id?'게시물 수정':'새 게시물 작성';
-  $('record-note').textContent=state.id?'ID는 기존 상세 페이지 주소를 유지하기 위해 수정할 수 없습니다.':'ID는 영문 소문자, 숫자, 하이픈을 사용하세요. 예: ai-media-study';
+  $('edit-title').textContent=(state.kind==='projects'?'연구 프로젝트':n.category==='notice'?'공지사항':'연구소 소식')+(state.id?' 수정':' 작성');
+  $('record-note').textContent=state.id?'ID는 기존 상세 페이지 주소를 유지하기 위해 수정할 수 없습니다.':'고유 ID가 자동 생성되었습니다. 제목과 본문을 입력해 게시하세요.';
   f.append(grid(field('id','고유 ID',n.id,{required:true,locked:!!state.id,pattern:'[a-z0-9]+(?:-[a-z0-9]+)*',maxLength:100,placeholder:'2027-01-01-new-research'}),
     state.kind==='news'?field('date','게시일',n.date,{required:true,type:'date'}):field('status','진행 상태',n.status,{options:[['active','진행 중'],['planned','예정'],['completed','완료']]})));
   if(state.kind==='news'){
-    f.append(grid(field('category','분류',n.category,{options:[['news','연구소 소식'],['event','행사'],['media','언론 보도'],['award','수상']]}),field('author','작성자',n.author||'',{options:[['','선택 안 함'],...options('people')]})),
+    f.append(grid(field('category','분류',n.category,{options:[['notice','공지사항'],['news','연구소 소식'],['event','행사'],['media','언론 보도'],['award','수상']]}),field('author','작성자',n.author||'',{options:[['','선택 안 함'],...options('people')]})),
       check('pinned','메인 슬라이드에 우선 노출 (다른 고정 글 해제)',n.pinned));
   }else{
     f.append(grid(field('start','시작일 (YYYY-MM 또는 YYYY-MM-DD)',n.start,{required:true,pattern:'[0-9]{4}-[0-9]{2}(-[0-9]{2})?'}),
       field('end','종료일 (선택)',n.end,{pattern:'[0-9]{4}-[0-9]{2}(-[0-9]{2})?'})));
   }
-  f.append(bilingual('title','제목',n.title),bilingual('summary','요약',n.summary,{long:true,rows:3}));
+  f.append(bilingual('title','제목',n.title),bilingual('summary',state.kind==='news'?'요약 (선택, 비우면 본문에서 자동 생성)':'요약',n.summary,{long:true,rows:3,required:state.kind!=='news'}));
   if(state.kind==='news'){
     f.append(bilingual('body','본문 (빈 줄로 문단 구분)',n.body,{long:true,rows:8}),
       grid(field('externalUrl','외부 기사 URL (선택)',n.externalUrl,{type:'url'}),field('relatedProjects','관련 프로젝트',n.projects||[],{options:options('projects','title'),multiple:true})),
@@ -148,7 +171,7 @@ async function prepareImage(file) {
   if(!file||!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>MAX_IMAGE)throw new Error('JPG, PNG, WebP 형식의 10MB 이하 이미지가 필요합니다.');
   const bitmap=await createImageBitmap(file);
   try{
-    const factor=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));
+    const factor=Math.min(1,2400/Math.max(bitmap.width,bitmap.height));
     const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*factor));canvas.height=Math.max(1,Math.round(bitmap.height*factor));
     canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);
     const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',.89));
@@ -167,7 +190,10 @@ function record(imagePath) {
   n.image=imagePath;n.imageAlt=imagePath?{ko:val('image-alt-ko'),en:val('image-alt-en')}:null;
   if(imagePath&&!n.imageAlt.ko)throw new Error('이미지의 한글 대체 설명을 입력하세요.');
   if(state.kind==='news'){
-    n.date=val('date');n.category=val('category');n.pinned=$('pinned').checked;n.author=val('author')||null;n.body=paragraphs('body');n.projects=multi('relatedProjects');
+    n.date=val('date');n.category=val('category');n.pinned=$('pinned').checked;n.author=val('author')||null;n.body=paragraphs('body');
+    if(!n.summary.ko)n.summary.ko=n.body.ko.join(' ').slice(0,160);
+    if(!n.summary.en)n.summary.en=n.body.en.join(' ').slice(0,160);
+    n.projects=multi('relatedProjects');
     n.externalUrl=httpsOnly(val('externalUrl'));const o=localized('outlet');n.outlet=o.ko||o.en?o:null;
     n.event=n.category==='event'?{start:val('event-start'),end:val('event-end')||null,location:localized('event-location'),online:$('event-online').checked,registerUrl:httpsOnly(val('event-url'))||null}:null;
     if(n.event?.end&&n.event.end<n.event.start)throw new Error('행사 종료 시각은 시작 시각 이후여야 합니다.');
@@ -209,7 +235,7 @@ async function save() {
     const commit=await api(REPO+'/git/commits','POST',{message:msg,tree:tree.sha,parents:[state.head]});
     if(direct){
       await api(REPO+'/git/refs/heads/'+escPath(state.branch),'PATCH',{sha:commit.sha,force:false});
-      state.dirty=false;state.head=commit.sha;state.tree=tree.sha;state.files=files;edit(n);
+      state.dirty=false;state.head=commit.sha;state.tree=tree.sha;state.files=files;selectView(state.kind==='projects'?'projects':n.category==='notice'?'notice':'news');edit(n);
       message('저장 완료. GitHub Pages가 새 커밋을 배포합니다. 반영까지 시간이 걸릴 수 있습니다.',false,'https://github.com/KHYTV/idmcr/commit/'+commit.sha);
     }else{
       const branch='content-'+n.id.slice(0,48)+'-'+crypto.randomUUID().slice(0,8);
@@ -230,12 +256,15 @@ $('login-form').addEventListener('submit',async e=>{
     const [user,repo]=await Promise.all([api('/user'),api(REPO)]);
     if(repo.full_name.toLowerCase()!=='khytv/idmcr'||(!repo.permissions?.push&&user.login.toLowerCase()!=='khytv'))throw new Error('이 저장소에 쓰기 권한이 있는 GitHub 계정만 로그인할 수 있습니다.');
     state.branch=repo.default_branch;await load();$('login-panel').hidden=true;$('dashboard').hidden=false;
-    $('identity').textContent=user.login+' · KHYTV/idmcr · '+state.branch;resetEditor();renderList();
+    $('identity').textContent=user.login+' · KHYTV/idmcr · '+state.branch;selectView(writeIntent||'news');if(writeIntent)edit(null);
   }catch(e){state.token='';message(e.message,true);}finally{busy(false);}
 });
 $('logout').addEventListener('click',()=>{if(state.busy||!allowDiscard())return;state.token='';state.files=null;original=null;resetEditor();$('records').replaceChildren();$('dashboard').hidden=true;$('login-panel').hidden=false;clearMessage();});
-$('new').addEventListener('click',()=>{if(allowDiscard())edit(null);});
-$('collection').addEventListener('change',()=>{if(!allowDiscard()){$('collection').value=state.kind;return;}state.kind=$('collection').value;resetEditor();renderList();});
+$('new').addEventListener('click',()=>startNew(state.view));
+document.querySelectorAll('[data-write]').forEach(b=>b.addEventListener('click',()=>startNew(b.dataset.write)));
+$('collection').addEventListener('change',()=>{if(!allowDiscard()){$('collection').value=state.view;return;}selectView($('collection').value);});
+document.querySelectorAll('input[name=destination]').forEach(r=>r.addEventListener('change',updateSaveLabel));
+updateSaveLabel();
 $('search').addEventListener('input',renderList);
 $('reload').addEventListener('click',async()=>{if(!allowDiscard())return;busy(true);try{await load();resetEditor();renderList();message('최신 데이터를 불러왔습니다.');}catch(e){message(e.message,true);}finally{busy(false);}});
 $('edit-form').addEventListener('input',markDirty);
