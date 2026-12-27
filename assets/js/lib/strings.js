@@ -259,7 +259,7 @@ const P = {
   'home.allPubs': ['성과 모두 보기', 'All publications'],
   'home.collaboration': ['국내외 연구협력', 'Research collaboration'],
   'home.partnerships': ['협력 네트워크', 'Research partnerships'],
-  'home.jointPapers': ['오클라호마대학교 이정규 교수와 함께 쓴 논문', 'Papers with Jeong Kyu Lee, University of Oklahoma'],
+  'home.jointPapers': ['연구 프로젝트', 'Research project'],
   'news.alsoIn': ['다른 매체', 'Also in'],
   'home.collaborate': ['공동연구 문의', 'Collaborate with us'],
   'home.allTools': ['데이터·도구 보기', 'Explore data & tools'],

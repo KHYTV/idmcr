@@ -78,6 +78,10 @@ function projectRow(p, D) {
 
 // Keep this list data-driven: a featured project first, then the latest active
 // projects and pinned/recent news. Never treat a placeholder as a real result.
+/** Thumbnails drawn for the papers introduced in the MIRACLE section. */
+const PUB_COVERS = {
+  '2026-lee-sulbang': { stem: 'sulbang', alt: { ko: '술병과 잔, 안주가 나오는 영상 화면이 음식, 관계, 음악, 감정, 대화, 시청을 뜻하는 그림과 선으로 이어진 삽화', en: 'Illustration of a video showing a bottle, glasses and a snack, linked by lines to icons for food, relationships, music, emotion, conversation and viewing' } }
+};
 const SLIDE_COVERS = {
   'health-misinfo-trust': 'health',
   'feed-audit': 'platforms',
@@ -288,11 +292,14 @@ function build(root, D) {
         h('div', { class: 'home-network__theme' }, icon(x.icon), lt('span', null, x.title)))),
       jointPapers.length > 0 && h('div', { class: 'home-network__papers' },
         h('h3', null, t('home.jointPapers')),
-        jointPapers.map(p => h('article', { class: 'home-network__paper' },
+        jointPapers.map(p => h('article', { class: ['home-network__paper', PUB_COVERS[p.id] && 'home-network__paper--image'] },
+          PUB_COVERS[p.id] && responsiveImg({ stem: 'assets/img/covers/' + PUB_COVERS[p.id].stem, widths: COVER_WIDTHS },
+            { class: 'home-network__image', alt: tr(PUB_COVERS[p.id].alt), width: 800, height: 500, loading: 'lazy', decoding: 'async' }, '(min-width: 840px) 400px, 92vw'),
+          h('div', null,
           h('h4', null, lt('a', { href: pubHref(p.id) }, p.title)),
           h('p', { class: 'home-network__byline' }, authorList(p.authors, D.peopleById)),
           h('p', { class: 'home-network__byline' }, tr(p.venue), ', ', String(p.year)),
-          lt('p', null, p.summary))))));
+          lt('p', null, p.summary)))))));
 
   // Preserve the existing data/tools path without mixing assets into news.
   const tool = [...D.tools].sort((a, b) => String(b.released).localeCompare(String(a.released)))[0];
