@@ -28,7 +28,7 @@
     toolAccess: ['open', 'on-request', 'restricted'],
     oppKind: ['position', 'study'],
     figType: ['bar', 'line', 'dot', 'stat'],
-    personLink: ['website', 'scholar', 'orcid', 'github', 'x', 'linkedin', 'cv'],
+    personLink: ['website', 'scholar', 'orcid', 'github', 'x', 'linkedin', 'cv', 'jbnu'],
     toolLink: ['github', 'osf', 'zenodo', 'pypi', 'cran', 'docs', 'download', 'website'],
     social: ['github', 'x', 'youtube', 'linkedin', 'bluesky', 'rss']
   };
@@ -162,7 +162,8 @@
     });
     projects.forEach(function (p) {
       var f = 'projects.json';
-      ['title', 'summary', 'question', 'method'].forEach(function (k) { checkL(f, p.id, p, k, true); });
+      ['title', 'summary'].forEach(function (k) { checkL(f, p.id, p, k, true); });
+      ['question', 'method'].forEach(function (k) { checkL(f, p.id, p, k, false); });
       checkLP(f, p.id, p, 'description');
       if (p.summary && p.summary.ko && p.summary.ko.length > 160) W(f, p.id, 'summary.ko', '쉬운 요약은 160자 이내를 권장합니다', 'Plain summary should be ≤160 chars');
       enumCheck(f, p.id, 'status', p.status, ENUMS.projectStatus);

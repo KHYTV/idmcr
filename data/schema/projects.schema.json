@@ -22,8 +22,6 @@
           "id",
           "title",
           "summary",
-          "question",
-          "method",
           "description",
           "status",
           "start",

@@ -21,10 +21,20 @@
         "ko": "전북대학교 사회과학대학 미디어커뮤니케이션학과 교수입니다. 데이터커뮤니케이션연구소장을 맡고 있습니다.",
         "en": "Professor in the Department of Media and Communication, College of Social Sciences at Jeonbuk National University. Director of IDMCR."
       },
-      "interests": [],
+      "interests": [
+        {
+          "ko": "정보사회론, 엔터테인먼트 미디어",
+          "en": "Information society, entertainment media"
+        }
+      ],
       "areas": [],
       "email": "",
-      "links": [],
+      "links": [
+        {
+          "kind": "jbnu",
+          "url": "https://media.jbnu.ac.kr/jbnuProfl/media/10/17/artclView.do"
+        }
+      ],
       "joined": null,
       "left": null,
       "degree": null,
@@ -49,10 +59,20 @@
         "ko": "전북대학교 사회과학대학 미디어커뮤니케이션학과 교수입니다. 연구소 참여 교수입니다.",
         "en": "Professor in the Department of Media and Communication, College of Social Sciences at Jeonbuk National University. Participating faculty member of IDMCR."
       },
-      "interests": [],
+      "interests": [
+        {
+          "ko": "방송 및 뉴미디어 정책",
+          "en": "Broadcasting and new media policy"
+        }
+      ],
       "areas": [],
       "email": "",
-      "links": [],
+      "links": [
+        {
+          "kind": "jbnu",
+          "url": "https://media.jbnu.ac.kr/jbnuProfl/media/10/13/artclView.do"
+        }
+      ],
       "joined": null,
       "left": null,
       "degree": null,
@@ -77,10 +97,20 @@
         "ko": "전북대학교 사회과학대학 미디어커뮤니케이션학과 교수입니다. 연구소 참여 교수입니다.",
         "en": "Professor in the Department of Media and Communication, College of Social Sciences at Jeonbuk National University. Participating faculty member of IDMCR."
       },
-      "interests": [],
+      "interests": [
+        {
+          "ko": "커뮤니케이션 이론",
+          "en": "Communication theory"
+        }
+      ],
       "areas": [],
       "email": "",
-      "links": [],
+      "links": [
+        {
+          "kind": "jbnu",
+          "url": "https://media.jbnu.ac.kr/jbnuProfl/media/10/16/artclView.do"
+        }
+      ],
       "joined": null,
       "left": null,
       "degree": null,
@@ -90,25 +120,35 @@
       "id": "jang-jiyoon",
       "name": {
         "ko": "장지윤",
-        "en": "Jiyoon Jang"
+        "en": "Jiyoon Chang"
       },
       "initials": "장",
       "role": "faculty",
       "title": {
-        "ko": "사회과학대학 미디어커뮤니케이션학과 조교수",
-        "en": "Assistant Professor, Department of Media and Communication, College of Social Sciences"
+        "ko": "사회과학대학 미디어커뮤니케이션학과 부교수",
+        "en": "Associate Professor, Department of Media and Communication, College of Social Sciences"
       },
       "status": "current",
       "order": 4,
       "photo": "",
       "bio": {
-        "ko": "전북대학교 사회과학대학 미디어커뮤니케이션학과 조교수입니다. 연구소 참여 교수입니다.",
-        "en": "Assistant Professor in the Department of Media and Communication, College of Social Sciences at Jeonbuk National University. Participating faculty member of IDMCR."
+        "ko": "전북대학교 사회과학대학 미디어커뮤니케이션학과 부교수입니다. 연구소 참여 교수입니다.",
+        "en": "Associate Professor in the Department of Media and Communication, College of Social Sciences at Jeonbuk National University. Participating faculty member of IDMCR."
       },
-      "interests": [],
+      "interests": [
+        {
+          "ko": "미디어 생태계, 미디어 이용자, 미디어 기술",
+          "en": "Media ecosystems, media users, media technology"
+        }
+      ],
       "areas": [],
       "email": "",
-      "links": [],
+      "links": [
+        {
+          "kind": "jbnu",
+          "url": "https://media.jbnu.ac.kr/jbnuProfl/media/10/5577/artclView.do"
+        }
+      ],
       "joined": null,
       "left": null,
       "degree": null,
@@ -133,10 +173,24 @@
         "ko": "전북대학교 사회과학대학 미디어커뮤니케이션학과 조교수입니다. 연구소 참여 교수입니다.",
         "en": "Assistant Professor in the Department of Media and Communication, College of Social Sciences at Jeonbuk National University. Participating faculty member of IDMCR."
       },
-      "interests": [],
+      "interests": [
+        {
+          "ko": "커뮤니케이션 테크놀로지, 인간-AI 상호작용",
+          "en": "Communication technology, human–AI interaction"
+        },
+        {
+          "ko": "대인 커뮤니케이션, 뉴미디어 심리",
+          "en": "Interpersonal communication, psychology of new media"
+        }
+      ],
       "areas": [],
       "email": "",
-      "links": [],
+      "links": [
+        {
+          "kind": "jbnu",
+          "url": "https://media.jbnu.ac.kr/jbnuProfl/media/10/8041/artclView.do"
+        }
+      ],
       "joined": null,
       "left": null,
       "degree": null,
@@ -146,7 +200,7 @@
       "id": "lim-cheolmin",
       "name": {
         "ko": "임철민",
-        "en": "Cheolmin Lim"
+        "en": "Chulmin Lim"
       },
       "initials": "임",
       "role": "faculty",
@@ -161,10 +215,20 @@
         "ko": "전북대학교 사회과학대학 미디어커뮤니케이션학과 조교수입니다. 연구소 참여 교수입니다.",
         "en": "Assistant Professor in the Department of Media and Communication, College of Social Sciences at Jeonbuk National University. Participating faculty member of IDMCR."
       },
-      "interests": [],
+      "interests": [
+        {
+          "ko": "디지털 미디어, 미디어 기술, ICT 산업 및 정책",
+          "en": "Digital media, media technology, ICT industry and policy"
+        }
+      ],
       "areas": [],
       "email": "",
-      "links": [],
+      "links": [
+        {
+          "kind": "jbnu",
+          "url": "https://media.jbnu.ac.kr/jbnuProfl/media/10/7437/artclView.do"
+        }
+      ],
       "joined": null,
       "left": null,
       "degree": null,
@@ -189,10 +253,24 @@
         "ko": "전북대학교 사회과학대학 사회학과 교수입니다. 연구소 참여 교수입니다.",
         "en": "Professor in the Department of Sociology, College of Social Sciences at Jeonbuk National University. Participating faculty member of IDMCR."
       },
-      "interests": [],
+      "interests": [
+        {
+          "ko": "사회자본, 사회연결망, 사회적 딜레마",
+          "en": "Social capital, social networks, social dilemmas"
+        },
+        {
+          "ko": "사회심리학, 공동체, 건강과 웰빙, 소셜미디어",
+          "en": "Social psychology, community, health and well-being, social media"
+        }
+      ],
       "areas": [],
       "email": "",
-      "links": [],
+      "links": [
+        {
+          "kind": "jbnu",
+          "url": "https://socio.jbnu.ac.kr/jbnuProfl/soc/1010/8723/artclView.do"
+        }
+      ],
       "joined": null,
       "left": null,
       "degree": null,
@@ -217,10 +295,20 @@
         "ko": "전북대학교 사회과학대학 사회학과 부교수입니다. 연구소 참여 교수입니다.",
         "en": "Associate Professor in the Department of Sociology, College of Social Sciences at Jeonbuk National University. Participating faculty member of IDMCR."
       },
-      "interests": [],
+      "interests": [
+        {
+          "ko": "식민주의, 법과 사회, 전문직의 사회학",
+          "en": "Colonialism, law and society, sociology of professions"
+        }
+      ],
       "areas": [],
       "email": "",
-      "links": [],
+      "links": [
+        {
+          "kind": "jbnu",
+          "url": "https://socio.jbnu.ac.kr/jbnuProfl/soc/1010/8724/artclView.do"
+        }
+      ],
       "joined": null,
       "left": null,
       "degree": null,
@@ -235,20 +323,30 @@
       "initials": "여",
       "role": "faculty",
       "title": {
-        "ko": "사회과학대학 사회복지학과 부교수",
-        "en": "Associate Professor, Department of Social Welfare, College of Social Sciences"
+        "ko": "사회과학대학 사회복지학과 교수",
+        "en": "Professor, Department of Social Welfare, College of Social Sciences"
       },
       "status": "current",
       "order": 9,
       "photo": "",
       "bio": {
-        "ko": "전북대학교 사회과학대학 사회복지학과 부교수입니다. 연구소 참여 교수입니다.",
-        "en": "Associate Professor in the Department of Social Welfare, College of Social Sciences at Jeonbuk National University. Participating faculty member of IDMCR."
+        "ko": "전북대학교 사회과학대학 사회복지학과 교수입니다. 연구소 참여 교수입니다.",
+        "en": "Professor in the Department of Social Welfare, College of Social Sciences at Jeonbuk National University. Participating faculty member of IDMCR."
       },
-      "interests": [],
+      "interests": [
+        {
+          "ko": "사회복지조사 및 양적통계, 사회복지정책",
+          "en": "Social welfare research and quantitative statistics, social welfare policy"
+        }
+      ],
       "areas": [],
       "email": "",
-      "links": [],
+      "links": [
+        {
+          "kind": "jbnu",
+          "url": "https://welfare.jbnu.ac.kr/jbnuProfl/welfare/908/56/artclView.do"
+        }
+      ],
       "joined": null,
       "left": null,
       "degree": null,
@@ -273,10 +371,20 @@
         "ko": "전북대학교 AI대학 컴퓨터인공지능학부 교수입니다. 연구소 참여 교수입니다.",
         "en": "Professor in the Division of Computer Science and Artificial Intelligence, College of AI at Jeonbuk National University. Participating faculty member of IDMCR."
       },
-      "interests": [],
+      "interests": [
+        {
+          "ko": "운영체제, 가상화시스템",
+          "en": "Operating systems, virtualization systems"
+        }
+      ],
       "areas": [],
       "email": "",
-      "links": [],
+      "links": [
+        {
+          "kind": "jbnu",
+          "url": "https://csai.jbnu.ac.kr/jbnuProfl/csai/787/6363/artclView.do"
+        }
+      ],
       "joined": null,
       "left": null,
       "degree": null,
@@ -301,10 +409,20 @@
         "ko": "전북대학교 AI대학 컴퓨터인공지능학부 부교수입니다. 연구소 참여 교수입니다.",
         "en": "Associate Professor in the Division of Computer Science and Artificial Intelligence, College of AI at Jeonbuk National University. Participating faculty member of IDMCR."
       },
-      "interests": [],
+      "interests": [
+        {
+          "ko": "기계학습, 딥러닝, 자연어처리",
+          "en": "Machine learning, deep learning, natural language processing"
+        }
+      ],
       "areas": [],
       "email": "",
-      "links": [],
+      "links": [
+        {
+          "kind": "jbnu",
+          "url": "https://csai.jbnu.ac.kr/jbnuProfl/csai/787/6378/artclView.do"
+        }
+      ],
       "joined": null,
       "left": null,
       "degree": null,
@@ -329,10 +447,20 @@
         "ko": "전북대학교 예술대학 음악학과 부교수입니다. 연구소 참여 교수입니다.",
         "en": "Associate Professor in the Department of Music, College of Arts at Jeonbuk National University. Participating faculty member of IDMCR."
       },
-      "interests": [],
+      "interests": [
+        {
+          "ko": "작곡",
+          "en": "Composition"
+        }
+      ],
       "areas": [],
       "email": "",
-      "links": [],
+      "links": [
+        {
+          "kind": "jbnu",
+          "url": "https://music.jbnu.ac.kr/jbnuProfl/music/172/772/artclView.do"
+        }
+      ],
       "joined": null,
       "left": null,
       "degree": null,
@@ -360,7 +488,12 @@
       "interests": [],
       "areas": [],
       "email": "",
-      "links": [],
+      "links": [
+        {
+          "kind": "jbnu",
+          "url": "https://dance.jbnu.ac.kr/jbnuProfl/dance/964/8525/artclView.do"
+        }
+      ],
       "joined": null,
       "left": null,
       "degree": null,
@@ -375,20 +508,30 @@
       "initials": "김",
       "role": "faculty",
       "title": {
-        "ko": "예술대학 산업디자인학과 조교수",
-        "en": "Assistant Professor, Department of Industrial Design, College of Arts"
+        "ko": "예술대학 산업디자인학과 부교수",
+        "en": "Associate Professor, Department of Industrial Design, College of Arts"
       },
       "status": "current",
       "order": 14,
       "photo": "",
       "bio": {
-        "ko": "전북대학교 예술대학 산업디자인학과 조교수입니다. 연구소 참여 교수입니다.",
-        "en": "Assistant Professor in the Department of Industrial Design, College of Arts at Jeonbuk National University. Participating faculty member of IDMCR."
+        "ko": "전북대학교 예술대학 산업디자인학과 부교수입니다. 연구소 참여 교수입니다.",
+        "en": "Associate Professor in the Department of Industrial Design, College of Arts at Jeonbuk National University. Participating faculty member of IDMCR."
       },
-      "interests": [],
+      "interests": [
+        {
+          "ko": "제품디자인",
+          "en": "Product design"
+        }
+      ],
       "areas": [],
       "email": "",
-      "links": [],
+      "links": [
+        {
+          "kind": "jbnu",
+          "url": "https://arts.jbnu.ac.kr/jbnuProfl/arts/74/7352/artclView.do"
+        }
+      ],
       "joined": null,
       "left": null,
       "degree": null,
@@ -398,7 +541,7 @@
       "id": "yoon-kyungdam",
       "name": {
         "ko": "윤경담",
-        "en": "Kyungdam Yoon"
+        "en": "Kyungdahm Yun"
       },
       "initials": "윤",
       "role": "faculty",
@@ -413,10 +556,20 @@
         "ko": "전북대학교 농생명과학대학 스마트팜학과 조교수입니다. 연구소 참여 교수입니다.",
         "en": "Assistant Professor in the Department of Smart Farm, College of Agriculture and Life Sciences at Jeonbuk National University. Participating faculty member of IDMCR."
       },
-      "interests": [],
+      "interests": [
+        {
+          "ko": "작물 모델링",
+          "en": "Crop modelling"
+        }
+      ],
       "areas": [],
       "email": "",
-      "links": [],
+      "links": [
+        {
+          "kind": "jbnu",
+          "url": "https://sfarm.jbnu.ac.kr/jbnuProfl/jsf/610/6518/artclView.do"
+        }
+      ],
       "joined": null,
       "left": null,
       "degree": null,
@@ -431,20 +584,34 @@
       "initials": "한",
       "role": "faculty",
       "title": {
-        "ko": "약학대학 약학과 조교수",
-        "en": "Assistant Professor, College of Pharmacy"
+        "ko": "약학대학 약학과 부교수",
+        "en": "Associate Professor, College of Pharmacy"
       },
       "status": "current",
       "order": 16,
       "photo": "",
       "bio": {
-        "ko": "전북대학교 약학대학 약학과 조교수입니다. 연구소 참여 교수입니다.",
-        "en": "Assistant Professor in the College of Pharmacy at Jeonbuk National University. Participating faculty member of IDMCR."
+        "ko": "전북대학교 약학대학 약학과 부교수입니다. 연구소 참여 교수입니다.",
+        "en": "Associate Professor in the College of Pharmacy at Jeonbuk National University. Participating faculty member of IDMCR."
       },
-      "interests": [],
+      "interests": [
+        {
+          "ko": "약동학/약력학 모델링, 임상약학 분야의 인공지능 활용",
+          "en": "PK/PD modelling, AI in clinical pharmacy"
+        },
+        {
+          "ko": "의약품의 효과 및 안전성 평가",
+          "en": "Evaluation of drug effectiveness and safety"
+        }
+      ],
       "areas": [],
       "email": "",
-      "links": [],
+      "links": [
+        {
+          "kind": "jbnu",
+          "url": "https://pharmacy.jbnu.ac.kr/jbnuProfl/pharmacy/854/7153/artclView.do"
+        }
+      ],
       "joined": null,
       "left": null,
       "degree": null,

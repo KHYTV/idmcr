@@ -38,9 +38,7 @@
         "local-public"
       ],
       "publications": [],
-      "projects": [
-        "health-misinfo-trust"
-      ],
+      "projects": [],
       "tags": [
         "health",
         "text-analysis"
@@ -89,9 +87,7 @@
       "publications": [
         "2026-prof-a-correction"
       ],
-      "projects": [
-        "health-misinfo-trust"
-      ],
+      "projects": [],
       "tags": [
         "misinformation"
       ],
@@ -143,9 +139,7 @@
       "publications": [
         "2026-researcher-a-feed"
       ],
-      "projects": [
-        "feed-audit"
-      ],
+      "projects": [],
       "tags": [
         "algorithm",
         "social-media"
@@ -190,9 +184,7 @@
       "publications": [
         "2026-researcher-d-chart"
       ],
-      "projects": [
-        "chart-literacy"
-      ],
+      "projects": [],
       "tags": [
         "literacy",
         "visualization"
@@ -237,9 +229,7 @@
       "publications": [
         "2024-prof-b-map"
       ],
-      "projects": [
-        "local-news-map"
-      ],
+      "projects": [],
       "tags": [
         "local-news",
         "open-data"
@@ -285,9 +275,7 @@
         "2025-researcher-c-panel",
         "2024-researcher-c-weights"
       ],
-      "projects": [
-        "survey-panel"
-      ],
+      "projects": [],
       "tags": [
         "survey",
         "open-data"

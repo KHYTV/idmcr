@@ -55,7 +55,7 @@ const P = {
   'lang.fallback': ['(한국어)', '(Korean)'],
 
   // placeholder marking
-  'notice.example': ['이 사이트의 프로젝트·논문·소식은 아직 예시입니다. 실제 내용으로 교체될 예정입니다.', 'Projects, papers and news on this site are still placeholder examples.'],
+  'notice.example': ['이 사이트에서 [예시] 표시가 있는 논문·소식·자료는 아직 예시입니다. 실제 내용으로 교체될 예정입니다.', 'Papers, news and resources marked [Example] on this site are still placeholders.'],
   'footer.disclaimer': ['이 사이트의 프로젝트·논문·소식·수치는 예시입니다.', 'Projects, papers, news and figures on this site are examples.'],
   'footer.updated': ['최종 업데이트', 'Last updated'],
   'footer.directions': ['오시는 길', 'Directions'],
@@ -107,6 +107,7 @@ const P = {
   'roleGroup.collaborators': ['객원연구원', 'Visiting researchers'],
   'roleGroup.alumni': ['동문', 'Alumni'],
   'link.website': ['웹사이트', 'Website'],
+  'link.jbnu': ['전북대학교 교수 소개', 'JBNU faculty profile (Korean)'],
   'link.scholar': ['Google Scholar', 'Google Scholar'],
   'link.orcid': ['ORCID', 'ORCID'],
   'link.github': ['GitHub', 'GitHub'],

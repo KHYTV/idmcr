@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "placeholderMode": true,
   "baseUrl": "https://khytv.github.io/idmcr/",
-  "updated": "2026-12-16",
+  "updated": "2026-12-28",
   "name": {
     "ko": "데이터커뮤니케이션연구소",
     "en": "Institute for Data Media and Communication Research"
@@ -68,10 +68,52 @@
   ],
   "history": [
     {
+      "year": "2020",
+      "text": {
+        "ko": "「미디어PR연구소」로 설립",
+        "en": "Founded as the Institute for Media and Public Relations"
+      }
+    },
+    {
+      "year": "2021",
+      "text": {
+        "ko": "「데이터커뮤니케이션연구소」로 이름 변경, 규정 개정",
+        "en": "Renamed the Institute for Data Media and Communication Research; regulations revised"
+      }
+    },
+    {
+      "year": "2022",
+      "text": {
+        "ko": "미디어리터러시 프로그램과 메타버스 영화영상 교육 사업 운영, 인공지능과 미디어 글로벌 세미나 개최",
+        "en": "Media literacy programme and metaverse film education project; global seminar on AI and media"
+      }
+    },
+    {
+      "year": "2023",
+      "text": {
+        "ko": "미디어리터러시 프로그램 운영과 세미나 주관, 환경커뮤니케이션과 빅데이터 세미나 개최",
+        "en": "Media literacy programme and seminar; seminar on environmental communication and big data"
+      }
+    },
+    {
       "year": "2023–2026",
       "text": {
         "ko": "1단계: 디지털 미디어와 데이터 분야의 기초 연구, 로컬 네트워크 구축",
         "en": "Phase 1: foundational research in digital media and data; building local networks"
+      }
+    },
+    {
+      "year": "2025",
+      "text": {
+        "ko": "「전북 지역동향 리포트」 창간",
+        "en": "First issue of the Jeonbuk Regional Trends Report"
+      }
+    },
+    {
+      "year": "2026",
+      "text": {
+        "ko": "「전북 지역동향 리포트」 제2호 발간, 참여 연구진 재정비, 오클라호마대학교 DISC와 협력의향서(LOI) 체결",
+        "en": "Second issue of the report; research team reorganised; Letter of Intent signed with DISC (Data Institute for Societal Challenges), University of Oklahoma"
       }
     },
     {
@@ -198,7 +240,7 @@
     "showHeaderCta": true
   },
   "featured": {
-    "project": "health-misinfo-trust"
+    "project": "jeonbuk-regional-report"
   },
   "license": {
     "ko": "콘텐츠 CC BY 4.0, 코드 MIT (연구소 승인 필요). 논문 원문은 각 출판사 정책을 따릅니다.",

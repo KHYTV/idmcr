@@ -49,8 +49,8 @@ function build(root, D) {
   const outList = (label, items, hrefFn, labelFn) => items.length ? [h('h3', null, label), h('ul', { class: 'link-list' }, items.map((x) => h('li', null, lt('a', { href: hrefFn(x) }, labelFn(x)))))] : [];
   const main = h('div', { class: 'detail__main' },
     h('section', null, h('div', { class: 'plain-box' }, h('span', { class: 'plain-box__label' }, t('common.plain')), lt('p', null, p.summary))),
-    h('section', null, h('h2', null, t('common.question')), lt('p', null, p.question)),
-    h('section', null, h('h2', null, t('common.method')), lt('p', null, p.method)),
+    p.question ? h('section', null, h('h2', null, t('common.question')), lt('p', null, p.question)) : null,
+    p.method ? h('section', null, h('h2', null, t('common.method')), lt('p', null, p.method)) : null,
     h('section', null, h('h2', null, t('common.details')), paras(p.description)),
     fig ? h('section', { class: 'wide' }, h('h2', null, t('common.keyFigure')), renderFigure(fig)) : null,
     (pubs.length || tools.length || news.length) ? h('section', null, h('h2', null, t('common.outputsTitle')),
@@ -67,8 +67,7 @@ function build(root, D) {
       h('div', null, h('a', { href: personHref(m.id) }, tr(m.name)), h('br'), h('span', { class: 'xs muted' }, tr(m.title))))) : h('p', null, t('common.noTeam')),
     h('h2', null, t('common.period')),
     h('p', { class: 'mono-meta' }, timeEl(p.start, 'short', ''), ' – ', p.end ? timeEl(p.end, 'short', '') : t('common.present')),
-    h('h2', null, t('common.funding')),
-    p.funding ? lt('p', null, p.funding) : h('p', null, t('common.none')),
+    p.funding ? [h('h2', null, t('common.funding')), lt('p', null, p.funding)] : null,
     h('h2', null, t('common.areas')),
     h('div', { class: 'chips' }, areas.map((a) => lt('a', { class: 'chip chip--small', 'data-area': a.color, href: 'research.html?area=' + encodeURIComponent(a.id) }, a.name))));
 

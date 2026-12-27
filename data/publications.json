@@ -52,9 +52,7 @@
         "local-public",
         "digital-media"
       ],
-      "projects": [
-        "health-misinfo-trust"
-      ],
+      "projects": [],
       "tags": [
         "health",
         "misinformation",
@@ -104,9 +102,7 @@
       "areas": [
         "environment"
       ],
-      "projects": [
-        "climate-frames"
-      ],
+      "projects": [],
       "tags": [
         "climate",
         "survey"
@@ -158,9 +154,7 @@
       "areas": [
         "digital-media"
       ],
-      "projects": [
-        "feed-audit"
-      ],
+      "projects": [],
       "tags": [
         "algorithm",
         "social-media"
@@ -215,9 +209,7 @@
       "areas": [
         "digital-media"
       ],
-      "projects": [
-        "chart-literacy"
-      ],
+      "projects": [],
       "tags": [
         "visualization",
         "literacy",
@@ -267,9 +259,7 @@
       "areas": [
         "digital-media"
       ],
-      "projects": [
-        "chart-literacy"
-      ],
+      "projects": [],
       "tags": [
         "literacy",
         "survey"
@@ -318,9 +308,7 @@
       "areas": [
         "local-public"
       ],
-      "projects": [
-        "health-misinfo-trust"
-      ],
+      "projects": [],
       "tags": [
         "health",
         "experiment"
@@ -375,9 +363,7 @@
       "areas": [
         "digital-media"
       ],
-      "projects": [
-        "survey-panel"
-      ],
+      "projects": [],
       "tags": [
         "survey",
         "open-data"
@@ -471,9 +457,7 @@
       "areas": [
         "local-public"
       ],
-      "projects": [
-        "local-news-map"
-      ],
+      "projects": [],
       "tags": [
         "local-news",
         "open-data"
@@ -522,9 +506,7 @@
       "areas": [
         "digital-media"
       ],
-      "projects": [
-        "survey-panel"
-      ],
+      "projects": [],
       "tags": [
         "survey"
       ],
@@ -572,9 +554,7 @@
       "areas": [
         "local-public"
       ],
-      "projects": [
-        "local-news-map"
-      ],
+      "projects": [],
       "tags": [
         "local-news",
         "open-data"
@@ -623,9 +603,7 @@
       "areas": [
         "digital-media"
       ],
-      "projects": [
-        "survey-panel"
-      ],
+      "projects": [],
       "tags": [
         "survey"
       ],
