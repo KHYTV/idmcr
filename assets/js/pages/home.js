@@ -3,9 +3,9 @@ import { h, lt, mailto, icon } from '../lib/dom.js';
 import { t, trInfo, tr } from '../lib/i18n.js';
 import { loadData, isOpen } from '../lib/data.js';
 import { projectHref, newsHref, pubHref } from '../lib/url.js';
-import { withData, exampleBadge, timeEl, areaMarker, statusPill } from '../lib/components.js';
+import { withData, exampleBadge, timeEl, areaMarker, statusPill, authorList } from '../lib/components.js';
 
-const NAMES = ['site', 'areas', 'projects', 'publications', 'news', 'tools', 'opportunities'];
+const NAMES = ['site', 'areas', 'projects', 'publications', 'news', 'tools', 'opportunities', 'people'];
 // research area id → its placeholder cover image (assets/img/covers/<name>-<width>.jpg|webp)
 const AREA_COVER = { 'digital-media': 'misinfo', 'local-public': 'extra-1', environment: 'extra-3' };
 
@@ -85,7 +85,7 @@ const SLIDE_COVERS = {
   'climate-frames': 'extra-3',
   '2026-12-05-winter-symposium': 'extra-2',
   '2026-11-20-paper-published': 'methods',
-  '2026-11-02-media-correction': 'misinfo'
+  '2026-11-11-miracle-project': 'default'
 };
 const NEWS_COVERS = { notice: 'default', event: 'extra-2', award: 'extra-4', media: 'misinfo', news: 'methods' };
 const newer = (a, b) => String(b.date || b.start || '').localeCompare(String(a.date || a.start || ''));
@@ -273,6 +273,7 @@ function build(root, D) {
       newsRows.length ? h('div', { class: 'home-list' }, newsRows) : h('p', { class: 'muted' }, t('state.empty')))));
 
   // The research cluster is optional content, managed alongside the institute's profile.
+  const jointPapers = (site.miracle?.publications || []).map(id => D.publicationsById.get(id)).filter(Boolean);
   const miracle = site.miracle && h('section', { class: 'home-network', 'aria-labelledby': 'home-network-title' },
     h('div', { class: 'container home-network__inner' },
       h('div', { class: 'home-network__copy' },
@@ -284,7 +285,14 @@ function build(root, D) {
           h('a', { class: 'btn btn--light', href: 'about.html#partners' }, t('home.partnerships'), h('span', { 'aria-hidden': 'true' }, ' →')),
           h('a', { class: 'btn btn--ghost-light', href: 'join.html#collaborate' }, t('home.collaborate')))),
       h('div', { class: 'home-network__themes' }, (site.miracle.themes || []).map((x) =>
-        h('div', { class: 'home-network__theme' }, icon(x.icon), lt('span', null, x.title))))));
+        h('div', { class: 'home-network__theme' }, icon(x.icon), lt('span', null, x.title)))),
+      jointPapers.length > 0 && h('div', { class: 'home-network__papers' },
+        h('h3', null, t('home.jointPapers')),
+        jointPapers.map(p => h('article', { class: 'home-network__paper' },
+          h('h4', null, lt('a', { href: pubHref(p.id) }, p.title)),
+          h('p', { class: 'home-network__byline' }, authorList(p.authors, D.peopleById)),
+          h('p', { class: 'home-network__byline' }, tr(p.venue), ', ', String(p.year)),
+          lt('p', null, p.summary))))));
 
   // Preserve the existing data/tools path without mixing assets into news.
   const tool = [...D.tools].sort((a, b) => String(b.released).localeCompare(String(a.released)))[0];

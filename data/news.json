@@ -89,43 +89,81 @@
       "placeholder": true
     },
     {
-      "id": "2026-11-02-media-correction",
+      "id": "2026-11-11-miracle-project",
       "category": "media",
-      "date": "2026-11-02",
+      "date": "2026-11-11",
       "pinned": false,
       "title": {
-        "ko": "[예시] 일간지, 정정 메시지 연구 소개",
-        "en": "[Example] Daily newspaper covers correction study"
+        "ko": "국내외 미디어 연구 잇는 '미라클 프로젝트' 추진",
+        "en": "MIRACLE Project links media research institutes in Korea and abroad"
       },
       "summary": {
-        "ko": "정정 메시지 연구 결과가 일간지 과학면에 소개되었습니다.",
-        "en": "A daily paper's science section featured our correction study."
+        "ko": "서강대·한국외대·경희대 연구기관과 협약을 맺고, 미국 오클라호마대 데이터사회문제연구소와 학술협력 의향서를 체결했다는 소식입니다.",
+        "en": "Coverage of the institute’s agreements with research centres at Sogang, HUFS and Kyung Hee universities, and a letter of intent with the University of Oklahoma’s Data Institute for Societal Challenges."
       },
       "body": {
         "ko": [
-          "[예시] 외부 기사로 연결됩니다."
+          "AI·데이터 기반 공동연구와 교육, 연구인력 교류를 위한 협력망입니다. 건강·과학·환경 커뮤니케이션과 디지털·미디어 리터러시가 주요 협력 분야로 소개됐습니다."
         ],
         "en": [
-          "[Example] Links to an external article."
+          "The network supports AI- and data-driven joint research, education and researcher exchange. Reported focus areas include health, science and environmental communication, and digital and media literacy."
         ]
       },
       "author": null,
       "event": null,
-      "externalUrl": "https://example.org/press/correction",
+      "externalUrl": "https://news.unn.net/news/articleView.html?idxno=600375",
       "outlet": {
-        "ko": "[예시] OO일보",
-        "en": "[Example] OO Daily"
+        "ko": "한국대학신문",
+        "en": "University News Network (UNN)"
       },
       "image": "",
       "imageAlt": null,
-      "links": [],
-      "people": [],
+      "links": [
+        {
+          "label": {
+            "ko": "뉴시스",
+            "en": "Newsis"
+          },
+          "url": "https://www.newsis.com/view/NISX20261111_0003863847"
+        },
+        {
+          "label": {
+            "ko": "교수신문",
+            "en": "Kyosu Shinmun"
+          },
+          "url": "https://www.kyosu.net/news/articleView.html?idxno=212348"
+        },
+        {
+          "label": {
+            "ko": "베리타스알파",
+            "en": "Veritas-α"
+          },
+          "url": "https://www.veritas-a.com/news/articleView.html?idxno=636428"
+        },
+        {
+          "label": {
+            "ko": "전라일보",
+            "en": "Jeolla Ilbo"
+          },
+          "url": "https://www.jeollailbo.com/news/articleView.html?idxno=816455"
+        },
+        {
+          "label": {
+            "ko": "투데이안",
+            "en": "Todayan"
+          },
+          "url": "https://www.todayan.com/news/articleView.html?idxno=636818"
+        }
+      ],
+      "people": [
+        "you-kyunghan"
+      ],
       "projects": [],
       "publications": [],
       "areas": [
-        "local-public"
+        "digital-media"
       ],
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "2026-10-15-best-paper",
@@ -315,45 +353,6 @@
       "placeholder": true
     },
     {
-      "id": "2025-12-10-radio-interview",
-      "category": "media",
-      "date": "2025-12-10",
-      "pinned": false,
-      "title": {
-        "ko": "[예시] 라디오 인터뷰: 추천 알고리즘과 뉴스",
-        "en": "[Example] Radio interview on algorithms and news"
-      },
-      "summary": {
-        "ko": "연구원 A가 라디오 시사 프로그램에서 피드 연구를 설명했습니다.",
-        "en": "Researcher A discussed feed research on a radio programme."
-      },
-      "body": {
-        "ko": [
-          "[예시] 외부 방송 다시 듣기로 연결됩니다."
-        ],
-        "en": [
-          "[Example] Links to the external broadcast."
-        ]
-      },
-      "author": null,
-      "event": null,
-      "externalUrl": "https://example.org/press/radio",
-      "outlet": {
-        "ko": "[예시] OO방송",
-        "en": "[Example] OO Radio"
-      },
-      "image": "",
-      "imageAlt": null,
-      "links": [],
-      "people": [],
-      "projects": [],
-      "publications": [],
-      "areas": [
-        "digital-media"
-      ],
-      "placeholder": true
-    },
-    {
       "id": "2025-11-05-grant",
       "category": "award",
       "date": "2025-11-05",
@@ -424,6 +423,284 @@
         "local-public"
       ],
       "placeholder": true
+    },
+    {
+      "id": "2024-11-15-climate-news-award",
+      "category": "media",
+      "date": "2024-11-15",
+      "pinned": false,
+      "title": {
+        "ko": "이민희 박사, 한국언론학회 학술대회 우수논문상",
+        "en": "Minhee Lee wins an outstanding paper award at the Korean Society for Journalism and Communication Studies conference"
+      },
+      "summary": {
+        "ko": "21년간의 국내 기후변화 보도를 빅데이터로 분석한 유경한 교수와의 공동 논문이 연구회 부문에서 상을 받았습니다.",
+        "en": "The award went to a paper with Kyung Han You that used big data to analyse 21 years of Korean climate change coverage."
+      },
+      "body": {
+        "ko": [
+          "한국언론학회 2024년 가을철 학술대회에서 받은 상입니다. 논문은 기후변화 보도의 정보원과 논의 주제가 어떻게 달라졌는지 살폈습니다."
+        ],
+        "en": [
+          "The award was given at the society’s autumn 2024 conference. The paper traced how sources and topics in climate coverage changed over time."
+        ]
+      },
+      "author": null,
+      "event": null,
+      "externalUrl": "https://www.domin.co.kr/news/articleView.html?idxno=1492023",
+      "outlet": {
+        "ko": "전북도민일보",
+        "en": "Jeonbuk Domin Ilbo"
+      },
+      "image": "",
+      "imageAlt": null,
+      "links": [
+        {
+          "label": {
+            "ko": "베리타스알파",
+            "en": "Veritas-α"
+          },
+          "url": "https://www.veritas-a.com/news/articleView.html?idxno=529713"
+        },
+        {
+          "label": {
+            "ko": "투데이안",
+            "en": "Todayan"
+          },
+          "url": "https://www.todayan.com/news/articleView.html?idxno=554458"
+        },
+        {
+          "label": {
+            "ko": "한국강사신문",
+            "en": "Korea Lecturer News"
+          },
+          "url": "https://www.lecturernews.com/news/articleView.html?idxno=166241"
+        },
+        {
+          "label": {
+            "ko": "한스경제",
+            "en": "Hans Economy"
+          },
+          "url": "https://www.hansbiz.co.kr/news/articleView.html?idxno=721373"
+        }
+      ],
+      "people": [
+        "lee-minhee",
+        "you-kyunghan"
+      ],
+      "projects": [],
+      "publications": [],
+      "areas": [
+        "environment"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "2023-07-10-apic-ist-award",
+      "category": "media",
+      "date": "2023-07-10",
+      "pinned": false,
+      "title": {
+        "ko": "박현아 박사, 국제학술대회 APIC-IST 2023 우수논문상",
+        "en": "Hyun Ah Park wins an Outstanding Paper Award at APIC-IST 2023"
+      },
+      "summary": {
+        "ko": "Z세대의 문화 취향이 메타버스 아바타에 어떻게 드러나는지 분석한 유경한 교수와의 공동 논문이 일본 후쿠오카에서 상을 받았습니다.",
+        "en": "The paper, written with Kyung Han You, examined how Generation Z’s cultural tastes shape their metaverse avatars. It was presented in Fukuoka, Japan."
+      },
+      "body": {
+        "ko": [
+          "연구소 소속 대학원생들도 같은 학술대회에서 논문을 발표해, 모두 4편이 소개됐습니다."
+        ],
+        "en": [
+          "Graduate students at the institute also presented at the conference, with four papers reported in all."
+        ]
+      },
+      "author": null,
+      "event": null,
+      "externalUrl": "https://www.ajunews.com/view/20230710163922887",
+      "outlet": {
+        "ko": "아주경제",
+        "en": "Aju Business Daily"
+      },
+      "image": "",
+      "imageAlt": null,
+      "links": [
+        {
+          "label": {
+            "ko": "베리타스알파",
+            "en": "Veritas-α"
+          },
+          "url": "https://www.veritas-a.com/news/articleView.html?idxno=464392"
+        },
+        {
+          "label": {
+            "ko": "투데이안",
+            "en": "Todayan"
+          },
+          "url": "https://www.todayan.com/news/articleView.html?idxno=501712"
+        },
+        {
+          "label": {
+            "ko": "한국강사신문",
+            "en": "Korea Lecturer News"
+          },
+          "url": "https://www.lecturernews.com/news/articleView.html?idxno=130844"
+        }
+      ],
+      "people": [
+        "park-hyunah",
+        "you-kyunghan"
+      ],
+      "projects": [],
+      "publications": [],
+      "areas": [
+        "digital-media"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "2022-12-21-iconi-award",
+      "category": "media",
+      "date": "2022-12-21",
+      "pinned": false,
+      "title": {
+        "ko": "유경한 교수팀, 국제학술대회 ICONI 우수논문상",
+        "en": "Kyung Han You’s team wins an Outstanding Paper Award at ICONI"
+      },
+      "summary": {
+        "ko": "지능정보기술 보도에서 수도권과 지역의 차이를 뉴스 빅데이터로 분석한 논문이 제14회 ICONI 국제학술대회에서 상을 받았습니다.",
+        "en": "The team used news big data to compare how media in the capital area and the regions cover intelligent information technology. The award was given at the 14th ICONI conference."
+      },
+      "body": {
+        "ko": [
+          "중앙 일간지는 산업과 비즈니스를, 지역 언론은 지자체 정책과 지역 공동체를 주로 다뤘다는 분석입니다. 연구팀은 이 학회에서 논문 5편을 발표했습니다."
+        ],
+        "en": [
+          "National dailies focused on industry and business, while regional media focused on local policy and community. The team presented five papers at the conference."
+        ]
+      },
+      "author": null,
+      "event": null,
+      "externalUrl": "https://www.yna.co.kr/view/AKR20221221046600055",
+      "outlet": {
+        "ko": "연합뉴스",
+        "en": "Yonhap News Agency"
+      },
+      "image": "",
+      "imageAlt": null,
+      "links": [
+        {
+          "label": {
+            "ko": "프레시안",
+            "en": "Pressian"
+          },
+          "url": "https://www.pressian.com/pages/articles/2022122014361288182"
+        },
+        {
+          "label": {
+            "ko": "베리타스알파",
+            "en": "Veritas-α"
+          },
+          "url": "https://www.veritas-a.com/news/articleView.html?idxno=441539"
+        },
+        {
+          "label": {
+            "ko": "투데이안",
+            "en": "Todayan"
+          },
+          "url": "https://www.todayan.com/news/articleView.html?idxno=480289"
+        },
+        {
+          "label": {
+            "ko": "전북의소리",
+            "en": "Jeonbuk Sori"
+          },
+          "url": "https://www.jbsori.com/news/articleView.html?idxno=10266"
+        }
+      ],
+      "people": [
+        "you-kyunghan",
+        "kang-jian",
+        "choi-jieun"
+      ],
+      "projects": [],
+      "publications": [],
+      "areas": [
+        "digital-media",
+        "local-public"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "2021-09-02-metaverse-literacy",
+      "category": "media",
+      "date": "2021-09-02",
+      "pinned": false,
+      "title": {
+        "ko": "메타버스로 미디어 리터러시 예비강사 교육",
+        "en": "Training future media literacy instructors in the metaverse"
+      },
+      "summary": {
+        "ko": "광주시청자미디어센터와 함께 연 예비강사 양성 아카데미에서 메타버스 플랫폼으로 비대면 실습을 진행했다는 소식입니다.",
+        "en": "Coverage of an academy for future media literacy instructors, run with the Gwangju Community Media Center, which used a metaverse platform for remote practice sessions."
+      },
+      "body": {
+        "ko": [
+          "학생과 시민이 참여했고, 게더타운에서 조별 실습을 했습니다. 1인 미디어, 게임, 알고리즘부터 뉴스와 광고까지 다뤘습니다."
+        ],
+        "en": [
+          "Students and members of the public took part, with group practice in Gather Town. Topics ranged from personal media, games and algorithms to news and advertising."
+        ]
+      },
+      "author": null,
+      "event": null,
+      "externalUrl": "https://www.jeonmin.co.kr/news/articleView.html?idxno=338489",
+      "outlet": {
+        "ko": "전민일보",
+        "en": "Jeonmin Ilbo"
+      },
+      "image": "",
+      "imageAlt": null,
+      "links": [
+        {
+          "label": {
+            "ko": "파이낸셜뉴스",
+            "en": "Financial News"
+          },
+          "url": "https://www.fnnews.com/news/202109021427050592"
+        },
+        {
+          "label": {
+            "ko": "투데이안",
+            "en": "Todayan"
+          },
+          "url": "https://www.todayan.com/news/articleView.html?idxno=429804"
+        },
+        {
+          "label": {
+            "ko": "교수신문",
+            "en": "Kyosu Shinmun"
+          },
+          "url": "https://www.kyosu.net/news/articleView.html?idxno=75653"
+        },
+        {
+          "label": {
+            "ko": "한국강사신문",
+            "en": "Korea Lecturer News"
+          },
+          "url": "https://www.lecturernews.com/news/articleView.html?idxno=75280"
+        }
+      ],
+      "people": [
+        "you-kyunghan"
+      ],
+      "projects": [],
+      "publications": [],
+      "areas": [
+        "digital-media"
+      ],
+      "placeholder": false
     }
   ]
 }

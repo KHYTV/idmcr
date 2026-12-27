@@ -297,6 +297,14 @@ body[data-page="home"] #app > .section { padding-block: clamp(40px, 5.25vw, 76px
 .home-network__theme { display: flex; gap: 13px; align-items: center; min-height: 66px; padding: 14px 18px;
   border: 1px solid rgba(255,255,255,.27); background: rgba(11,29,49,.66); border-radius: 6px; color: #fff; font-size: .98rem; font-weight: 650; }
 .home-network__theme .icon { color: #A8C4E4; }
+.home-network__papers { grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,.27); padding-top: 28px; }
+.home-network__papers h3 { color: #C7D9ED; font-size: 1rem; font-weight: 600; margin: 0 0 16px; }
+.home-network__paper { max-width: 75ch; }
+.home-network__paper + .home-network__paper { margin-top: 28px; }
+.home-network__paper h4 { margin: 0 0 8px; font-size: 1.25rem; line-height: 1.4; font-weight: 650; }
+.home-network__paper a { color: #fff; text-underline-offset: 4px; }
+.home-network__paper p { margin: 12px 0 0; color: #E2EAF2; line-height: 1.7; }
+.home-network__paper .home-network__byline { margin: 0; color: #C7D9ED; font-size: .94rem; }
 @media (max-width: 839px) { .home-network__inner { grid-template-columns: 1fr; gap: 24px; } .home-network::before { inset: 0; opacity: .2; } }
 
 /* Data resources and the existing participation/recruitment modules. */

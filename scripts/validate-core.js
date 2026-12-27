@@ -267,6 +267,7 @@
       if (site.featured) refOne(f, '', 'featured.project', site.featured.project, 'projects', true);
       if (site.miracle) {
         ['title', 'fullName', 'description'].forEach(function (k) { checkL(f, 'miracle', site.miracle, k, true); });
+        refCheck(f, 'miracle', 'publications', site.miracle.publications, 'publications');
         if (site.miracle.themes !== undefined && !Array.isArray(site.miracle.themes)) {
           E(f, 'miracle', 'themes', 'themes는 배열이어야 합니다', 'themes must be an array');
         } else (site.miracle.themes || []).forEach(function (theme, i) {

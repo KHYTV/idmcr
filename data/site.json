@@ -343,16 +343,28 @@
     "themes": [
       {
         "icon": "data",
-        "title": {"ko": "AI·데이터 공동연구", "en": "AI and data research"}
+        "title": {
+          "ko": "AI·데이터 공동연구",
+          "en": "AI and data research"
+        }
       },
       {
         "icon": "people",
-        "title": {"ko": "연구자 교류와 교육", "en": "Academic exchange"}
+        "title": {
+          "ko": "연구자 교류와 교육",
+          "en": "Academic exchange"
+        }
       },
       {
         "icon": "handshake",
-        "title": {"ko": "산학연·국제 협력", "en": "Global partnerships"}
+        "title": {
+          "ko": "산학연·국제 협력",
+          "en": "Global partnerships"
+        }
       }
+    ],
+    "publications": [
+      "2026-lee-sulbang"
     ]
   },
   "partners": [

@@ -185,7 +185,9 @@ export function newsCard(n, D, level = 'h3') {
     h('div', { class: 'card__meta' }, h('span', { class: 'label label-caps' }, t('news.category.' + n.category)), timeEl(n.date), exampleBadge(n), isNew(n.date) ? badge('new', t('badge.new')) : null),
     h(level, { class: 'card__title' }, titleLink),
     ext && n.outlet ? lt('p', { class: 'small muted' }, n.outlet) : null,
-    lt('p', { class: 'card__text card__clamp' }, n.summary));
+    lt('p', { class: 'card__text card__clamp' }, n.summary),
+    ext && (n.links || []).length ? h('p', { class: 'card__links card__foot' }, h('span', { class: 'muted' }, t('news.alsoIn')),
+      n.links.map((l) => externalLink(l.url, tr(l.label)))) : null);
 }
 
 export function projectCard(p, D, level = 'h3') {
