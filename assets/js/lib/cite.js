@@ -1,7 +1,7 @@
 // Citation generation: APA 7-style text and BibTeX (BLUEPRINT D20)
 function personName(a, peopleById, lang) {
   if (a.person) { const p = peopleById.get(a.person); return p ? (p.name[lang] || p.name.ko) : a.person; }
-  return a.name || '';
+  return plain(a.name, lang);
 }
 
 function joinApa(names) {
@@ -14,7 +14,7 @@ const plain = (L, lang) => (L == null ? '' : typeof L === 'string' ? L : (L[lang
 
 /** APA-style reference string for a publication. */
 export function apa(pub, peopleById, lang) {
-  const authors = joinApa((pub.authors || []).map((a) => personName(a, peopleById, lang)));
+  const authors = joinApa((pub.authors || []).map((a) => personName(a, peopleById, pub.lang === 'en' ? 'en' : lang)));
   const title = plain(pub.title, pub.lang === 'en' ? 'en' : lang);
   const venue = plain(pub.venue, lang);
   let s = `${authors} (${pub.year}). ${title.replace(/\.$/, '')}.`;

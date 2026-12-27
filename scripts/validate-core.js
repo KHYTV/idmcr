@@ -180,7 +180,7 @@
       var f = 'publications.json';
       enumCheck(f, p.id, 'type', p.type, ENUMS.pubType);
       if (!Number.isInteger(p.year)) E(f, p.id, 'year', 'year는 정수입니다 (예: 2026)', 'year must be an integer');
-      if (p.date) dateCheck(f, p.id, 'date', p.date, false, true);
+      if (p.date) dateCheck(f, p.id, 'date', p.date, true, true);
       checkL(f, p.id, p, 'title', true); checkL(f, p.id, p, 'venue', true);
       checkL(f, p.id, p, 'summary', true);
       if (!p.summary || !p.summary.en || !p.summary.en.trim()) E(f, p.id, 'summary.en', '쉬운 요약은 한국어와 영어 모두 필수입니다', 'Plain summary is required in both languages');

@@ -242,6 +242,6 @@ export function authorList(authors, peopleById) {
       if (p) return [sep, h('a', { href: personHref(p.id) }, tr(p.name))];
       return [sep, a.person];
     }
-    return [sep, a.name];
+    return [sep, tr(a.name)];
   });
 }

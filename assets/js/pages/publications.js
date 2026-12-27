@@ -176,7 +176,7 @@ function addJsonLd(list) {
     itemListElement: list.map((p, i) => ({
       '@type': 'ListItem', position: i + 1,
       item: { '@type': 'ScholarlyArticle', headline: p.title[p.lang] || p.title.ko, datePublished: String(p.year), inLanguage: p.lang,
-        author: (p.authors || []).map((a) => ({ '@type': 'Person', name: a.person ? (D.peopleById.get(a.person) || { name: { en: a.person } }).name.en : a.name })),
+        author: (p.authors || []).map((a) => ({ '@type': 'Person', name: a.person ? (D.peopleById.get(a.person) || { name: { en: a.person } }).name.en : (a.name.en || a.name.ko || a.name) })),
         isPartOf: tr(p.venue), abstract: p.summary.en || p.summary.ko, isAccessibleForFree: !!p.openAccess,
         identifier: p.doi ? 'https://doi.org/' + p.doi : undefined }
     }))

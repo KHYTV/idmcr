@@ -55,8 +55,8 @@ const P = {
   'lang.fallback': ['(한국어)', '(Korean)'],
 
   // placeholder marking
-  'notice.example': ['이 사이트에서 [예시] 표시가 있는 논문·소식·자료는 아직 예시입니다. 실제 내용으로 교체될 예정입니다.', 'Papers, news and resources marked [Example] on this site are still placeholders.'],
-  'footer.disclaimer': ['이 사이트의 프로젝트·논문·소식·수치는 예시입니다.', 'Projects, papers, news and figures on this site are examples.'],
+  'notice.example': ['이 사이트에서 [예시] 표시가 있는 소식·자료는 아직 예시입니다. 실제 내용으로 교체될 예정입니다.', 'News and resources marked [Example] on this site are still placeholders.'],
+  'footer.disclaimer': ['이 사이트에서 [예시] 표시가 있는 항목은 실제 내용이 아닙니다.', 'Items marked [Example] on this site are placeholders.'],
   'footer.updated': ['최종 업데이트', 'Last updated'],
   'footer.directions': ['오시는 길', 'Directions'],
   'footer.newsletterMail': ['메일로 소식 받기 신청', 'Get updates by email'],
