@@ -43,6 +43,7 @@ function build(root, D) {
       h('dt', null, t('common.when')), h('dd', null, h('time', { datetime: ev.start }, dt(ev.start)), ev.end ? ' – ' + formatDate(ev.end, 'time') : ''),
       h('dt', null, t('common.location')), h('dd', null, tr(ev.location), ev.online ? ' · ' + t('common.online') : '')),
       ev.registerUrl && parseDate(ev.start) >= new Date() ? externalLink(ev.registerUrl, t('common.register'), { class: 'btn btn--primary' }) : null) : null,
+    n.image ? h('img', { class: 'detail-cover', src: n.image, alt: tr(n.imageAlt) || '', decoding: 'async' }) : null,
     lt('p', { class: 'lede' }, n.summary),
     paras(n.body),
     n.externalUrl ? h('p', null, externalLink(n.externalUrl, (n.outlet ? tr(n.outlet) : t('common.external')))) : null,

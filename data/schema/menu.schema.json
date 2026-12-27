@@ -44,7 +44,7 @@
           },
           "children": {
             "type": "array",
-            "maxItems": 4
+            "maxItems": 5
           }
         }
       }

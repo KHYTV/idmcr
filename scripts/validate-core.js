@@ -23,7 +23,7 @@
     role: ['director', 'faculty', 'postdoc', 'researcher', 'staff', 'phd', 'ms', 'undergrad', 'collaborator'],
     personStatus: ['current', 'alumni'],
     projectStatus: ['active', 'planned', 'completed'],
-    newsCategory: ['news', 'event', 'media', 'award'],
+    newsCategory: ['notice', 'news', 'event', 'media', 'award'],
     toolKind: ['dataset', 'software', 'dashboard', 'codebook', 'instrument'],
     toolAccess: ['open', 'on-request', 'restricted'],
     oppKind: ['position', 'study'],
@@ -172,6 +172,8 @@
       refCheck(f, p.id, 'areas', p.areas, 'areas'); refCheck(f, p.id, 'lead', p.lead, 'people'); refCheck(f, p.id, 'members', p.members, 'people');
       refCheck(f, p.id, 'publications', p.publications, 'publications'); refCheck(f, p.id, 'tools', p.tools, 'tools');
       refCheck(f, p.id, 'news', p.news, 'news'); refCheck(f, p.id, 'tags', p.tags, 'tags');
+      imgRef(f, p.id, 'image', p.image);
+      if (p.image && (!p.imageAlt || !p.imageAlt.ko)) E(f, p.id, 'imageAlt', '이미지에는 한글 대체 텍스트(imageAlt)가 필요합니다', 'Images need Korean imageAlt');
       if (p.figure) refOne(f, p.id, 'figure', p.figure, 'figures', true);
     });
     pubs.forEach(function (p) {
@@ -263,6 +265,19 @@
       if (site.director) refOne(f, '', 'director.person', site.director.person, 'people', false);
       if (site.testimonial) refOne(f, '', 'testimonial.person', site.testimonial.person, 'people', true);
       if (site.featured) refOne(f, '', 'featured.project', site.featured.project, 'projects', true);
+      if (site.miracle) {
+        ['title', 'fullName', 'description'].forEach(function (k) { checkL(f, 'miracle', site.miracle, k, true); });
+        if (site.miracle.themes !== undefined && !Array.isArray(site.miracle.themes)) {
+          E(f, 'miracle', 'themes', 'themes는 배열이어야 합니다', 'themes must be an array');
+        } else (site.miracle.themes || []).forEach(function (theme, i) {
+          if (!theme || typeof theme !== 'object') {
+            E(f, 'miracle', 'themes[' + i + ']', '객체가 필요합니다', 'object required');
+            return;
+          }
+          checkL(f, 'miracle.themes[' + i + ']', theme, 'title', true);
+          enumCheck(f, 'miracle.themes[' + i + ']', 'icon', theme.icon, ['data', 'people', 'handshake', 'shield', 'chart', 'document', 'code', 'location']);
+        });
+      }
       (site.social || []).forEach(function (s) { enumCheck(f, '', 'social.kind', s.kind, ENUMS.social); });
       if (site.placeholderMode === false && placeholders > 0) E(f, '', 'placeholderMode', '출시 차단: placeholderMode가 false인데 예시 항목 ' + placeholders + '개가 남아 있습니다', 'Launch gate: placeholderMode is false but ' + placeholders + ' placeholder records remain');
     }
@@ -293,7 +308,8 @@
       header.forEach(function (it) {
         menuItem(it, 'header', 1);
         var kids = (it.children || []);
-        if (kids.filter(function (c) { return c.visible !== false; }).length > 4) E(mf, it.id, 'children', '하위 메뉴는 4개까지입니다', 'At most 4 children');
+        var limit = it.id === 'news' ? 5 : 4;
+        if (kids.filter(function (c) { return c.visible !== false; }).length > limit) E(mf, it.id, 'children', '하위 메뉴는 ' + limit + '개까지입니다', 'At most ' + limit + ' children');
         kids.forEach(function (c) { menuItem(c, 'children', 2); if (c.children) E(mf, c.id, 'children', '메뉴는 2단계까지만 가능합니다', 'Menu depth is limited to 2'); });
       });
       if (menu.cta) menuItem(menu.cta, 'cta', 1);

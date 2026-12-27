@@ -9,7 +9,7 @@ body {
 }
 :lang(ko) { line-height: var(--lh-ko); }
 :lang(en) { line-height: var(--lh-en); }
-h1, h2, h3, h4 { color: var(--c-text); line-height: var(--lh-heading); margin: 0 0 var(--sp-3); font-weight: 700; }
+h1, h2, h3, h4 { font-family:var(--font-title); color: var(--c-text); line-height: var(--lh-heading); margin: 0 0 var(--sp-3); font-weight: 700; }
 h1 { font-size: var(--fs-h1); }
 h2 { font-size: var(--fs-h2); }
 h3 { font-size: var(--fs-h3); font-weight: 600; }

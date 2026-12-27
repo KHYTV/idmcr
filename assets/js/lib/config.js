@@ -14,7 +14,7 @@ export const ROLE_GROUPS = [
 ];
 export const STATUS_ORDER = ['active', 'planned', 'completed'];
 export const PUB_TYPES = ['journal', 'conference', 'preprint', 'report', 'book', 'chapter'];
-export const NEWS_CATEGORIES = ['news', 'event', 'media', 'award'];
+export const NEWS_CATEGORIES = ['notice', 'news', 'event', 'media', 'award'];
 export const TOOL_KINDS = ['dataset', 'software', 'dashboard', 'codebook', 'instrument'];
 export const TOOL_ACCESS = ['open', 'on-request', 'restricted'];
 export const NEW_BADGE_DAYS = 30;

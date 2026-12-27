@@ -166,12 +166,21 @@
     {
       "id": "news",
       "label": {
-        "ko": "소식",
-        "en": "News"
+        "ko": "소식·공지",
+        "en": "News & notices"
       },
       "href": "news.html",
       "visible": true,
       "children": [
+        {
+          "id": "news-notice",
+          "label": {
+            "ko": "공지사항",
+            "en": "Notices"
+          },
+          "href": "news.html?category=notice",
+          "visible": true
+        },
         {
           "id": "news-news",
           "label": {
@@ -434,6 +443,16 @@
       "href": "https://github.com/OWNER/REPO",
       "external": true,
       "visible": false
+    },
+    {
+      "id": "util-admin",
+      "label": {
+        "ko": "관리자 로그인",
+        "en": "Admin login"
+      },
+      "href": "admin/index.html",
+      "external": false,
+      "visible": true
     }
   ]
 }

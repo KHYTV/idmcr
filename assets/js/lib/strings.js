@@ -2,7 +2,7 @@
 // so the two key sets are always identical (checked again by scripts/validate.mjs).
 // Content (names, titles, summaries) lives in data/*.json, not here.
 const P = {
-  'site.name': ['데이터커뮤니케이션연구소', 'IDMCR'],
+  'site.name': ['데이터커뮤니케이션연구소', 'Institute for Data Media and Communication Research'],
   'cta.eyebrow': ['함께하기', 'Get involved'],
   'cta.title': ['데이터로 지역과 사회의 질문에 답할 동료를 찾습니다', 'Looking for partners to answer local and social questions with data'],
   'cta.text': ['공동 연구, 산학 협력, 연구 참여, 객원연구원 문의를 기다립니다.', 'We welcome joint research, industry partnerships, study participants and visiting researchers.'],
@@ -25,7 +25,7 @@ const P = {
   'page.people.lede': ['연구소 참여 교수와 객원연구원입니다. 이름을 누르면 자세한 소개를 볼 수 있습니다.', 'Participating faculty and visiting researchers. Select a name for details.'],
   'page.publications.title': ['연구 성과', 'Publications'],
   'page.publications.lede': ['논문, 학술대회 발표, 보고서를 모았습니다. 모든 항목에 쉬운 요약이 있습니다.', 'Papers, conference talks and reports. Every item has a plain-language summary.'],
-  'page.news.title': ['소식', 'News'],
+  'page.news.title': ['소식·공지사항', 'News & notices'],
   'page.news.lede': ['연구소 소식, 행사, 언론 보도와 수상 소식입니다.', 'Lab news, events, media coverage and awards.'],
   'page.news-item.title': ['소식', 'News'],
   'page.news-item.lede': ['', ''],
@@ -78,6 +78,12 @@ const P = {
   'pub.type.report': ['보고서', 'Report'],
   'pub.type.book': ['단행본', 'Book'],
   'pub.type.chapter': ['북 챕터', 'Book chapter'],
+  'news.category.notice': ['공지사항', 'Notices'],
+  'admin.login': ['관리자 로그인', 'Admin login'],
+  'news.writeNotice': ['공지사항 작성', 'Write a notice'],
+  'news.writeNews': ['소식 작성', 'Write news'],
+  'news.noNotices': ['등록된 공지사항이 없습니다.', 'No notices have been posted.'],
+  'news.all': ['전체 소식·공지사항', 'All news & notices'],
   'news.category.news': ['연구소 소식', 'Lab news'],
   'news.category.event': ['행사', 'Event'],
   'news.category.media': ['언론 보도', 'In the media'],
@@ -239,6 +245,22 @@ const P = {
   'chart.stat': ['주요 수치', 'Key numbers'],
 
   // home
+  'home.carousel': ['슬라이드쇼', 'carousel'],
+  'home.slide': ['슬라이드', 'slide'],
+  'home.slidePosition': ['전체 {total}개 중 {n}번째', '{n} of {total}'],
+  'home.showSlide': ['슬라이드 보기: {title}', 'Show slide: {title}'],
+  'home.prevSlide': ['이전 슬라이드', 'Previous slide'],
+  'home.nextSlide': ['다음 슬라이드', 'Next slide'],
+  'home.pauseSlides': ['자동 전환 일시정지', 'Pause autoplay'],
+  'home.playSlides': ['자동 전환 재생', 'Resume autoplay'],
+  'home.illustration': ['주제 일러스트', 'Topic illustration'],
+  'home.aboutInstitute': ['연구소 소개', 'About the institute'],
+  'home.selectedPubs': ['주요 연구 성과', 'Selected publications'],
+  'home.allPubs': ['성과 모두 보기', 'All publications'],
+  'home.collaboration': ['국내외 연구협력', 'Research collaboration'],
+  'home.partnerships': ['협력 네트워크', 'Research partnerships'],
+  'home.collaborate': ['공동연구 문의', 'Collaborate with us'],
+  'home.allTools': ['데이터·도구 보기', 'Explore data & tools'],
   'home.ourResearch': ['우리 연구 보기', 'Our research'],
   'home.learnMore': ['자세히 보기', 'Learn more'],
   'home.kicker.project': ['연구 프로젝트', 'Research project'],
@@ -349,7 +371,6 @@ const P = {
   'people.alumniNow': ['현재', 'Now'],
 
   // news
-  'news.all': ['전체 소식', 'All news'],
   'news.noUpcoming': ['예정된 행사가 없습니다.', 'No upcoming events.'],
 
   // join
