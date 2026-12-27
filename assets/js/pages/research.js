@@ -49,7 +49,7 @@ function build(root) {
         h('div', { class: 'prose' }, paras(a.description)),
         ps.length ? h('ul', null, ps.map((p) => h('li', null, lt('a', { href: projectHref(p.id) }, p.title)))) : h('p', { class: 'muted' }, t('research.noProjects')));
     }),
-    h('p', { class: 'plain-box' }, t('research.openScienceNote') + ' ', h('a', { href: 'data-tools.html#open-science' }, t('research.openScienceLink'))));
+    D.tools.length > 0 && h('p', { class: 'plain-box' }, t('research.openScienceNote') + ' ', h('a', { href: 'data-tools.html#open-science' }, t('research.openScienceLink'))));
 
   root.append(h('div', { class: 'container' }, projects, areasSec));
   update(false);

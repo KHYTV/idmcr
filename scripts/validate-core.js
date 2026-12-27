@@ -133,7 +133,7 @@
       if (value === null || value === undefined || value === '') { if (!nullable) E(file, id, field, '필수 참조가 없습니다', 'Required reference missing'); return; }
       refCheck(file, id, field, [value], target);
     }
-    function imgRef(file, id, field, path) { if (path) refs.push({ file: file, id: id, field: field, path: path }); }
+    function imgRef(file, id, field, path) { if (path && !/^https:\/\/[a-z0-9.-]+\.jbnu\.ac\.kr\//.test(path)) refs.push({ file: file, id: id, field: field, path: path }); }
 
     var areas = collection('areas'), tags = collection('tags'), people = collection('people'), projects = collection('projects'),
       pubs = collection('publications'), tools = collection('tools'), news = collection('news'), opps = collection('opportunities'), figs = collection('figures');
@@ -261,7 +261,8 @@
       ['name', 'tagline', 'mission', 'affiliation', 'address', 'license'].forEach(function (k) { checkL(f, '', site, k, true); });
       checkLP(f, '', site, 'intro');
       if (!validDate(site.updated)) E(f, '', 'updated', 'updated는 YYYY-MM-DD 형식입니다', 'updated must be YYYY-MM-DD');
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(site.email || '')) E(f, '', 'email', '대표 이메일이 필요합니다', 'Lab email required');
+      // Blank until the institute decides on a public address; the site hides email links meanwhile.
+      if (site.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(site.email)) E(f, '', 'email', '이메일 형식이 아닙니다', 'Invalid email');
       if (site.director) refOne(f, '', 'director.person', site.director.person, 'people', false);
       if (site.testimonial) refOne(f, '', 'testimonial.person', site.testimonial.person, 'people', true);
       if (site.featured) refOne(f, '', 'featured.project', site.featured.project, 'projects', true);

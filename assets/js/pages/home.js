@@ -83,12 +83,6 @@ const PUB_COVERS = {
   '2026-lee-sulbang': { stem: 'sulbang', alt: { ko: '술병과 잔, 안주가 나오는 영상 화면이 음식, 관계, 음악, 감정, 대화, 시청을 뜻하는 그림과 선으로 이어진 삽화', en: 'Illustration of a video showing a bottle, glasses and a snack, linked by lines to icons for food, relationships, music, emotion, conversation and viewing' } }
 };
 const SLIDE_COVERS = {
-  'health-misinfo-trust': 'health',
-  'feed-audit': 'platforms',
-  'chart-literacy': 'dataviz',
-  'climate-frames': 'extra-3',
-  '2026-12-05-winter-symposium': 'extra-2',
-  '2026-11-20-paper-published': 'methods',
   '2026-11-11-miracle-project': 'default'
 };
 const NEWS_COVERS = { notice: 'default', event: 'extra-2', award: 'extra-4', media: 'misinfo', news: 'methods' };
@@ -252,13 +246,12 @@ function build(root, D) {
 
   // Publications and news deliberately use different visual treatments.
   const byDate = (a, b) => String(b.date || '').localeCompare(String(a.date || ''));
-  const pubs = [...D.publications].sort((a, b) =>
-    Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || b.year - a.year || byDate(a, b)).slice(0, 4);
-  const news = [...D.news].sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)) || byDate(a, b)).slice(0, 4);
-  const publicationRows = pubs.map(p => h('article', { class: 'home-publication' },
-    h('p', { class: 'home-meta' }, lt('span', { class: 'home-venue' }, p.venue || { ko: t('pub.type.' + p.type), en: t('pub.type.' + p.type) }),
-      h('span', { class: 'mono' }, p.year), exampleBadge(p)),
-    h('h3', null, lt('a', { href: pubHref(p.id) }, p.title))));
+  const pubYears = [...new Set(D.publications.map(p => p.year))].sort((a, b) => b - a);
+  const news = [...D.news].sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)) || byDate(a, b)).slice(0, 6);
+  const publicationRow = p => h('article', { class: 'home-publication' },
+    h('p', { class: 'home-meta' }, lt('span', { class: 'home-venue' }, p.venue || { ko: t('pub.type.' + p.type), en: t('pub.type.' + p.type) }), exampleBadge(p)),
+    h('h4', null, lt('a', { href: pubHref(p.id) }, p.title)),
+    h('p', { class: 'home-publication__authors' }, authorList(p.authors, D.peopleById)));
   const newsRows = news.map(n => {
     const external = n.category === 'media' && !!n.externalUrl;
     return h('article', { class: ['home-news-row', n.image && 'home-news-row--photo'] },
@@ -268,13 +261,15 @@ function build(root, D) {
       h('h3', null, lt('a', { href: external ? n.externalUrl : newsHref(n.id), ...(external ? { target: '_blank', rel: 'noopener', class: 'ext' } : {}) }, n.title),
         external && h('span', { class: 'visually-hidden' }, ' ' + t('a11y.newTab')))));
   });
-  const outputs = h('div', { class: 'section home-outputs' }, h('div', { class: 'container home-outputs__grid' },
+  const outputs = h('div', { class: 'section home-outputs' }, h('div', { class: 'container' },
     h('section', { 'aria-labelledby': 'home-pubs-title' },
       homeHead('home-pubs-title', t('home.selectedPubs'), 'publications.html', t('home.allPubs')),
-      publicationRows.length ? h('div', { class: 'home-list' }, publicationRows) : h('p', { class: 'muted' }, t('state.empty'))),
-    h('section', { 'aria-labelledby': 'home-news-title' },
+      pubYears.length ? pubYears.map(y => h('div', { class: 'home-pub-year' },
+        h('h3', null, String(y)),
+        h('div', { class: 'home-pub-list' }, D.publications.filter(p => p.year === y).sort(byDate).map(publicationRow)))) : h('p', { class: 'muted' }, t('state.empty'))),
+    h('section', { class: 'home-news', 'aria-labelledby': 'home-news-title' },
       homeHead('home-news-title', t('home.news'), 'news.html', t('home.allNews')),
-      newsRows.length ? h('div', { class: 'home-list' }, newsRows) : h('p', { class: 'muted' }, t('state.empty')))));
+      newsRows.length ? h('div', { class: 'home-news-list' }, newsRows) : h('p', { class: 'muted' }, t('state.empty')))));
 
   // The research cluster is optional content, managed alongside the institute's profile.
   const jointPapers = (site.miracle?.publications || []).map(id => D.publicationsById.get(id)).filter(Boolean);
@@ -303,11 +298,11 @@ function build(root, D) {
 
   // Preserve the existing data/tools path without mixing assets into news.
   const tool = [...D.tools].sort((a, b) => String(b.released).localeCompare(String(a.released)))[0];
-  const resources = h('section', { class: 'section home-resources', 'aria-labelledby': 'home-resources-title' },
+  const resources = tool && h('section', { class: 'section home-resources', 'aria-labelledby': 'home-resources-title' },
     h('div', { class: 'container home-resources__inner' },
       h('div', null, h('h2', { id: 'home-resources-title' }, t('home.tools')),
         h('p', null, t('home.toolsNote'))),
-      tool && h('div', { class: 'home-resources__item' },
+      h('div', { class: 'home-resources__item' },
         h('p', { class: 'home-meta' }, t('home.kicker.tool'), exampleBadge(tool)),
         lt('a', { href: 'data-tools.html#tool-' + encodeURIComponent(tool.id) }, tool.name)),
       h('a', { class: 'btn btn--secondary', href: 'data-tools.html' }, t('home.allTools'), h('span', { 'aria-hidden': 'true' }, ' →'))));
@@ -315,7 +310,7 @@ function build(root, D) {
   // Participation box (studies recruiting now) + positions
   const studies = D.opportunities.filter((o) => o.kind === 'study' && isOpen(o));
   const positions = D.opportunities.filter((o) => o.kind === 'position' && isOpen(o));
-  const join = h('section', { class: 'section home-join', 'aria-labelledby': 'join-title' }, h('div', { class: 'container join-grid' },
+  const join = (studies.length || positions.length) > 0 && h('section', { class: 'section home-join', 'aria-labelledby': 'join-title' }, h('div', { class: 'container join-grid' },
     h('div', { class: 'join-box' },
       h('h2', { id: 'join-title' }, t('home.participate')),
       h('p', null, t('home.participateText')),
@@ -330,7 +325,7 @@ function build(root, D) {
       h('p', null, positions.length ? t('home.recruitOpenText', { n: positions.length }) : t('home.recruitClosedText')),
       positions.length
         ? h('a', { class: 'btn btn--secondary', href: 'join.html#positions' }, t('home.recruitCta'))
-        : h('a', { class: 'btn btn--secondary', href: mailto(site.email, t('mail.apply')) }, t('home.recruitClosedCta')))));
+        : site.email && h('a', { class: 'btn btn--secondary', href: mailto(site.email, t('mail.apply')) }, t('home.recruitClosedCta')))));
 
   root.append(...[hero, researchAreas, featuredResearch, outputs, miracle, resources, join].filter(Boolean));
 }

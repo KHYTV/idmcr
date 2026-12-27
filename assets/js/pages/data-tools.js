@@ -22,17 +22,13 @@ export async function render(ctx) {
 function state() { const p = getParams(); return { kind: new Set(getList(p, 'kind')), access: new Set(getList(p, 'access')) }; }
 
 function build(root) {
+  if (!D.tools.length) { root.append(h('div', { class: 'container section' }, emptyState(t('dt.none')))); return; }
   chipsEl = h('div', { class: 'filter-bar' });
   resultsEl = h('div');
-  const principles = [1, 2, 3, 4].map((i) => h('div', { class: 'principle' }, h('h3', null, t(`dt.p${i}.title`)), h('p', null, t(`dt.p${i}.text`))));
   root.append(h('div', { class: 'container' },
     h('section', { class: 'section', 'aria-labelledby': 'tools-title' }, sectionHead(t('dt.list'), null, 'h2', 'tools-title'), chipsEl, resultsEl),
     h('section', { id: 'open-science', class: 'section', 'aria-labelledby': 'os-title' },
-      sectionHead(t('dt.openScience'), null, 'h2', 'os-title'),
-      h('p', { class: 'prose' }, t('dt.openScienceLede')),
-      h('div', { class: 'principles' }, principles),
-      h('h3', null, t('dt.preregTitle')), h('p', { class: 'prose' }, t('dt.preregText')),
-      h('h3', { id: 'use' }, t('dt.use')), h('p', { class: 'prose' }, t('dt.useText')))));
+      sectionHead(t('dt.use'), null, 'h2', 'os-title'), h('p', { class: 'prose' }, t('dt.useText')))));
   update(false);
 }
 

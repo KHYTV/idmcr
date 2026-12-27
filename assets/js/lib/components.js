@@ -35,6 +35,10 @@ export function accessChip(access) {
 
 export function avatar(person, areasById, cls = '') {
   const area = areasById && person.areas && areasById.get(person.areas[0]);
+  if (person.photo) return h('span', { class: ('avatar avatar--photo ' + cls).trim(), 'aria-hidden': 'true' },
+    h('img', { src: person.photo, alt: '', loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer', on: { error: (e) => e.currentTarget.remove() } }));
+  // Portrait size without a photo stays blank; small stacks keep the initial so people can be told apart.
+  if (!cls) return h('span', { class: 'avatar avatar--blank', 'aria-hidden': 'true' });
   return h('span', { class: ('avatar ' + cls).trim(), 'data-initial': person.initials || '', 'data-area': area ? area.color : null, 'aria-hidden': 'true' });
 }
 

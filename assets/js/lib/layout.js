@@ -233,12 +233,12 @@ function renderFooter() {
       h('p', { class: 'cta-band__text' }, t('cta.text'))),
     h('div', { class: 'cta-band__actions' },
       h('a', { class: 'btn btn--pill btn--light', href: 'join.html' }, t('cta.join'), h('span', { 'aria-hidden': 'true' }, ' →')),
-      h('a', { class: 'btn btn--pill btn--ghost-light', href: mailto(site.email) }, t('cta.contact'))))) : null;
+      site.email ? h('a', { class: 'btn btn--pill btn--ghost-light', href: mailto(site.email) }, t('cta.contact')) : null))) : null;
 
   // 1. local footer (light): lockup + action, link columns, contact line
   const head = h('div', { class: 'footer-local__head' }, lockup('brand--footer'));
   const menuCta = S.menu && S.menu.cta;
-  if (menuCta) head.append(lt('a', { class: 'btn btn--primary btn--pill', href: menuCta.href }, menuCta.label));
+  if (menuCta && ctaVisible()) head.append(lt('a', { class: 'btn btn--primary btn--pill', href: menuCta.href }, menuCta.label));
   const local = h('div', { class: 'footer-local' }, h('div', { class: 'container' }, head));
   if (S.menu) {
     const nav = h('nav', { class: 'footer__nav', 'aria-label': t('a11y.footerNav') });
@@ -253,7 +253,7 @@ function renderFooter() {
     local.firstChild.append(nav);
   }
   local.firstChild.append(h('p', { class: 'footer-local__contact' },
-    lt('span', null, site.address), ' · ', h('a', { href: mailto(site.email) }, site.email), ' · ', h('a', { href: 'about.html#contact' }, t('footer.directions'))));
+    lt('span', null, site.address), ' · ', site.email ? [h('a', { href: mailto(site.email) }, site.email), ' · '] : null, h('a', { href: 'about.html#contact' }, t('footer.directions'))));
 
   // 2. global footer (dark): university logo + utility links + legal lines
   const legal = h('div', { class: 'footer-global__links' });

@@ -32,20 +32,18 @@ function build(root, D) {
     ['history', t('about.history'), [h('ol', { class: 'timeline' }, s.history.map((x) => h('li', null, h('span', { class: 'year' }, String(x.year)), lt('span', null, x.text))))]],
     s.facilities && ['facilities', t('about.facilities'), [
       table(t('about.facilities'), [t('about.col.use'), t('about.col.place'), t('about.col.area'), t('about.col.note')], s.facilities.map((x) => [x.use, x.place, x.area, x.note]))]],
-    ['director', t('about.director'), [h('blockquote', { class: 'quote' }, paras(s.director.message),
-      // no real name under a message that is still an example
-      director && !/^\[(예시|Example)\]/.test((s.director.message.ko || [])[0] || '') ? h('footer', null, '— ', t('about.directorAttr', { name: tr(director.name) })) : null)]],
-    ['ethics', t('about.ethics'), [
-      h('p', null, h('strong', null, s.ethics.irb)), ...paras(s.ethics.text),
+    s.director?.message && ['director', t('about.director'), [h('blockquote', { class: 'quote' }, paras(s.director.message),
+      director ? h('footer', null, '— ', t('about.directorAttr', { name: tr(director.name) })) : null)]],
+    s.ethics && ['ethics', t('about.ethics'), [
+      s.ethics.irb ? h('p', null, h('strong', null, s.ethics.irb)) : null, ...paras(s.ethics.text),
       s.participantEmail ? h('p', null, t('about.participantContact') + ': ', h('a', { href: mailto(s.participantEmail) }, s.participantEmail)) : null]],
     ['contact', t('about.contact'), [
       h('dl', { class: 'dl' },
         h('dt', null, t('about.address')), lt('dd', null, s.address),
-        h('dt', null, t('common.email')), h('dd', null, h('a', { href: mailto(s.email) }, s.email)),
+        s.email ? [h('dt', null, t('common.email')), h('dd', null, h('a', { href: mailto(s.email) }, s.email))] : null,
         s.phone ? [h('dt', null, t('about.phone')), h('dd', null, h('a', { href: 'tel:' + s.phone.replace(/[^+\d]/g, '') }, s.phone))] : null),
-      h('div', { class: 'map-box' }, icon('location'), h('p', null, t('about.mapBox'))),
       s.mapUrl ? h('p', null, externalLink(s.mapUrl, t('about.mapLink'))) : null]],
-    ['press', t('about.press'), [
+    (s.pressEmail || s.email) && ['press', t('about.press'), [
       h('p', null, t('about.pressText')),
       h('p', null, t('common.email') + ': ', h('a', { href: mailto(s.pressEmail || s.email, t('mail.press')) }, s.pressEmail || s.email)),
       h('h3', null, t('about.pressTopics')),

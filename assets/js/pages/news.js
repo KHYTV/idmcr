@@ -36,7 +36,7 @@ function build(root) {
   root.append(h('div', { class: 'container' },
     h('section', { class: 'section news-board', 'aria-labelledby': 'all-title' },
       h('div', { class: 'news-board__head' }, h('h2', { id: 'all-title' }, t('news.all')), h('div', { class: 'news-board__actions' }, writeNotice, writeNews)),
-      h('div', { class: 'filter-bar' }, search), chipsEl, resultsEl), upcomingEl));
+      h('div', { class: 'filter-bar' }, search), chipsEl, resultsEl), upcoming.length ? upcomingEl : null));
   update(false);
 }
 

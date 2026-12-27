@@ -36,7 +36,7 @@
             "en": "Director's message"
           },
           "href": "about.html#director",
-          "visible": true
+          "visible": false
         },
         {
           "id": "about-contact",
@@ -83,7 +83,7 @@
             "en": "Data & tools"
           },
           "href": "data-tools.html",
-          "visible": true
+          "visible": false
         },
         {
           "id": "research-open-science",
@@ -92,7 +92,7 @@
             "en": "Open science"
           },
           "href": "data-tools.html#open-science",
-          "visible": true
+          "visible": false
         }
       ]
     },
@@ -121,7 +121,7 @@
             "en": "Alumni"
           },
           "href": "people.html#alumni",
-          "visible": true
+          "visible": false
         }
       ]
     },
@@ -141,7 +141,7 @@
             "en": "Journal articles"
           },
           "href": "publications.html?type=journal",
-          "visible": true
+          "visible": false
         },
         {
           "id": "pub-conference",
@@ -150,7 +150,7 @@
             "en": "Conference papers"
           },
           "href": "publications.html?type=conference",
-          "visible": true
+          "visible": false
         },
         {
           "id": "pub-report",
@@ -159,7 +159,7 @@
             "en": "Reports"
           },
           "href": "publications.html?type=report",
-          "visible": true
+          "visible": false
         }
       ]
     },
@@ -179,7 +179,7 @@
             "en": "Notices"
           },
           "href": "news.html?category=notice",
-          "visible": true
+          "visible": false
         },
         {
           "id": "news-news",
@@ -188,7 +188,7 @@
             "en": "Lab news"
           },
           "href": "news.html?category=news",
-          "visible": true
+          "visible": false
         },
         {
           "id": "news-event",
@@ -197,7 +197,7 @@
             "en": "Events"
           },
           "href": "news.html?category=event",
-          "visible": true
+          "visible": false
         },
         {
           "id": "news-media",
@@ -215,7 +215,7 @@
             "en": "Awards"
           },
           "href": "news.html?category=award",
-          "visible": true
+          "visible": false
         }
       ]
     },
@@ -235,7 +235,7 @@
             "en": "Prospective students"
           },
           "href": "join.html#students",
-          "visible": true
+          "visible": false
         },
         {
           "id": "join-positions",
@@ -244,7 +244,7 @@
             "en": "Open positions"
           },
           "href": "join.html#positions",
-          "visible": true
+          "visible": false
         },
         {
           "id": "join-participate",
@@ -253,7 +253,7 @@
             "en": "Join a study"
           },
           "href": "join.html#participate",
-          "visible": true
+          "visible": false
         },
         {
           "id": "join-collaborate",
@@ -309,7 +309,7 @@
             "en": "Research ethics"
           },
           "href": "about.html#ethics",
-          "visible": true
+          "visible": false
         },
         {
           "id": "foot-contact",
@@ -354,7 +354,7 @@
             "en": "Data & tools"
           },
           "href": "data-tools.html",
-          "visible": true
+          "visible": false
         },
         {
           "id": "foot-news",
@@ -381,7 +381,7 @@
             "en": "Open positions"
           },
           "href": "join.html#positions",
-          "visible": true
+          "visible": false
         },
         {
           "id": "foot-participate",
@@ -390,7 +390,7 @@
             "en": "Join a study"
           },
           "href": "join.html#participate",
-          "visible": true
+          "visible": false
         },
         {
           "id": "foot-collaborate",
@@ -408,7 +408,7 @@
             "en": "Stay updated"
           },
           "href": "join.html#newsletter",
-          "visible": true
+          "visible": false
         }
       ]
     }
