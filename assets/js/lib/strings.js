@@ -256,6 +256,8 @@ const P = {
   'home.nextSlide': ['다음 슬라이드', 'Next slide'],
   'home.pauseSlides': ['자동 전환 일시정지', 'Pause autoplay'],
   'home.playSlides': ['자동 전환 재생', 'Resume autoplay'],
+  'home.referencePhoto': ['참고 사진 ↗', 'Reference photo ↗'],
+  'home.referencePhotoNote': ['주제 참고 사진입니다. 실제 연구 또는 행사 사진이 아닙니다. 원본 보기 (새 창)', 'Topic reference photograph, not an actual research or event photograph. View the original (new tab).'],
   'home.illustration': ['주제 일러스트', 'Topic illustration'],
   'home.aboutInstitute': ['연구소 소개', 'About the institute'],
   'home.selectedPubs': ["연구 성과", "Publications"],

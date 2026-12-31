@@ -5,6 +5,7 @@ import { dataUrl, resolve } from './data.js';
 import { projectHref, newsHref, personHref, pubHref } from './url.js';
 import { NEW_BADGE_DAYS } from './config.js';
 import { toolApa, toolBibtex } from './cite.js';
+import { STOCK_PHOTOS } from './stock-photos.js';
 
 /* ---------- badges ---------- */
 export const exampleBadge = (item) => (item && item.placeholder ? h('span', { class: 'badge badge--example' }, t('badge.example')) : null);
@@ -178,6 +179,25 @@ export function thumb(area) {
     h('div', { class: 'thumb__bars' }, h('span'), h('span'), h('span')));
 }
 
+// Uploaded institute photos take priority over topic-specific reference photography.
+export const stockPhoto = item => item && !item.image ? STOCK_PHOTOS[item.id] || null : null;
+export const photoPath = item => item?.image || stockPhoto(item)?.path || null;
+export const photoAlt = item => tr(item?.image ? item.imageAlt : stockPhoto(item)?.alt) || '';
+
+export function photoCredit(item, cls = 'visual-cover__label') {
+  const photo = stockPhoto(item);
+  return photo ? h('a', { class: [cls, 'stock-photo-credit'], href: photo.source, target: '_blank',
+    rel: 'noopener noreferrer', title: t('home.referencePhotoNote'), 'aria-label': t('home.referencePhotoNote') },
+    t('home.referencePhoto')) : null;
+}
+
+export function detailPhoto(item) {
+  const src = photoPath(item);
+  if (!src) return null;
+  const img = h('img', { class: 'detail-cover', src, alt: photoAlt(item), decoding: 'async' });
+  return stockPhoto(item) ? h('div', { class: 'detail-photo' }, img, photoCredit(item, 'detail-photo__credit')) : img;
+}
+
 // Use the institute's existing thematic illustrations, never imply these are event photos.
 const AREA_COVERS = { 'digital-media': 'misinfo', 'local-public': 'extra-1', environment: 'extra-3' };
 const AWARD_COVERS = {
@@ -189,13 +209,14 @@ const AWARD_COVERS = {
 const NEWS_COVERS = { notice: 'default', news: 'methods', event: 'extra-2', award: 'extra-4', media: 'platforms' };
 export function visualCover(item, type = 'project') {
   const stem = 'assets/img/covers/' + (type === 'news' ? AWARD_COVERS[item.id] || NEWS_COVERS[item.category] || 'default' : AREA_COVERS[item.areas?.[0]] || 'default');
-  const img = item.image
-    ? h('img', { src: item.image, alt: tr(item.imageAlt) || '', loading: 'lazy', decoding: 'async' })
+  const src = photoPath(item);
+  const img = src
+    ? h('img', { src, alt: photoAlt(item), loading: 'lazy', decoding: 'async' })
     : h('picture', null,
       h('source', { type: 'image/webp', srcset: [400,800,1200].map(w => stem+'-'+w+'.webp '+w+'w').join(', '), sizes: '(min-width: 768px) 50vw, 100vw' }),
       h('img', { src: stem + '-800.jpg', alt: '', loading: 'lazy', decoding: 'async' }));
   return h('div', { class: 'thumb thumb--photo visual-cover' }, img,
-    !item.image && h('span', { class: 'visual-cover__label' }, t('home.illustration')));
+    photoCredit(item) || (!src && h('span', { class: 'visual-cover__label' }, t('home.illustration'))));
 }
 
 export function newsCard(n, D, level = 'h3') {
@@ -241,6 +262,9 @@ const STUDY_COVERS = {
   '2024-kim-party-favorability': 'dataviz'
 };
 export function publicationCover(p) {
+  const src = photoPath(p);
+  if (src) return h('div', { class: 'research-cover' },
+    h('img', { src, alt: photoAlt(p), loading: 'lazy', decoding: 'async' }), photoCredit(p));
   const stem = 'assets/img/covers/' + (STUDY_COVERS[p.id] || 'default');
   const sizes = '(min-width: 1320px) 628px, (min-width: 760px) 48vw, 100vw';
   const srcset = ext => [400, 800, 1200].map(w => stem + '-' + w + '.' + ext + ' ' + w + 'w').join(', ');
