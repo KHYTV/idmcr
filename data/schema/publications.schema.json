@@ -65,6 +65,11 @@
               }
             }
           },
+          "summarySource": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
           "summary": {
             "type": "object",
             "required": [

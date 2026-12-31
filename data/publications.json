@@ -41,8 +41,8 @@
       "preregistration": "",
       "openAccess": false,
       "summary": {
-        "ko": "유튜브 '술방' 영상 1,012편을 분석했습니다. 술은 음식, 관계, 여가 같은 일상 이야기 속에 자연스럽게 섞여 나왔고, 방송사 예능 채널이 추천망의 중심에 있었습니다.",
-        "en": "An analysis of 1,012 Korean YouTube drinking-broadcast (sulbang) videos. Alcohol was woven into everyday stories about food, relationships and leisure, and mainstream entertainment channels sat at the centre of the network."
+        "ko": "한국 유튜브 술방 영상 1,012편의 추천 네트워크, 자막 및 댓글을 분석했다. 주요 예능 채널이 추천망의 중심을 차지했고, 음주는 음식·관계·여가·감정 등 일상의 맥락에서 표현됐다. 댓글에서도 출연자와의 친밀감이 나타나 음주 문화의 사회적 정상화를 고려한 미디어 정책의 필요성을 제기한다.",
+        "en": "This study examines recommendations, transcripts and comments across 1,012 Korean YouTube drinking broadcasts. Major entertainment channels occupied central positions in recommendation networks, while drinking was situated within everyday themes of food, relationships, leisure and emotion. Viewers' expressions of affinity with performers highlight the importance of addressing the social normalisation of alcohol in media policy."
       },
       "abstract": null,
       "areas": [
@@ -52,7 +52,8 @@
       "tags": [],
       "bibtexOverride": null,
       "featured": true,
-      "placeholder": false
+      "placeholder": false,
+      "summarySource": "https://pubmed.ncbi.nlm.nih.gov/41711271/"
     },
     {
       "id": "2026-lee-digital-choices",
@@ -90,8 +91,8 @@
       "preregistration": "",
       "openAccess": false,
       "summary": {
-        "ko": "스마트폰 앱 이용 패턴으로 이용자의 심리사회적 특성을 유형별로 살펴본 연구입니다.",
-        "en": "A study that maps users’ psychosocial profiles through their smartphone app usage patterns."
+        "ko": "이용자 523명의 스마트폰 앱 이용 자료를 군집화하고 분노·우울·자존감 지표를 비교했다. 앱 이용 유형에 따라 심리사회적 특성이 달랐으며, 생산성·건강 관련 앱 이용 유형은 상대적으로 긍정적인 특성을 보였다. 앱 사용 패턴을 활용한 디지털 행동과 심리적 안녕의 연관성 탐색 가능성을 제시한다.",
+        "en": "The study clusters smartphone app use among 523 participants and compares profiles of anger, depression and self-esteem. Psychosocial characteristics differed by app-use repertoire, with more favourable profiles among groups oriented towards productivity and health. The findings illustrate how digital behaviour can help explore patterns of psychological well-being without establishing causal or diagnostic relationships."
       },
       "abstract": null,
       "areas": [
@@ -101,7 +102,8 @@
       "tags": [],
       "bibtexOverride": null,
       "featured": false,
-      "placeholder": false
+      "placeholder": false,
+      "summarySource": "https://pubmed.ncbi.nlm.nih.gov/41862064/"
     },
     {
       "id": "2026-you-harassed",
@@ -139,8 +141,8 @@
       "preregistration": "",
       "openAccess": false,
       "summary": {
-        "ko": "한국 기자 2,011명의 조사 자료를 분석했습니다. 온라인 괴롭힘은 물질적 만족과 일의 가치에 대한 만족을 모두 낮췄고, 조직의 지원이 직무 만족과 가장 크게 관련됐습니다.",
-        "en": "Survey data from 2,011 Korean journalists show that digital harassment is linked to lower material and value-based job satisfaction, and that organisational support is the strongest predictor of satisfaction."
+        "ko": "2023년 한국 기자 2,011명의 조사 자료로 온라인·오프라인 괴롭힘과 직무 만족의 관계를 분석했다. 온라인 괴롭힘은 물질적·가치적 만족 모두와 부적 관련을 보였고, 오프라인 괴롭힘은 물질적 만족과 관련됐다. 조직 지원은 직무 만족의 가장 강력한 긍정적 예측요인으로 나타났다.",
+        "en": "Using the 2023 Korean Journalists Survey (n=2,011), this study examines digital and offline harassment, coping and occupational satisfaction. Digital harassment was negatively associated with both material and value-related satisfaction, whereas offline harassment was associated with material satisfaction. Organisational support emerged as the strongest positive predictor, underscoring the importance of newsroom-level responses."
       },
       "abstract": null,
       "areas": [
@@ -150,7 +152,8 @@
       "tags": [],
       "bibtexOverride": null,
       "featured": true,
-      "placeholder": false
+      "placeholder": false,
+      "summarySource": "https://www.tandfonline.com/doi/full/10.1080/17512786.2026.2648681"
     },
     {
       "id": "2026-kang-harassment",
@@ -188,8 +191,8 @@
       "preregistration": "",
       "openAccess": false,
       "summary": {
-        "ko": "기자 개인의 대처만으로는 직무 만족이 높아지지 않았고, 조직의 적극적인 지원이 중요했습니다. 여성 기자는 온라인 괴롭힘을, 남성 기자는 대면 충돌을 더 많이 겪었습니다.",
-        "en": "Individual coping did not raise journalists’ job satisfaction; active organisational support mattered. Women reported more online harassment, men more face-to-face confrontation."
+        "ko": "한국 기자 2,011명을 대상으로 괴롭힘 경험과 대처, 직무 만족의 관계 및 조직 지원의 조절 역할을 분석했다. 개인의 대처가 만족을 높이지는 않았지만 적극적인 조직 지원은 부정적 연관성을 완화했다. 여성 기자는 온라인 괴롭힘, 남성 기자는 대면 괴롭힘을 더 많이 경험하는 차이도 나타났다.",
+        "en": "Drawing on survey responses from 2,011 Korean journalists, the study investigates harassment, coping, job satisfaction and the moderating role of organisational support. Individual coping was not associated with greater job satisfaction, but active organisational support mitigated adverse relationships. Women reported more online harassment and men more face-to-face harassment, suggesting the need for gender-sensitive support."
       },
       "abstract": null,
       "areas": [
@@ -199,7 +202,8 @@
       "tags": [],
       "bibtexOverride": null,
       "featured": false,
-      "placeholder": false
+      "placeholder": false,
+      "summarySource": "https://www.tandfonline.com/doi/full/10.1080/1461670X.2026.2643759"
     },
     {
       "id": "2026-you-home-shopping",
@@ -240,8 +244,8 @@
       "preregistration": "",
       "openAccess": false,
       "summary": {
-        "ko": "홈쇼핑 이용 경험자 382명에게 두 방송을 보여 주고 비교했습니다. 생방송과 화면비율 규제에 관련된 서비스 평가에서 데이터홈쇼핑과 TV홈쇼핑 사이에 뚜렷한 차이가 없었습니다.",
-        "en": "In a study of 382 home-shopping users, ratings of data and TV home shopping did not differ significantly on service factors tied to live-broadcast and screen-ratio rules."
+        "ko": "홈쇼핑 이용자 382명에게 동일 상품의 데이터홈쇼핑·TV홈쇼핑 방송을 제시하고 비교했다. 생방송 편성과 화면비율에 관한 서비스 평가에서 두 유형 간 통계적으로 유의한 차이가 확인되지 않았다. 이용자 관점의 실증 결과를 바탕으로 기술적 특성을 반영한 규제 정비를 제안한다.",
+        "en": "An experiment with 382 home-shopping users compares data home shopping and TV home shopping featuring the same products. Evaluations related to live programming and screen-ratio rules showed no statistically significant difference between the two services. The study contributes evidence from viewers to discussions of regulation tailored to service technologies."
       },
       "abstract": null,
       "areas": [
@@ -251,7 +255,8 @@
       "tags": [],
       "bibtexOverride": null,
       "featured": false,
-      "placeholder": false
+      "placeholder": false,
+      "summarySource": "https://ksmca.or.kr/sub_html/sub_paper_search1.html?Page=1&code=480631&issue=&journal=1&pageNm=article&searchType=&searchValue=&year="
     },
     {
       "id": "2026-lee-ai-policy",
@@ -289,8 +294,8 @@
       "preregistration": "",
       "openAccess": true,
       "summary": {
-        "ko": "2022년 11월부터 2025년 7월까지 인공지능 정책 기사 12,572건을 분석했습니다. 2025년에 보도가 크게 늘었고, 기술주권과 국가 전략을 다룬 내용이 가장 많았습니다.",
-        "en": "An analysis of 12,572 news articles on AI policy (November 2022 to July 2025). Coverage surged in 2025, led by technological sovereignty and national strategy."
+        "ko": "생성형 AI 확산 이후 국내 인공지능 정책 기사 12,572건을 BERTopic으로 분석해 15개 토픽과 5개 정책 프레임을 도출했다. 2025년 정부 주도 정책 보도가 급증했고 기술주권·인프라와 국가 전략·거버넌스가 주요 의제로 부상했다. AI 정책 담론의 변화와 언론의 역할을 조명한다.",
+        "en": "This study uses BERTopic to analyse 12,572 Korean news articles about AI policy between November 2022 and July 2025. It identifies 15 topics organised into five policy frames. Coverage of government-led policy expanded sharply in 2025, with technological sovereignty, infrastructure, national strategy and governance prominent, revealing changes in public AI policy discourse."
       },
       "abstract": null,
       "areas": [
@@ -300,7 +305,8 @@
       "tags": [],
       "bibtexOverride": null,
       "featured": false,
-      "placeholder": false
+      "placeholder": false,
+      "summarySource": "https://k-knowledge.kr/srch/read.jsp?id=292896659"
     },
     {
       "id": "2026-du-virtual-influencers",
@@ -335,8 +341,8 @@
       "preregistration": "",
       "openAccess": true,
       "summary": {
-        "ko": "대학생 120명의 시선을 추적한 실험입니다. 가상 인플루언서는 눈길을 더 끄는 편이었지만, 광고 태도와 구매 의향은 대체로 사람 인플루언서 쪽이 더 높았습니다.",
-        "en": "An eye-tracking experiment with 120 students. Virtual influencers tended to draw more visual attention, but human influencers were generally linked to better ad attitudes and purchase intentions."
+        "ko": "동아시아 대학생 120명을 대상으로 인간·가상 인플루언서의 건강기능식품 광고를 시선추적 실험으로 비교했다. 가상 인플루언서는 시각적 주의를 더 끌었으나 인간 인플루언서는 대체로 광고 태도와 구매 의향에서 우세했다. 시각적 주의와 설득 효과가 반드시 일치하지 않음을 보여준다.",
+        "en": "An eye-tracking experiment with 120 East Asian university students compares human and virtual influencers in health supplement advertisements, varying endorser type and gender. Virtual influencers attracted greater visual attention, whereas human influencers generally generated more favourable advertising attitudes and purchase intentions. The results distinguish attention capture from persuasive effectiveness."
       },
       "abstract": null,
       "areas": [
@@ -346,7 +352,8 @@
       "tags": [],
       "bibtexOverride": null,
       "featured": true,
-      "placeholder": false
+      "placeholder": false,
+      "summarySource": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1692737/full"
     },
     {
       "id": "2025-lim-ai-announcer",
@@ -384,8 +391,8 @@
       "preregistration": "",
       "openAccess": false,
       "summary": {
-        "ko": "같은 아나운서의 육성과 AI 음성으로 뉴스 4건을 비교했습니다. AI는 음이 더 높고 소리가 강했으며, 사람은 말이 더 빠르고 쉼이 길었습니다.",
-        "en": "Comparing one announcer’s live voice with an AI voice trained on it across four news items: the AI voice was higher and stronger, while the human spoke faster with longer pauses."
+        "ko": "동일 아나운서의 실제 음성과 AI 음성으로 제작한 경성·연성 뉴스 4건을 음성 분석 프로그램 Praat로 비교했다. AI 음성은 음높이와 강도가 높았고 인간 음성은 발화 속도가 빠르고 휴지가 길었다. 뉴스 유형별 차이를 통해 자연스러운 AI 뉴스 전달을 위한 개선 방향을 제시한다.",
+        "en": "The study compares human and AI-generated versions of the same announcer across four hard- and soft-news items using Praat acoustic analysis. AI speech exhibited higher pitch and intensity; human speech was faster and used longer pauses. Differences across news genres offer implications for developing more natural AI-mediated news delivery."
       },
       "abstract": null,
       "areas": [
@@ -395,7 +402,8 @@
       "tags": [],
       "bibtexOverride": null,
       "featured": false,
-      "placeholder": false
+      "placeholder": false,
+      "summarySource": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003228916"
     },
     {
       "id": "2025-you-app-repertoire",
@@ -436,8 +444,8 @@
       "preregistration": "",
       "openAccess": false,
       "summary": {
-        "ko": "이용자 527명의 실제 앱 사용 기록을 분석해 앱 이용 유형 12가지를 찾았습니다. 유형은 성별, 연령, 소득에 따라 달랐습니다.",
-        "en": "Log data from 527 users revealed 12 distinct app repertoires, which varied with gender, age and income."
+        "ko": "스마트폰 이용자 527명의 로그 데이터에서 상위 316개 앱을 분석해 12가지 이용 레퍼토리를 도출했다. 이용 유형은 시간·비용 효율성과 업무·소비라는 두 차원으로 구분됐으며 연령 등 인구사회학적 특성에 따라 차이가 나타났다. 실제 행동 데이터 기반 모바일 미디어 이용 연구의 틀을 제시한다.",
+        "en": "Analysis of actual use logs for 527 smartphone users across 316 frequently used applications identifies 12 mobile app repertoires. Multidimensional scaling distinguishes time versus cost efficiency and work versus consumption. Repertoires vary by demographic characteristics, including age, illustrating the value of behavioural log data for studying mobile media use."
       },
       "abstract": null,
       "areas": [
@@ -447,7 +455,8 @@
       "tags": [],
       "bibtexOverride": null,
       "featured": false,
-      "placeholder": false
+      "placeholder": false,
+      "summarySource": "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12093633"
     },
     {
       "id": "2025-jung-asa-briggs",
@@ -479,8 +488,8 @@
       "preregistration": "",
       "openAccess": false,
       "summary": {
-        "ko": "영국 방송사를 쓴 역사학자 아사 브릭스가 '사물의 상호연결성'이라는 개념으로 미디어와 사회의 관계를 어떻게 연구했는지 살펴봤습니다.",
-        "en": "How Asa Briggs, historian of British broadcasting, used the idea of the “interconnectedness of things” to study media and society."
+        "ko": "영국 역사학자 아사 브릭스의 방송사 연구를 중심으로 '사물의 상호연결성' 개념이 미디어 사회문화사에 적용되는 방식을 탐색했다. 기록물·인터뷰·일기 등 다양한 사료와 신중한 역사적 해석을 검토해 방송과 사회의 상호관계를 통합적으로 이해하는 연구 방법의 의의를 살폈다.",
+        "en": "This historical study examines Asa Briggs's principle of interconnectedness through his five-volume history of British broadcasting. It considers his use of archives, interviews and diaries, and his caution when evidence is uncertain. The analysis clarifies the contribution of an integrated socio-cultural approach to understanding the relationship between media and society."
       },
       "abstract": null,
       "areas": [
@@ -490,7 +499,8 @@
       "tags": [],
       "bibtexOverride": null,
       "featured": false,
-      "placeholder": false
+      "placeholder": false,
+      "summarySource": "https://kci.go.kr/kciportal/landing/article.kci?arti_id=ART003175057"
     },
     {
       "id": "2024-you-talk-shows",
@@ -525,8 +535,8 @@
       "preregistration": "",
       "openAccess": false,
       "summary": {
-        "ko": "20대 대선 선거운동 기간에 방송된 종편 4사의 시사대담을 분석했습니다. 소재와 이슈의 편향은 일부 줄었지만, 논증의 합리성은 여전히 논쟁적이었습니다.",
-        "en": "A content analysis of current-affairs talk shows on four cable channels during the 20th presidential campaign. Topic bias had eased somewhat, but the soundness of arguments remained contentious."
+        "ko": "제20대 대선 기간 종합편성채널 4사의 시사대담을 대상으로 이슈, 논증 전략, 프로파간다 및 화행을 내용분석했다. 주제 편향은 일부 완화됐지만 권위·편승에 호소하는 논증과 사실·의견의 혼재 등 합리적 토론을 저해할 수 있는 요소가 확인됐다. 선거방송의 질적 평가 필요성을 제기한다.",
+        "en": "A content analysis of election-period talk shows on four Korean comprehensive programming channels examines issues, argumentation, propaganda techniques and speech acts. Some topic bias diminished, but appeals to authority or popular opinion and the mixing of fact and opinion remained concerns. The study calls for closer qualitative evaluation of election-related public discussion."
       },
       "abstract": null,
       "areas": [
@@ -536,7 +546,8 @@
       "tags": [],
       "bibtexOverride": null,
       "featured": false,
-      "placeholder": false
+      "placeholder": false,
+      "summarySource": "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003163908"
     },
     {
       "id": "2024-choi-b-grade",
@@ -580,8 +591,8 @@
       "preregistration": "",
       "openAccess": false,
       "summary": {
-        "ko": "지자체가 만든 B급 홍보영상의 효과를 대학생에게 시험했습니다. B급 느낌이 강할수록 정책에 대한 인지, 태도, 행동이 모두 낮아졌습니다.",
-        "en": "Testing local governments’ “B-grade” promotional videos with university students: the stronger the B-grade style, the lower the awareness, attitudes and behaviour."
+        "ko": "지방자치단체의 실제 정책 홍보영상에 나타난 B급 유머 코드의 광고 효과를 대학생을 대상으로 분석했다. 위계적 회귀분석 결과, B급 코드 인식이 강할수록 정책 관련 인지·태도·행동 지표가 낮게 나타났다. 정책 홍보에서 재미뿐 아니라 메시지의 목적과 표현 방식의 적합성을 고려해야 함을 시사한다.",
+        "en": "Using actual local-government promotional videos and university student responses, this study examines the effectiveness of unconventional, lowbrow humour in policy communication. Hierarchical regression links stronger perceptions of such humour to less favourable cognitive, attitudinal and behavioural outcomes. It highlights the need to match creative execution with communication objectives."
       },
       "abstract": null,
       "areas": [
@@ -591,7 +602,8 @@
       "tags": [],
       "bibtexOverride": null,
       "featured": false,
-      "placeholder": false
+      "placeholder": false,
+      "summarySource": "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003139750"
     },
     {
       "id": "2024-lee-screen-composition",
@@ -638,8 +650,8 @@
       "preregistration": "",
       "openAccess": true,
       "summary": {
-        "ko": "실험 참가자들은 두 홈쇼핑의 차이를 대체로 알아차리지 못했습니다. 시선은 데이터 홈쇼핑 화면에 더 갔지만, 쓰기 편하다는 평가는 TV홈쇼핑이 높았습니다.",
-        "en": "Most participants did not notice the difference between the two formats. Data home shopping drew more visual attention, but TV home shopping was rated easier to use."
+        "ko": "데이터홈쇼핑과 TV홈쇼핑의 화면 구성이 사용성·시각적 주의·광고 효과에 미치는 차이를 실험으로 분석했다. 이용자는 화면 차이를 뚜렷하게 인식하지 못했지만 분할된 데이터홈쇼핑 화면에 더 주의를 기울였으며, 사용성 평가는 TV홈쇼핑이 높았다. 이용자 경험 중심 화면 설계의 중요성을 보여준다.",
+        "en": "An experiment investigates differences in usability, visual attention and advertising effectiveness across data home-shopping and TV home-shopping screen layouts. Participants did not clearly recognise format differences, but directed more visual attention to fragmented data home-shopping screens and rated TV home shopping higher in usability. The results inform user-centred interface design."
       },
       "abstract": null,
       "areas": [
@@ -649,7 +661,8 @@
       "tags": [],
       "bibtexOverride": null,
       "featured": false,
-      "placeholder": false
+      "placeholder": false,
+      "summarySource": "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11933530"
     },
     {
       "id": "2024-wang-carbon-neutrality",
@@ -684,8 +697,8 @@
       "preregistration": "",
       "openAccess": true,
       "summary": {
-        "ko": "한국 기사 49,227건과 중국 기사 105,680건을 비교했습니다. 한국 언론은 주민의 관점에서, 중국 언론은 국가의 관점에서 탄소중립을 다루는 경향이 있었습니다.",
-        "en": "Comparing 49,227 Korean and 105,680 Chinese news articles: Korean media tended to cover carbon neutrality from residents’ perspective, Chinese media from the nation’s."
+        "ko": "한국과 중국의 탄소중립 언론보도를 빅데이터 기법으로 비교했다. 한국은 주민·지역 관점, 중국은 국가 관점이 두드러졌으며 양국에서 에너지·산업·경제·국제관계 의제가 강조되는 데 비해 환경 자체에 관한 논의는 상대적으로 제한적이었다. 탄소중립 커뮤니케이션의 국가별 특징과 개선 방향을 조명한다.",
+        "en": "This comparative big data study investigates carbon-neutrality news coverage in Korea and China. Korean reporting tended towards citizen and local perspectives, while Chinese reporting emphasised national perspectives. Energy, industry, business and international affairs were prominent, with environmental issues themselves relatively underrepresented. The comparison identifies implications for more balanced climate communication."
       },
       "abstract": null,
       "areas": [
@@ -695,7 +708,8 @@
       "tags": [],
       "bibtexOverride": null,
       "featured": false,
-      "placeholder": false
+      "placeholder": false,
+      "summarySource": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003098305"
     },
     {
       "id": "2024-park-metaverse-avatars",
@@ -730,8 +744,8 @@
       "preregistration": "",
       "openAccess": true,
       "summary": {
-        "ko": "Z세대 이용자를 면접해 메타버스 아바타에 문화 취향이 어떻게 드러나는지 살펴봤습니다. 부모와의 교류로 형성된 취향과 경제적 여건이 이용 방식에 영향을 주었습니다.",
-        "en": "Interviews with Generation Z users show how cultural tastes, shaped by interactions with parents, and economic circumstances influence avatars and activity in the metaverse."
+        "ko": "부르디외의 문화자본·취향 개념을 바탕으로 Z세대 메타버스 이용자를 심층면접하고 아바타 형성 방식을 탐색했다. 가정의 경제적 여건과 부모와의 문화적 교류는 이용자의 취향 및 아바타 표현과 관련됐다. 이상화·비전형·통합형 아바타를 통해 가상공간에서도 문화자본이 정체성 표현에 반영됨을 살폈다.",
+        "en": "Drawing on Bourdieu's concepts of cultural capital and taste, this qualitative study uses focus groups and individual interviews with Generation Z metaverse users. Economic circumstances and cultural interaction with parents were connected to avatar preferences. Idealised, unconventional and integrated avatar types illustrate how cultural capital and identity expression extend into virtual environments."
       },
       "abstract": null,
       "areas": [
@@ -741,7 +755,8 @@
       "tags": [],
       "bibtexOverride": null,
       "featured": false,
-      "placeholder": false
+      "placeholder": false,
+      "summarySource": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003097217"
     },
     {
       "id": "2024-jang-ott",
@@ -773,8 +788,8 @@
       "preregistration": "",
       "openAccess": false,
       "summary": {
-        "ko": "2019~2021년 한국미디어패널 자료를 분석했습니다. OTT는 케이블TV를 대체하는 관계였고, 와이파이 이용과는 함께 늘어나는 보완 관계였습니다.",
-        "en": "Using 2019–2021 Korean Media Panel data, the study finds that OTT services substitute for cable TV and complement Wi-Fi use."
+        "ko": "2019~2021년 한국미디어패널 자료를 활용해 OTT 이용과 기존 미디어 이용의 관계를 분석했다. OTT는 케이블TV와 대체 관계, 와이파이 이용과 보완 관계를 보였으며 IPTV와의 관계는 뚜렷하지 않았다. 콘텐츠 유형에 따른 차이도 나타나 플랫폼별 차별화 전략의 필요성을 제시한다.",
+        "en": "Using Korean Media Panel data from 2019 to 2021, the study examines longitudinal relationships between OTT and established media use. OTT showed a substitutive relationship with cable television and a complementary relationship with Wi-Fi use; its relationship with IPTV was unclear. Variation by content type suggests differentiated platform strategies."
       },
       "abstract": null,
       "areas": [
@@ -784,7 +799,8 @@
       "tags": [],
       "bibtexOverride": null,
       "featured": false,
-      "placeholder": false
+      "placeholder": false,
+      "summarySource": "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11762992"
     },
     {
       "id": "2024-choi-summit",
@@ -828,8 +844,8 @@
       "preregistration": "",
       "openAccess": false,
       "summary": {
-        "ko": "몽골의 주요 언론 세 곳이 2018년 정상회담을 어떻게 보도했는지 분석했습니다. 몽골 언론은 회담을 우호적으로 다뤘고, 북한보다 한국과 미국의 정보원을 더 비중 있게 인용했습니다.",
-        "en": "How three major Mongolian outlets covered the 2018 summits: coverage was favourable and gave more weight to South Korean and US sources than to North Korean ones."
+        "ko": "2018년 남북 및 북미 정상회담에 관한 몽골 주요 언론 3곳의 보도를 내용분석해 외교적 스마트파워의 효과를 살폈다. 회담을 우호적으로 보도하면서 한국·미국의 공식 정보원을 주로 활용했으나 국내 뉴스보다 보도 비중은 낮았다. 제3국 언론을 통한 외교 커뮤니케이션의 특징을 제시한다.",
+        "en": "A content analysis of three major Mongolian news outlets examines coverage of the 2018 inter-Korean and US–North Korea summits through the lens of smart power. Reporting was favourable and frequently relied on official South Korean and US sources, but the summits were less prominent than domestic news. The study illuminates third-country diplomatic communication."
       },
       "abstract": null,
       "areas": [
@@ -839,7 +855,8 @@
       "tags": [],
       "bibtexOverride": null,
       "featured": false,
-      "placeholder": false
+      "placeholder": false,
+      "summarySource": "https://kci.go.kr/kciportal/landing/article.kci?arti_id=ART003061553"
     },
     {
       "id": "2024-tran-reality-tourism",
@@ -874,8 +891,8 @@
       "preregistration": "",
       "openAccess": false,
       "summary": {
-        "ko": "'1박2일'을 본 베트남 청년들을 조사했습니다. 프로그램으로 관광지가 친숙해지면 이미지가 좋아지고, 선호도와 방문 의향도 높아졌습니다.",
-        "en": "A survey of young Vietnamese viewers of the show “1 Night 2 Days”: familiarity with destinations improved their image, which in turn raised preference and intention to visit."
+        "ko": "한국 리얼리티 예능 '1박 2일'을 시청한 베트남 청년을 대상으로 프로그램 시청과 한국 관광지 인식의 관계를 조사했다. 관광지 친숙도는 긍정적 이미지와 관련됐고, 이미지와 선호도는 방문 의향으로 이어지는 경로를 보였다. 한류 예능을 활용한 관광 커뮤니케이션의 가능성을 제시한다.",
+        "en": "This study surveys young Vietnamese viewers of the Korean reality show Two Days and One Night to examine perceptions of Korean destinations. Greater destination familiarity was associated with a more positive image, which was linked to preference and intended visits. The findings point to opportunities for tourism communication through Korean entertainment content."
       },
       "abstract": null,
       "areas": [
@@ -885,7 +902,8 @@
       "tags": [],
       "bibtexOverride": null,
       "featured": false,
-      "placeholder": false
+      "placeholder": false,
+      "summarySource": "https://kci.go.kr/kciportal/landing/article.kci?arti_id=ART003071090"
     },
     {
       "id": "2024-you-battleground",
@@ -947,8 +965,8 @@
       "preregistration": "",
       "openAccess": false,
       "summary": {
-        "ko": "22대 총선 때 접전지와 비접전지 유권자를 비교했습니다. 접전지의 고령층과 보수층은 지역 이야기를 나누는 연결망이 상대적으로 약했습니다.",
-        "en": "Comparing voters in battleground and other districts in the 22nd general election: older and conservative voters in battlegrounds had relatively weak local storytelling networks."
+        "ko": "제22대 총선 유권자 조사로 접전지와 비접전지의 미디어 이용 및 지역 스토리텔링 네트워크를 비교했다. 접전지에서는 고령층·보수층의 지역 스토리텔링 연결망이 상대적으로 약했고, 중간소득층의 지상파 뉴스 이용·신뢰가 높게 나타났다. 지역의 선거 경쟁 맥락과 커뮤니케이션 특성의 관계를 조명한다.",
+        "en": "Survey data from South Korea's 22nd general election compare media use and local storytelling networks in closely contested and non-contested districts. Older and conservative voters in contested districts showed relatively weaker local storytelling connections, while middle-income voters reported relatively greater terrestrial news use and trust. The study highlights geographically differentiated electoral communication."
       },
       "abstract": null,
       "areas": [
@@ -958,7 +976,8 @@
       "tags": [],
       "bibtexOverride": null,
       "featured": true,
-      "placeholder": false
+      "placeholder": false,
+      "summarySource": "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003138529"
     },
     {
       "id": "2024-kim-party-favorability",
@@ -1014,8 +1033,8 @@
       "preregistration": "",
       "openAccess": false,
       "summary": {
-        "ko": "22대 총선 유권자 조사를 바탕으로 정부와 검찰에 대한 신뢰, 자산 규모가 정당 호감도와 어떻게 관련되는지 정당별로 비교했습니다.",
-        "en": "Using a voter survey from the 22nd general election, the study compares how trust in the executive and prosecutors, and personal wealth, relate to favourability towards each party."
+        "ko": "제22대 총선 유권자 조사로 정치적 신뢰와 재정자원이 정당 호감도와 맺는 관계를 분석했다. 정부·검찰 신뢰는 국민의힘 호감도와 정적, 더불어민주당·조국혁신당 호감도와 부적 관련을 보였다. 자산은 국민의힘과 조국혁신당 호감도에 정적으로 관련돼 정치적 신뢰와 경제적 자원의 복합적 역할을 보여준다.",
+        "en": "A survey of voters in South Korea's 22nd general election examines political trust, financial resources and party favourability. Trust in the executive and prosecution was positively associated with favourability towards the People Power Party and negatively associated with the Democratic Party and Rebuilding Korea Party. Wealth was positively associated with the People Power and Rebuilding Korea parties, indicating complex relationships."
       },
       "abstract": null,
       "areas": [
@@ -1025,7 +1044,8 @@
       "tags": [],
       "bibtexOverride": null,
       "featured": false,
-      "placeholder": false
+      "placeholder": false,
+      "summarySource": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003156782"
     }
   ]
 }

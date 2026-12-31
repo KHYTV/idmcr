@@ -176,6 +176,9 @@ const P = {
 
   // common
   'common.more': ['전체 보기 →', 'See all →'],
+  'common.researchIntro': ['연구 소개', 'Research overview'],
+  'common.abstractIntro': ['초록 기반 연구 소개', 'Research overview based on the abstract'],
+  'common.abstractSource': ['초록 출처', 'Abstract source'],
   'common.plain': ['쉽게 말하면', 'In plain words'],
   'common.abstract': ['초록', 'Abstract'],
   'common.doi': ['DOI', 'DOI'],
@@ -256,7 +259,8 @@ const P = {
   'home.illustration': ['주제 일러스트', 'Topic illustration'],
   'home.aboutInstitute': ['연구소 소개', 'About the institute'],
   'home.selectedPubs': ["연구 성과", "Publications"],
-  'home.allPubs': ["논문 검색하기", "Search publications"],
+  'home.recentPubs': ['최근 개별 연구', 'Recent studies'],
+  'home.allPubs': ['개별 연구 모두 보기', 'View all studies'],
   'home.collaboration': ['국내외 연구협력', 'Research collaboration'],
   'home.partnerships': ['협력 네트워크', 'Research partnerships'],
   'home.jointPapers': ['연구 프로젝트', 'Research project'],

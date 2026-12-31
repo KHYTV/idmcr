@@ -2,7 +2,7 @@
 import { h, lt, icon, link, externalLink, announce, clear } from './dom.js';
 import { t, tr, formatDate, parseDate, today, getLang } from './i18n.js';
 import { dataUrl, resolve } from './data.js';
-import { projectHref, newsHref, personHref } from './url.js';
+import { projectHref, newsHref, personHref, pubHref } from './url.js';
 import { NEW_BADGE_DAYS } from './config.js';
 import { toolApa, toolBibtex } from './cite.js';
 
@@ -215,6 +215,54 @@ export function newsCard(n, D, level = 'h3') {
       h('div', { class: 'card__links' },
         awarded && n.externalUrl ? externalLink(n.externalUrl, n.outlet ? tr(n.outlet) : t('common.external')) : null,
         (n.links || []).map((l) => externalLink(l.url, tr(l.label))))) : null);
+}
+
+// Each article uses a relevant existing illustration until a research image is available.
+const STUDY_COVERS = {
+  '2026-lee-sulbang': 'sulbang',
+  '2026-lee-digital-choices': 'dataviz',
+  '2026-you-harassed': 'misinfo',
+  '2026-kang-harassment': 'platforms',
+  '2026-you-home-shopping': 'platforms',
+  '2026-lee-ai-policy': 'dataviz',
+  '2026-du-virtual-influencers': 'health',
+  '2025-lim-ai-announcer': 'extra-3',
+  '2025-you-app-repertoire': 'extra-1',
+  '2025-jung-asa-briggs': 'default',
+  '2024-you-talk-shows': 'misinfo',
+  '2024-choi-b-grade': 'platforms',
+  '2024-lee-screen-composition': 'methods',
+  '2024-wang-carbon-neutrality': 'extra-3',
+  '2024-park-metaverse-avatars': 'extra-4',
+  '2024-jang-ott': 'platforms',
+  '2024-choi-summit': 'extra-1',
+  '2024-tran-reality-tourism': 'extra-4',
+  '2024-you-battleground': 'misinfo',
+  '2024-kim-party-favorability': 'dataviz'
+};
+export function publicationCover(p) {
+  const stem = 'assets/img/covers/' + (STUDY_COVERS[p.id] || 'default');
+  const sizes = '(min-width: 1320px) 628px, (min-width: 760px) 48vw, 100vw';
+  const srcset = ext => [400, 800, 1200].map(w => stem + '-' + w + '.' + ext + ' ' + w + 'w').join(', ');
+  return h('div', { class: 'research-cover' },
+    h('picture', null, h('source', { type: 'image/webp', srcset: srcset('webp'), sizes }),
+      h('img', { src: stem + '-800.jpg', srcset: srcset('jpg'), sizes, alt: '', loading: 'lazy', decoding: 'async' })),
+    h('span', { class: 'visual-cover__label' }, t('home.illustration')));
+}
+
+export function studyPreviewCard(p, D) {
+  return h('article', { class: 'study-preview' },
+    publicationCover(p),
+    h('div', { class: 'study-preview__body' },
+      h('p', { class: 'study-preview__venue' }, lt('span', null, p.venue), ' · ', String(p.year), exampleBadge(p)),
+      h('h3', null, lt('a', { href: pubHref(p.id) }, p.title)),
+      h('p', { class: 'study-preview__authors' }, authorList(p.authors, D.peopleById)),
+      lt('p', { class: 'study-preview__summary' }, p.summary),
+      h('a', { class: 'study-preview__action', href: pubHref(p.id) }, t('home.learnMore'), ' →')));
+}
+
+export function recentStudies(publications, limit) {
+  return [...publications].sort((a, b) => b.year - a.year || String(b.date || '').localeCompare(String(a.date || ''))).slice(0, limit);
 }
 
 export function projectCard(p, D, level = 'h3') {

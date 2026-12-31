@@ -184,6 +184,7 @@
       checkL(f, p.id, p, 'title', true); checkL(f, p.id, p, 'venue', true);
       checkL(f, p.id, p, 'summary', true);
       if (!p.summary || !p.summary.en || !p.summary.en.trim()) E(f, p.id, 'summary.en', '쉬운 요약은 한국어와 영어 모두 필수입니다', 'Plain summary is required in both languages');
+      if (p.summarySource && (typeof p.summarySource !== 'string' || !/^https:\/\//i.test(p.summarySource))) E(f, p.id, 'summarySource', '초록 출처는 HTTPS 주소여야 합니다', 'Abstract source must be an HTTPS URL');
       if (p.abstract) checkL(f, p.id, p, 'abstract', false);
       if (['ko', 'en'].indexOf(p.lang) === -1) E(f, p.id, 'lang', 'lang은 "ko" 또는 "en"입니다', 'lang must be "ko" or "en"');
       if (!Array.isArray(p.authors) || !p.authors.length) E(f, p.id, 'authors', '저자가 없습니다', 'No authors');
