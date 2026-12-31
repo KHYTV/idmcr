@@ -3,7 +3,7 @@ import { h, lt, mailto, icon } from '../lib/dom.js';
 import { t, trInfo, tr } from '../lib/i18n.js';
 import { loadData, isOpen } from '../lib/data.js';
 import { projectHref, newsHref, pubHref } from '../lib/url.js';
-import { withData, exampleBadge, timeEl, areaMarker, statusPill, authorList, studyPreviewCard, recentStudies } from '../lib/components.js';
+import { withData, exampleBadge, timeEl, areaMarker, statusPill, authorList, studyPreviewCard, recentStudies, photoPath, photoAlt, photoCredit } from '../lib/components.js';
 
 const NAMES = ['site', 'areas', 'projects', 'publications', 'news', 'tools', 'opportunities', 'people'];
 // research area id → its placeholder cover image (assets/img/covers/<name>-<width>.jpg|webp)
@@ -40,7 +40,7 @@ async function loadPhotoSets() {
 
 // Existing illustrative covers are used until the institute supplies research photography.
 function projectCover(p) {
-  return p.image || { stem: 'assets/img/covers/' + (PROJECT_COVER[p.id] || AREA_COVER[p.areas?.[0]] || 'default'), widths: COVER_WIDTHS };
+  return photoPath(p) || { stem: 'assets/img/covers/' + (PROJECT_COVER[p.id] || AREA_COVER[p.areas?.[0]] || 'default'), widths: COVER_WIDTHS };
 }
 
 const COVER_WIDTHS = [400, 800, 1200];
@@ -80,9 +80,9 @@ function projectMeta(p, D) {
 function projectCard(p, D) {
   return h('article', { class: 'home-project-card' },
     h('div', { class: 'home-project-card__media' },
-      responsiveImg(projectCover(p), { class: 'home-project-card__image', alt: tr(p.imageAlt) || '',
+      responsiveImg(projectCover(p), { class: 'home-project-card__image', alt: photoAlt(p),
         loading: 'lazy', decoding: 'async' }, '(min-width: 1320px) 628px, (min-width: 760px) 48vw, 100vw'),
-      !p.image && h('span', { class: 'visual-cover__label' }, t('home.illustration'))),
+      photoCredit(p) || (!photoPath(p) && h('span', { class: 'visual-cover__label' }, t('home.illustration')))),
     h('div', { class: 'home-project-card__body' },
       projectMeta(p, D),
       h('h3', null, lt('a', { class: 'card__link', href: projectHref(p.id) }, p.title)),
@@ -115,7 +115,7 @@ function makeCarousel(D) {
   if (!slides.length) return null;
 
   const label = s => s.type === 'project' ? t('home.kicker.project') : t('news.category.' + s.item.category);
-  const image = s => s.type === 'project' ? projectCover(s.item) : s.item.image || { stem: 'assets/img/covers/' +
+  const image = s => s.type === 'project' ? projectCover(s.item) : photoPath(s.item) || { stem: 'assets/img/covers/' +
     (SLIDE_COVERS[s.item.id] || NEWS_COVERS[s.item.category] || 'default'), widths: COVER_WIDTHS };
   const href = s => s.type === 'project' ? projectHref(s.item.id) : newsHref(s.item.id);
   const panels = slides.map((s, i) => {
@@ -123,10 +123,10 @@ function makeCarousel(D) {
     return h('article', { class: 'home-slide', id: 'home-slide-' + i, hidden: i !== 0,
       'aria-roledescription': t('home.slide'), 'aria-label': t('home.slidePosition', { n: i + 1, total: slides.length }) },
       h('div', { class: 'home-slide__media' },
-        responsiveImg(image(s), { class: 'home-slide__image', alt: tr(n.imageAlt) || '',
+        responsiveImg(image(s), { class: 'home-slide__image', alt: photoAlt(n),
           loading: i === 0 ? 'eager' : 'lazy', fetchpriority: i === 0 ? 'high' : 'auto', decoding: 'async' },
-          '100vw'),
-        !n.image && h('span', { class: 'home-slide__image-note' }, t('home.illustration'))),
+          '100vw')),
+      photoCredit(n, 'home-slide__image-note') || (!photoPath(n) && h('span', { class: 'home-slide__image-note' }, t('home.illustration'))),
       h('div', { class: 'home-slide__copy' },
         h('div', { class: 'home-slide__meta' }, h('span', { class: 'home-slide__type' }, label(s)),
           s.type === 'news' ? timeEl(n.date) : statusPill(n.status), exampleBadge(n)),
@@ -255,8 +255,11 @@ function build(root, D) {
   const news = [...D.news].sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)) || byDate(a, b)).slice(0, 6);
   const newsRows = news.map(n => {
     const external = n.category === 'media' && !!n.externalUrl;
-    return h('article', { class: ['home-news-row', n.image && 'home-news-row--photo'] },
-      n.image ? responsiveImg(n.image, { class: 'home-news-row__image', alt: '', width: 400, height: 250, loading: 'lazy', decoding: 'async' }, '(min-width: 768px) 190px, 42vw') : null,
+    const src = photoPath(n);
+    return h('article', { class: ['home-news-row', src && 'home-news-row--photo'] },
+      src ? h('div', { class: 'home-news-photo' },
+        responsiveImg(src, { class: 'home-news-row__image', alt: photoAlt(n), loading: 'lazy', decoding: 'async' }, '(min-width: 768px) 210px, 42vw'),
+        photoCredit(n, 'home-news-photo__credit')) : null,
       h('div', { class: 'home-news-row__body' },
       h('p', { class: 'home-meta' }, timeEl(n.date), h('span', null, t('news.category.' + n.category)), exampleBadge(n)),
       h('h3', null, lt('a', { href: external ? n.externalUrl : newsHref(n.id), ...(external ? { target: '_blank', rel: 'noopener', class: 'ext' } : {}) }, n.title),
@@ -286,9 +289,11 @@ function build(root, D) {
         h('div', { class: 'home-network__theme' }, icon(x.icon), lt('span', null, x.title)))),
       jointPapers.length > 0 && h('div', { class: 'home-network__papers' },
         h('h3', null, t('home.jointPapers')),
-        jointPapers.map(p => h('article', { class: ['home-network__paper', PUB_COVERS[p.id] && 'home-network__paper--image'] },
-          PUB_COVERS[p.id] && responsiveImg({ stem: 'assets/img/covers/' + PUB_COVERS[p.id].stem, widths: COVER_WIDTHS },
-            { class: 'home-network__image', alt: tr(PUB_COVERS[p.id].alt), width: 800, height: 500, loading: 'lazy', decoding: 'async' }, '(min-width: 840px) 560px, 92vw'),
+        jointPapers.map(p => h('article', { class: ['home-network__paper', (photoPath(p) || PUB_COVERS[p.id]) && 'home-network__paper--image'] },
+          (photoPath(p) || PUB_COVERS[p.id]) && h('div', { class: 'home-network__photo' },
+            responsiveImg(photoPath(p) || { stem: 'assets/img/covers/' + PUB_COVERS[p.id].stem, widths: COVER_WIDTHS },
+              { class: 'home-network__image', alt: photoPath(p) ? photoAlt(p) : tr(PUB_COVERS[p.id]?.alt), loading: 'lazy', decoding: 'async' }, '(min-width: 840px) 560px, 92vw'),
+            photoCredit(p) || (!photoPath(p) && h('span', { class: 'visual-cover__label' }, t('home.illustration')))),
           h('div', null,
           h('h4', null, lt('a', { href: pubHref(p.id) }, p.title)),
           h('p', { class: 'home-network__byline' }, authorList(p.authors, D.peopleById)),

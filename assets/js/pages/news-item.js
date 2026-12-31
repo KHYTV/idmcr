@@ -3,7 +3,7 @@ import { h, lt, paras, externalLink, link } from '../lib/dom.js';
 import { t, tr, formatDate, parseDate, getLang, setPageTitle } from '../lib/i18n.js';
 import { loadData, resolve } from '../lib/data.js';
 import { getParams, projectHref, pubHref, personHref } from '../lib/url.js';
-import { withData, exampleBadge, notFound, setMetaDescription, timeEl } from '../lib/components.js';
+import { withData, exampleBadge, notFound, setMetaDescription, timeEl, detailPhoto } from '../lib/components.js';
 import { setBreadcrumbLeaf } from '../lib/layout.js';
 
 export async function render(ctx) {
@@ -43,7 +43,7 @@ function build(root, D) {
       h('dt', null, t('common.when')), h('dd', null, h('time', { datetime: ev.start }, dt(ev.start)), ev.end ? ' – ' + formatDate(ev.end, 'time') : ''),
       h('dt', null, t('common.location')), h('dd', null, tr(ev.location), ev.online ? ' · ' + t('common.online') : '')),
       ev.registerUrl && parseDate(ev.start) >= new Date() ? externalLink(ev.registerUrl, t('common.register'), { class: 'btn btn--primary' }) : null) : null,
-    n.image ? h('img', { class: 'detail-cover', src: n.image, alt: tr(n.imageAlt) || '', decoding: 'async' }) : null,
+    detailPhoto(n),
     lt('p', { class: 'lede' }, n.summary),
     paras(n.body),
     (n.externalUrl || (n.links || []).length) && n.category === 'award' ? h('h2', null, t('news.coverage')) : null,

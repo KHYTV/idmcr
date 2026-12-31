@@ -288,7 +288,7 @@ body[data-page="home"] #app > .section { padding-block: clamp(40px, 5.25vw, 76px
 /* Institutional collaboration band; no invented metrics or partner marks. */
 .home-network { background: var(--c-ink); color: #fff; position: relative; overflow: hidden; border-top: 4px solid var(--c-accent); }
 .home-network::before { content: ""; position: absolute; inset: 0 0 0 50%; pointer-events: none;
-  background: linear-gradient(90deg, var(--c-ink), rgba(14,36,64,.42)), url('../img/hero-1280.webp') 45% center / cover no-repeat; opacity: .55; }
+  background: linear-gradient(90deg, var(--c-ink), rgba(14,36,64,.42)), url('../img/stock/2026-11-11-miracle-project.webp') 45% center / cover no-repeat; opacity: .55; }
 .home-network__inner { position: relative; padding-block: clamp(40px, 5vw, 74px); display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 42px; align-items: center; }
 .home-network__kicker { font-size: var(--fs-small); font-weight: 650; color: #F29BB8; letter-spacing: .04em; margin: 0 0 12px; }
 .home-network h2 { color: #fff; margin: 0 0 8px; font-size: clamp(1.9rem, 1.45rem + 1.8vw, 3.15rem); letter-spacing: -.04em; line-height: 1.2; }
@@ -463,3 +463,20 @@ body[data-section]:not([data-page="home"]) .page-hero .area-marker { color: #fff
 .pub__body .disclosures-inline { width: 100%; min-width: 0; }
 .pub__body .disclosures-inline details { max-width: 100%; min-width: 0; }
 .pub__body .disclosure__body { overflow-wrap: anywhere; }
+
+/* Real topic photographs; unobtrusive, accessible credit links distinguish them from institute records. */
+.stock-photo-credit { text-decoration: none; font-weight: 550; }
+.stock-photo-credit.visual-cover__label, .stock-photo-credit.home-slide__image-note { z-index: 3; color: #fff; background: #0A203AE0; }
+.stock-photo-credit.visual-cover__label:hover, .stock-photo-credit.home-slide__image-note:hover { text-decoration: underline; color: #fff; background: #0A203A; }
+.stock-photo-credit:focus-visible { outline: 2px solid #F29BB8; outline-offset: 2px; }
+.home-news-photo { position: relative; min-width: 0; }
+.home-news-photo__credit { display: block; font-size: .72rem; margin-top: 3px; color: var(--c-muted); }
+.home-network__photo { position: relative; max-width: none !important; min-width: 0; }
+.detail-photo { position: relative; margin: 0 0 26px; max-width: none !important; }
+.detail-photo .detail-cover { margin: 0; }
+.detail-photo__credit { display: block; font-size: var(--fs-small); color: var(--c-muted); text-align: right; margin-top: 6px; }
+.home-slide__copy { z-index: 1; }
+/* Slightly lighten the non-text half of the main panoramic photos while preserving text contrast. */
+@media (min-width: 768px) {
+  .home-slide::before { background: linear-gradient(90deg, rgba(5,20,37,.90) 0%, rgba(5,20,37,.67) 30%, rgba(5,20,37,.09) 75%, transparent 100%), linear-gradient(0deg, rgba(5,20,37,.75) 0%, rgba(5,20,37,.08) 65%, transparent 100%); }
+}

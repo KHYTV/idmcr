@@ -22,6 +22,16 @@ for (const r of res.refs) {
   catch { res.errors.push({ file: r.file, id: r.id, field: r.field, ko: `파일을 찾을 수 없습니다: ${r.path}`, en: `File not found: ${r.path}` }); }
 }
 
+// Independently sourced reference photographs: verify local image files, IDs, sources and alt text.
+const { STOCK_PHOTOS } = await import(pathToFileURL(path.join(ROOT,'assets/js/lib/stock-photos.js')).href);
+const knownPhotoIds = new Set(['projects','publications','news'].flatMap(n => JSON.parse(files[n]).items.map(x => x.id)));
+for (const [id, photo] of Object.entries(STOCK_PHOTOS)) {
+  let valid = knownPhotoIds.has(id) && /^assets\/img\/stock\/[a-z0-9-]+\.webp$/.test(photo.path) &&
+    /^https:\/\/www\.pexels\.com\/photo\//.test(photo.source) && photo.alt?.ko && photo.alt?.en;
+  if (valid) { try { await access(path.join(ROOT,photo.path)); } catch { valid = false; } }
+  if (!valid) res.errors.push({file:'stock-photos.js',id,field:'photo',ko:'참고 사진 메타데이터 또는 파일을 확인하세요',en:'Check reference photograph metadata and file'});
+}
+
 // strings.js key parity
 const { STRINGS } = await import(pathToFileURL(path.join(ROOT, 'assets/js/lib/strings.js')).href);
 const ko = Object.keys(STRINGS.ko), en = new Set(Object.keys(STRINGS.en));
