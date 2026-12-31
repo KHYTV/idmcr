@@ -11,3 +11,12 @@ details > *:not(summary) { display: block !important; }
 details > summary::before { content: none !important; }
 .card, .pub, .chart { break-inside: avoid; box-shadow: none; }
 .year-group > h2 { position: static !important; }
+/* Banner artwork is screen-only; retain dark text when printed. */
+body[data-section]:not([data-page="home"]) .page-hero { min-height: 0; color: var(--c-ink); }
+body[data-section]:not([data-page="home"]) .page-hero h1,
+body[data-section]:not([data-page="home"]) .page-hero .lede,
+body[data-section]:not([data-page="home"]) .page-hero .label,
+body[data-section]:not([data-page="home"]) .page-hero .hero-meta,
+body[data-section]:not([data-page="home"]) .page-hero .area-marker,
+body[data-section]:not([data-page="home"]) .page-hero #breadcrumb * { color: var(--c-ink); }
+.project-search, .project-facets { display: none !important; }

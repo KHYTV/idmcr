@@ -14,7 +14,7 @@ const FACETS = [
 ];
 
 export async function render(ctx) {
-  await withData(ctx.root, ['projects', 'areas', 'people', 'publications', 'tools'], loadData, (data) => { D = data; build(ctx.root); });
+  await withData(ctx.root, ['projects', 'areas', 'people', 'publications', 'tools', 'tags'], loadData, (data) => { D = data; build(ctx.root); });
   if (first && location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView({ behavior: 'instant' }); }
   first = false;
 }
@@ -26,18 +26,23 @@ function state() {
 function push(s, opts) { setParams({ area: [...s.area], status: [...s.status], q: s.q }, opts); }
 
 function build(root) {
-  buildIndex(D.projects, (p) => textOf(p.title, p.summary, p.question, p.method, p.description, p.tags,
-    p.areas.map((a) => D.areasById.get(a) && D.areasById.get(a).name)));
+  // Search the actual bilingual content, not just the area/status labels.
+  buildIndex(D.projects, (p) => textOf(p.title, p.summary, p.question, p.method, p.description,
+    p.funding, p.start, p.end, p.tags, (p.tags || []).map(id => D.tagsById.get(id)?.label),
+    (p.areas || []).map(id => D.areasById.get(id)?.name),
+    [...(p.lead || []), ...(p.members || [])].map(id => D.peopleById.get(id)?.name)));
   const s = state();
   const search = searchBox({
-    value: s.q, placeholder: t('filter.searchGeneric'), key: 'projects',
+    value: s.q, label: t('research.keywordSearch'), placeholder: t('research.keywordPlaceholder'), describedBy: 'project-search-help', key: 'projects',
     onInput: debounce((v) => { const st = state(); st.q = v.trim(); push(st); update(true); }, SEARCH_DEBOUNCE_MS)
   });
   chipsEl = h('div', { class: 'filter-bar' });
   resultsEl = h('div');
   const projects = h('section', { id: 'projects', class: 'section', 'aria-labelledby': 'projects-title' },
     sectionHead(t('research.projects'), null, 'h2', 'projects-title'),
-    h('div', { class: 'filter-bar' }, search), chipsEl, resultsEl);
+    h('div', { class: 'project-search' }, search, h('p', { id: 'project-search-help', class: 'small muted' }, t('research.keywordHelp'))),
+    h('details', { class: 'project-facets', open: Boolean(s.area.size || s.status.size) },
+      h('summary', null, t('research.refineFilters')), chipsEl), resultsEl);
 
   const areas = [...D.areas].sort((a, b) => a.order - b.order);
   const areasSec = h('section', { id: 'areas', class: 'section', 'aria-labelledby': 'areas-title' },
@@ -58,7 +63,7 @@ function build(root) {
 function update(doAnnounce) {
   const key = focusKey();
   const s = state();
-  const tokens = tokenize(s.q);
+  const tokens = tokenize(s.q.replace(/[,;，；、·]+/g, ' '));
   const st = { area: s.area, status: s.status };
   const toggle = (k) => (v) => { const n = state(); n[k].has(v) ? n[k].delete(v) : n[k].add(v); push(n, { push: true }); update(true); };
   const areaCounts = facetCounts(D.projects, FACETS, st, tokens, 'area');
@@ -80,13 +85,8 @@ function update(doAnnounce) {
   ];
   clear(resultsEl).append(h('div', { class: 'result-bar' }, resultCount(list.length, D.projects.length), clearBtn, h('div', { class: 'tokens' }, toks)));
   if (!list.length) resultsEl.append(emptyState(t('state.empty'), h('button', { type: 'button', class: 'btn btn--secondary', on: { click: () => { setParams({}, { push: true }); resetSearch(); update(true); } } }, t('filter.clear'))));
-  else if (!s.status.size) {
-    const open = list.filter((p) => p.status !== 'completed');
-    const done = list.filter((p) => p.status === 'completed');
-    if (open.length) resultsEl.append(h('div', { class: 'grid grid--3' }, open.map((p) => projectCard(p, D))));
-    if (done.length) resultsEl.append(h('details', { class: 'completed-group' }, h('summary', null, t('common.completedGroup', { n: done.length })), h('div', { class: 'grid grid--3' }, done.map((p) => projectCard(p, D)))));
-  } else resultsEl.append(h('div', { class: 'grid grid--3' }, list.map((p) => projectCard(p, D))));
-  restoreFocus(chipsEl.parentElement, key);
+  else resultsEl.append(h('div', { class: 'grid visual-grid' }, list.map((p) => projectCard(p, D))));
+  restoreFocus(resultsEl.parentElement, key);
   if (doAnnounce) announce(list.length === D.projects.length ? t('filter.countAll', { n: list.length }) : t('filter.count', { n: list.length, total: D.projects.length }));
 }
 
