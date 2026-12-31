@@ -4,7 +4,7 @@ import { t, tr } from '../lib/i18n.js';
 import { loadData } from '../lib/data.js';
 import { getParams, getList, setParams, projectHref } from '../lib/url.js';
 import { buildIndex, textOf, tokenize, filterItems, facetCounts } from '../lib/list.js';
-import { withData, chipGroup, searchBox, projectCard, emptyState, resultCount, sectionHead, token } from '../lib/components.js';
+import { withData, chipGroup, searchBox, projectCard, emptyState, resultCount, sectionHead, token, studyPreviewCard, recentStudies } from '../lib/components.js';
 import { STATUS_ORDER, SEARCH_DEBOUNCE_MS } from '../lib/config.js';
 
 let D, chipsEl, resultsEl, first = true;
@@ -56,7 +56,10 @@ function build(root) {
     }),
     D.tools.length > 0 && h('p', { class: 'plain-box' }, t('research.openScienceNote') + ' ', h('a', { href: 'data-tools.html#open-science' }, t('research.openScienceLink'))));
 
-  root.append(h('div', { class: 'container' }, projects, areasSec));
+  const individual = D.publications.length ? h('section', { id: 'individual-studies', class: 'section', 'aria-labelledby': 'individual-studies-title' },
+    sectionHead(t('home.recentPubs'), { href: 'publications.html', label: t('home.allPubs') }, 'h2', 'individual-studies-title'),
+    h('div', { class: 'research-card-grid' }, recentStudies(D.publications, 4).map(p => studyPreviewCard(p, D)))) : null;
+  root.append(h('div', { class: 'container' }, projects, individual, areasSec));
   update(false);
 }
 

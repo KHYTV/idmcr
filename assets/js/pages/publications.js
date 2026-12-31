@@ -4,7 +4,7 @@ import { t, tr, getLang, today } from '../lib/i18n.js';
 import { loadData } from '../lib/data.js';
 import { getParams, getList, setParams, personHref } from '../lib/url.js';
 import { buildIndex, textOf, tokenize, filterItems, facetCounts } from '../lib/list.js';
-import { withData, chipGroup, searchBox, selectBox, exampleBadge, badge, isNew, authorList, disclosure, citeBlock, emptyState, resultCount, token } from '../lib/components.js';
+import { withData, chipGroup, searchBox, selectBox, exampleBadge, badge, isNew, authorList, disclosure, citeBlock, emptyState, resultCount, token, publicationCover } from '../lib/components.js';
 import { apa, bibtex } from '../lib/cite.js';
 import { PUB_TYPES, SEARCH_DEBOUNCE_MS, EARLIER_YEARS } from '../lib/config.js';
 
@@ -108,13 +108,13 @@ function update(doAnnounce) {
     h('div', { class: 'tokens' }, toks)));
 
   if (!list.length) resultsEl.append(emptyState(t('state.empty'), h('button', { type: 'button', class: 'btn btn--secondary', on: { click: reset } }, t('filter.clear'))));
-  else if (s.sort === 'title') resultsEl.append(h('section', { class: 'year-group', 'aria-labelledby': 'grp-title' }, h('h2', { id: 'grp-title' }, t('filter.sortTitle')), list.map(pubArticle)));
+  else if (s.sort === 'title') resultsEl.append(h('section', { class: 'year-group', 'aria-labelledby': 'grp-title' }, h('h2', { id: 'grp-title' }, t('filter.sortTitle')), h('div', { class: 'research-card-grid' }, list.map(pubArticle))));
   else {
     const groups = new Map();
     list.forEach((p) => { const k = bucket(p); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(p); });
     for (const [k, items] of groups) {
       const label = k === 'earlier' ? t('filter.earlier') : k;
-      resultsEl.append(h('section', { class: 'year-group', 'aria-labelledby': 'year-' + k }, h('h2', { id: 'year-' + k }, label), items.map(pubArticle)));
+      resultsEl.append(h('section', { class: 'year-group', 'aria-labelledby': 'year-' + k }, h('h2', { id: 'year-' + k }, label), h('div', { class: 'research-card-grid' }, items.map(pubArticle))));
     }
   }
   restoreFocus(panel, key);
@@ -128,17 +128,20 @@ function pubArticle(p) {
   const venueBits = [p.volume, p.issue ? `(${p.issue})` : '', p.pages ? ', ' + p.pages : ''].join('');
   const links = [
     p.doi ? externalLink('https://doi.org/' + p.doi, 'DOI') : null,
+    p.summarySource && /^https:\/\//i.test(p.summarySource) ? externalLink(p.summarySource, t('common.abstractSource')) : null,
     p.pdf ? externalLink(p.pdf, t('common.pdf')) : null,
     p.code ? externalLink(p.code, t('common.code')) : null,
     p.data ? externalLink(p.data, t('common.data')) : null,
     p.preregistration ? externalLink(p.preregistration, t('common.prereg')) : null
   ].filter(Boolean);
   return h('article', { class: 'pub', id: 'pub-' + p.id, tabindex: '-1', 'aria-labelledby': 'pubt-' + p.id },
+    publicationCover(p),
+    h('div', { class: 'pub__body' },
     h('div', { class: 'badge-row' }, h('span', { class: 'badge badge--type' }, t('pub.type.' + p.type)), exampleBadge(p), isNew(p.date) ? badge('new', t('badge.new')) : null),
     h('h3', { class: 'pub__title', id: 'pubt-' + p.id }, target ? extTitle(target, p.title) : lt('span', null, p.title)),
     h('p', { class: 'pub__authors' }, authorList(p.authors, D.peopleById)),
     h('p', { class: 'pub__venue' }, lt('em', null, p.venue), venueBits ? ' ' + venueBits : '', ', ', String(p.year)),
-    h('div', { class: 'plain-box' }, h('span', { class: 'plain-box__label' }, t('common.plain')), lt('p', null, p.summary)),
+    h('div', { class: 'pub__summary' }, h('span', { class: 'pub__summary-label' }, t(p.summarySource ? 'common.abstractIntro' : 'common.researchIntro')), lt('p', null, p.summary)),
     (p.openAccess || p.data || p.code || p.preregistration) ? h('div', { class: 'badge-row' },
       p.openAccess ? badge('oa', t('badge.oa')) : null, p.data ? badge('data', t('badge.data')) : null,
       p.code ? badge('code', t('badge.code')) : null, p.preregistration ? badge('prereg', t('badge.prereg')) : null) : null,
@@ -147,7 +150,7 @@ function pubArticle(p) {
       p.abstract ? disclosure(t('common.abstract'), lt('p', { class: 'prose' }, p.abstract), { cls: 'disc-abstract' }) : null,
       disclosure(t('cite.title'), citeBlock(apa(p, D.peopleById, lang), bibtex(p, D.peopleById)), { cls: 'disc-cite' })),
     (p.areas || []).length ? h('div', { class: 'chips pub__areas' }, p.areas.map((a) => D.areasById.get(a)).filter(Boolean)
-      .map((a) => lt('a', { class: 'chip chip--small', 'data-area': a.color, href: 'publications.html?area=' + encodeURIComponent(a.id) }, a.name))) : null);
+      .map((a) => lt('a', { class: 'chip chip--small', 'data-area': a.color, href: 'publications.html?area=' + encodeURIComponent(a.id) }, a.name))) : null));
 }
 
 function focusHash(scroll) {

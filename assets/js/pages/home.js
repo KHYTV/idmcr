@@ -3,7 +3,7 @@ import { h, lt, mailto, icon } from '../lib/dom.js';
 import { t, trInfo, tr } from '../lib/i18n.js';
 import { loadData, isOpen } from '../lib/data.js';
 import { projectHref, newsHref, pubHref } from '../lib/url.js';
-import { withData, exampleBadge, timeEl, areaMarker, statusPill, authorList } from '../lib/components.js';
+import { withData, exampleBadge, timeEl, areaMarker, statusPill, authorList, studyPreviewCard, recentStudies } from '../lib/components.js';
 
 const NAMES = ['site', 'areas', 'projects', 'publications', 'news', 'tools', 'opportunities', 'people'];
 // research area id → its placeholder cover image (assets/img/covers/<name>-<width>.jpg|webp)
@@ -251,12 +251,8 @@ function build(root, D) {
 
   // Publications and news deliberately use different visual treatments.
   const byDate = (a, b) => String(b.date || '').localeCompare(String(a.date || ''));
-  const pubYears = [...new Set(D.publications.map(p => p.year))].sort((a, b) => b - a);
+  const latestPubs = recentStudies(D.publications, 6);
   const news = [...D.news].sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)) || byDate(a, b)).slice(0, 6);
-  const publicationRow = p => h('article', { class: 'home-publication' },
-    h('p', { class: 'home-meta' }, lt('span', { class: 'home-venue' }, p.venue || { ko: t('pub.type.' + p.type), en: t('pub.type.' + p.type) }), exampleBadge(p)),
-    h('h4', null, lt('a', { href: pubHref(p.id) }, p.title)),
-    h('p', { class: 'home-publication__authors' }, authorList(p.authors, D.peopleById)));
   const newsRows = news.map(n => {
     const external = n.category === 'media' && !!n.externalUrl;
     return h('article', { class: ['home-news-row', n.image && 'home-news-row--photo'] },
@@ -268,10 +264,8 @@ function build(root, D) {
   });
   const outputs = h('div', { class: 'section home-outputs' }, h('div', { class: 'container' },
     h('section', { 'aria-labelledby': 'home-pubs-title' },
-      homeHead('home-pubs-title', t('home.selectedPubs'), 'publications.html', t('home.allPubs')),
-      pubYears.length ? pubYears.map(y => h('div', { class: 'home-pub-year' },
-        h('h3', null, String(y)),
-        h('div', { class: 'home-pub-list' }, D.publications.filter(p => p.year === y).sort(byDate).map(publicationRow)))) : h('p', { class: 'muted' }, t('state.empty'))),
+      homeHead('home-pubs-title', t('home.recentPubs'), 'publications.html', t('home.allPubs')),
+      latestPubs.length ? h('div', { class: 'research-card-grid' }, latestPubs.map(p => studyPreviewCard(p, D))) : h('p', { class: 'muted' }, t('state.empty'))),
     h('section', { class: 'home-news', 'aria-labelledby': 'home-news-title' },
       homeHead('home-news-title', t('home.news'), 'news.html', t('home.allNews')),
       newsRows.length ? h('div', { class: 'home-news-list' }, newsRows) : h('p', { class: 'muted' }, t('state.empty')))));
