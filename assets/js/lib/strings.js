@@ -87,7 +87,7 @@ const P = {
   'news.category.news': ['연구소 소식', 'Lab news'],
   'news.category.event': ['행사', 'Event'],
   'news.category.media': ['언론 보도', 'In the media'],
-  'news.category.award': ['수상', 'Award'],
+  'news.category.award': ['수상 실적', 'Awards'],
   'tool.kind.dataset': ['데이터셋', 'Dataset'],
   'tool.kind.software': ['소프트웨어', 'Software'],
   'tool.kind.dashboard': ['대시보드', 'Dashboard'],
@@ -338,6 +338,12 @@ const P = {
   'about.pressLink': ['쉬운 요약 모음 보기', 'Browse plain-language summaries'],
 
   // research
+  'research.keywordSearch': ['연구 프로젝트 키워드 검색', 'Search projects by keyword'],
+  'research.keywordPlaceholder': ['예: 메타버스, 지역 뉴스, 미디어리터러시', 'e.g. metaverse, local news, media literacy'],
+  'research.keywordHelp': ['제목·연구 내용·연구자·지원기관·연구 분야·키워드에서 검색합니다. 여러 단어를 입력하면 모두 포함된 연구를 찾습니다.', 'Search titles, content, researchers, funders, areas and keywords. Multiple terms must all match.'],
+  'research.refineFilters': ['연구 분야·진행 상태 필터', 'Filter by research area or status'],
+  'news.coverage': ['언론보도·관련 자료', 'Media coverage and related sources'],
+  'news.awardsTitle': ['수상 실적', 'Awards and honours'],
   'research.projects': ['프로젝트', 'Projects'],
   'research.areas': ['연구 분야', 'Research areas'],
   'research.openScienceNote': ['데이터와 코드를 어떻게 공개하는지는 열린 과학 원칙에서 확인하세요.', 'See our open science principles for how we share data and code.'],

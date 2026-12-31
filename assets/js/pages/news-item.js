@@ -46,6 +46,7 @@ function build(root, D) {
     n.image ? h('img', { class: 'detail-cover', src: n.image, alt: tr(n.imageAlt) || '', decoding: 'async' }) : null,
     lt('p', { class: 'lede' }, n.summary),
     paras(n.body),
+    (n.externalUrl || (n.links || []).length) && n.category === 'award' ? h('h2', null, t('news.coverage')) : null,
     n.externalUrl ? h('p', null, externalLink(n.externalUrl, (n.outlet ? tr(n.outlet) : t('common.external')))) : null,
     (n.links || []).length ? h('ul', null, n.links.map((l) => h('li', null, link(l.url, tr(l.label))))) : null,
     related.length ? [h('h2', null, t('common.related')), h('ul', { class: 'link-list' }, related.map((a) => h('li', null, a)))] : null,

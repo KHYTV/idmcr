@@ -124,12 +124,12 @@ export function chipGroup({ legend, key, options, selected, onToggle }) {
   return fs;
 }
 
-export function searchBox({ value, placeholder, onInput, key = 'q' }) {
+export function searchBox({ value, placeholder, onInput, key = 'q', label = t('filter.search'), describedBy = null }) {
   const id = 'search-' + key;
   return h('div', { class: 'field' },
-    h('label', { for: id }, t('filter.search')),
+    h('label', { for: id }, label),
     h('div', { class: 'search' }, icon('search'),
-      h('input', { type: 'search', id, class: 'search__input', value: value || '', placeholder, autocomplete: 'off', 'data-focus-key': 'search:' + key, on: { input: (e) => onInput(e.target.value) } })));
+      h('input', { type: 'search', id, class: 'search__input', value: value || '', placeholder, autocomplete: 'off', 'aria-describedby': describedBy, 'data-focus-key': 'search:' + key, on: { input: (e) => onInput(e.target.value) } })));
 }
 
 export function selectBox({ id, label, value, options, onChange }) {
@@ -178,20 +178,43 @@ export function thumb(area) {
     h('div', { class: 'thumb__bars' }, h('span'), h('span'), h('span')));
 }
 
+// Use the institute's existing thematic illustrations, never imply these are event photos.
+const AREA_COVERS = { 'digital-media': 'misinfo', 'local-public': 'extra-1', environment: 'extra-3' };
+const AWARD_COVERS = {
+  '2024-11-15-climate-news-award': 'extra-3',
+  '2023-07-10-apic-ist-award': 'platforms',
+  '2022-12-21-iconi-award': 'extra-1',
+  '2021-12-02-research-proposal-awards': 'misinfo'
+};
+const NEWS_COVERS = { notice: 'default', news: 'methods', event: 'extra-2', award: 'extra-4', media: 'platforms' };
+export function visualCover(item, type = 'project') {
+  const stem = 'assets/img/covers/' + (type === 'news' ? AWARD_COVERS[item.id] || NEWS_COVERS[item.category] || 'default' : AREA_COVERS[item.areas?.[0]] || 'default');
+  const img = item.image
+    ? h('img', { src: item.image, alt: tr(item.imageAlt) || '', loading: 'lazy', decoding: 'async' })
+    : h('picture', null,
+      h('source', { type: 'image/webp', srcset: [400,800,1200].map(w => stem+'-'+w+'.webp '+w+'w').join(', '), sizes: '(min-width: 768px) 50vw, 100vw' }),
+      h('img', { src: stem + '-800.jpg', alt: '', loading: 'lazy', decoding: 'async' }));
+  return h('div', { class: 'thumb thumb--photo visual-cover' }, img,
+    !item.image && h('span', { class: 'visual-cover__label' }, t('home.illustration')));
+}
+
 export function newsCard(n, D, level = 'h3') {
-  const area = n.areas && n.areas.length && D.areasById ? D.areasById.get(n.areas[0]) : null;
   const ext = n.category === 'media' && n.externalUrl;
+  const awarded = n.category === 'award';
   const titleLink = ext
     ? externalLink(n.externalUrl, tr(n.title), { class: 'card__link' })
     : lt('a', { class: 'card__link', href: newsHref(n.id) }, n.title);
   return h('article', { class: 'card card--news' },
-    n.image ? h('div', { class: 'thumb thumb--photo' }, h('img', { src: n.image, alt: tr(n.imageAlt) || '', loading: 'lazy', decoding: 'async' })) : thumb(area),
+    visualCover(n, 'news'),
     h('div', { class: 'card__meta' }, h('span', { class: 'label label-caps' }, t('news.category.' + n.category)), timeEl(n.date), exampleBadge(n), isNew(n.date) ? badge('new', t('badge.new')) : null),
     h(level, { class: 'card__title' }, titleLink),
     ext && n.outlet ? lt('p', { class: 'small muted' }, n.outlet) : null,
     lt('p', { class: 'card__text card__clamp' }, n.summary),
-    ext && (n.links || []).length ? h('p', { class: 'card__links card__foot' }, h('span', { class: 'muted' }, t('news.alsoIn')),
-      n.links.map((l) => externalLink(l.url, tr(l.label)))) : null);
+    ((awarded && n.externalUrl) || ((ext || awarded) && (n.links || []).length)) ? h('div', { class: 'card__foot' },
+      h('p', { class: 'small muted source-label' }, t(awarded ? 'news.coverage' : 'news.alsoIn')),
+      h('div', { class: 'card__links' },
+        awarded && n.externalUrl ? externalLink(n.externalUrl, n.outlet ? tr(n.outlet) : t('common.external')) : null,
+        (n.links || []).map((l) => externalLink(l.url, tr(l.label))))) : null);
 }
 
 export function projectCard(p, D, level = 'h3') {
@@ -202,6 +225,7 @@ export function projectCard(p, D, level = 'h3') {
   const tools = new Set([...(p.tools || []), ...(D.tools || []).filter((x) => (x.projects || []).includes(p.id)).map((x) => x.id)]);
   const period = formatDate(p.start) + ' – ' + (p.end ? formatDate(p.end) : t('common.present'));
   return h('article', { class: 'card card--project project-card', 'data-area': areas[0] ? areas[0].color : null },
+    visualCover(p),
     h('div', { class: 'badge-row' }, areas.map(areaMarker), statusPill(p.status), exampleBadge(p)),
     h(level, { class: 'card__title' }, lt('a', { class: 'card__link', href: projectHref(p.id) }, p.title)),
     lt('p', { class: 'card__text' }, p.summary),

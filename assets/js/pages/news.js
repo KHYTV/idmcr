@@ -8,7 +8,7 @@ import { withData, chipGroup, searchBox, selectBox, newsCard, emptyState, result
 import { NEWS_CATEGORIES, SEARCH_DEBOUNCE_MS } from '../lib/config.js';
 
 let D, chipsEl, resultsEl, upcomingEl, writeNotice, writeNews;
-const FACETS = [{ key: 'category', values: (n) => [n.category] }, { key: 'year', values: (n) => [n.date.slice(0, 4)] }];
+const FACETS = [{ key: 'category', values: (n) => n.category === 'award' && n.externalUrl ? ['award', 'media'] : [n.category] }, { key: 'year', values: (n) => [n.date.slice(0, 4)] }];
 const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 export async function render(ctx) {
@@ -19,7 +19,7 @@ function state() { const p = getParams(); return { category: new Set(getList(p, 
 function push(s, o) { setParams({ category: [...s.category], year: s.year, q: s.q }, o); }
 
 function build(root) {
-  buildIndex(D.news, (n) => textOf(n.title, n.summary, n.body, n.outlet, n.event && n.event.location));
+  buildIndex(D.news, (n) => textOf(n.title, n.summary, n.body, n.outlet, (n.links || []).map(l => l.label), n.event && n.event.location));
   const now = new Date();
   const upcoming = D.news.filter((n) => n.category === 'event' && n.event && parseDate(n.event.start) >= now)
     .sort((a, b) => a.event.start.localeCompare(b.event.start));
@@ -57,8 +57,10 @@ function update(doAnnounce) {
   const key = focusKey();
   const s = state();
   const onlyNotices = s.category.size === 1 && s.category.has('notice');
-  upcomingEl.hidden = onlyNotices;
-  document.getElementById('all-title').textContent = onlyNotices ? t('news.category.notice') : t('news.all');
+  const onlyAwards = s.category.size === 1 && s.category.has('award');
+  const onlyMedia = s.category.size === 1 && s.category.has('media');
+  upcomingEl.hidden = onlyNotices || onlyAwards || onlyMedia;
+  document.getElementById('all-title').textContent = onlyNotices ? t('news.category.notice') : onlyAwards ? t('news.awardsTitle') : onlyMedia ? t('news.category.media') : t('news.all');
   writeNotice.classList.toggle('btn--primary', onlyNotices); writeNotice.classList.toggle('btn--secondary', !onlyNotices);
   writeNews.classList.toggle('btn--primary', !onlyNotices); writeNews.classList.toggle('btn--secondary', onlyNotices);
   const fs = { category: s.category, year: new Set(s.year ? [s.year] : []) };
@@ -78,7 +80,7 @@ function update(doAnnounce) {
     active ? h('button', { type: 'button', class: 'btn btn--ghost', 'data-focus-key': 'clear', on: { click: reset } }, t('filter.clear')) : null,
     h('div', { class: 'tokens' }, [...s.category].map((c) => token(t('news.category.' + c), () => toggle(c))),
       s.year ? token(s.year, () => { const n = state(); n.year = ''; push(n, { push: true }); update(true); }) : null)));
-  resultsEl.append(list.length ? (onlyNotices ? h('div', { class: 'notice-list' }, list.map(noticeRow)) : h('div', { class: 'grid grid--3' }, list.map((n) => newsCard(n, D)))) : emptyState(onlyNotices && !s.q && !s.year ? t('news.noNotices') : t('state.empty'), h('button', { type: 'button', class: 'btn btn--secondary', on: { click: reset } }, t('filter.clear'))));
+  resultsEl.append(list.length ? (onlyNotices ? h('div', { class: 'notice-list' }, list.map(noticeRow)) : h('div', { class: 'grid visual-grid' }, list.map((n) => newsCard(n, D)))) : emptyState(onlyNotices && !s.q && !s.year ? t('news.noNotices') : t('state.empty'), h('button', { type: 'button', class: 'btn btn--secondary', on: { click: reset } }, t('filter.clear'))));
   restoreFocus(chipsEl.parentElement, key);
   if (doAnnounce) announce(t('filter.count', { n: list.length, total: D.news.length }));
 }

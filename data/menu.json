@@ -211,11 +211,11 @@
         {
           "id": "news-award",
           "label": {
-            "ko": "수상",
+            "ko": "수상 실적",
             "en": "Awards"
           },
           "href": "news.html?category=award",
-          "visible": false
+          "visible": true
         }
       ]
     },

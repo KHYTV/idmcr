@@ -81,12 +81,12 @@
     },
     {
       "id": "2024-11-15-climate-news-award",
-      "category": "media",
+      "category": "award",
       "date": "2024-11-15",
       "pinned": false,
       "title": {
-        "ko": "이민희 박사, 한국언론학회 학술대회 우수논문상",
-        "en": "Minhee Lee wins an outstanding paper award at the Korean Society for Journalism and Communication Studies conference"
+        "ko": "이민희 박사·유경한 교수, 한국언론학회 우수논문상",
+        "en": "Minhee Lee and Kyung Han You win a KSJCS outstanding conference paper award"
       },
       "summary": {
         "ko": "21년간의 국내 기후변화 보도를 빅데이터로 분석한 유경한 교수와의 공동 논문이 연구회 부문에서 상을 받았습니다.",
@@ -94,10 +94,12 @@
       },
       "body": {
         "ko": [
-          "한국언론학회 2024년 가을철 학술대회에서 받은 상입니다. 논문은 기후변화 보도의 정보원과 논의 주제가 어떻게 달라졌는지 살폈습니다."
+          "한국언론학회 2024년 가을철 학술대회에서 받은 상입니다. 논문은 기후변화 보도의 정보원과 논의 주제가 어떻게 달라졌는지 살폈습니다.",
+          "학회는 2024년 10월 14일 심사 결과를 발표했으며, 10월 19일 공주대학교에서 열린 정기총회에서 시상했습니다. 컴퓨테이셔널 연구회 추천 논문으로 선정됐습니다."
         ],
         "en": [
-          "The award was given at the society’s autumn 2024 conference. The paper traced how sources and topics in climate coverage changed over time."
+          "The award was given at the society’s autumn 2024 conference. The paper traced how sources and topics in climate coverage changed over time.",
+          "The society announced its decision on October 14, 2024, and the award was presented at its general meeting at Kongju National University on October 19. The paper was nominated by the computational communication research group."
         ]
       },
       "author": null,
@@ -137,6 +139,34 @@
             "en": "Hans Economy"
           },
           "url": "https://www.hansbiz.co.kr/news/articleView.html?idxno=721373"
+        },
+        {
+          "label": {
+            "ko": "뉴시스",
+            "en": "Newsis"
+          },
+          "url": "https://www.newsis.com/view/NISX20241115_0002960763"
+        },
+        {
+          "label": {
+            "ko": "대학저널",
+            "en": "University Journal"
+          },
+          "url": "https://www.dhnews.co.kr/news/view/1065580127859143"
+        },
+        {
+          "label": {
+            "ko": "이투데이",
+            "en": "E Today"
+          },
+          "url": "https://www.etoday.co.kr/news/view/2411121"
+        },
+        {
+          "label": {
+            "ko": "한국언론학회 공식 발표",
+            "en": "KSJCS official announcement"
+          },
+          "url": "https://comm.or.kr/news/notice1/1000015567"
         }
       ],
       "people": [
@@ -152,7 +182,7 @@
     },
     {
       "id": "2023-07-10-apic-ist-award",
-      "category": "media",
+      "category": "award",
       "date": "2023-07-10",
       "pinned": false,
       "title": {
@@ -201,6 +231,13 @@
             "en": "Korea Lecturer News"
           },
           "url": "https://www.lecturernews.com/news/articleView.html?idxno=130844"
+        },
+        {
+          "label": {
+            "ko": "전북대 BK21 연구성과 자료",
+            "en": "JBNU BK21 research report"
+          },
+          "url": "https://sociobk21.jbnu.ac.kr/bbs/sociobk21/3513/294381/download.do#page=71"
         }
       ],
       "people": [
@@ -216,7 +253,7 @@
     },
     {
       "id": "2022-12-21-iconi-award",
-      "category": "media",
+      "category": "award",
       "date": "2022-12-21",
       "pinned": false,
       "title": {
@@ -229,10 +266,12 @@
       },
       "body": {
         "ko": [
-          "중앙 일간지는 산업과 비즈니스를, 지역 언론은 지자체 정책과 지역 공동체를 주로 다뤘다는 분석입니다. 연구팀은 이 학회에서 논문 5편을 발표했습니다."
+          "중앙 일간지는 산업과 비즈니스를, 지역 언론은 지자체 정책과 지역 공동체를 주로 다뤘다는 분석입니다. 연구팀은 이 학회에서 논문 5편을 발표했습니다.",
+          "유경한 교수와 장자원·강지안·최지은 대학원생이 참여한 연구팀의 성과입니다."
         ],
         "en": [
-          "National dailies focused on industry and business, while regional media focused on local policy and community. The team presented five papers at the conference."
+          "National dailies focused on industry and business, while regional media focused on local policy and community. The team presented five papers at the conference.",
+          "The research team included Kyung Han You and graduate students Jawon Jang, Jian Kang and Jieun Choi."
         ]
       },
       "author": null,
@@ -272,6 +311,13 @@
             "en": "Jeonbuk Sori"
           },
           "url": "https://www.jbsori.com/news/articleView.html?idxno=10266"
+        },
+        {
+          "label": {
+            "ko": "대학저널",
+            "en": "University Journal"
+          },
+          "url": "https://www.dhnews.co.kr/news/view/1065578246898931"
         }
       ],
       "people": [
@@ -354,6 +400,66 @@
       "publications": [],
       "areas": [
         "digital-media"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "2021-12-02-research-proposal-awards",
+      "category": "award",
+      "date": "2021-12-02",
+      "pinned": false,
+      "title": {
+        "ko": "박현아·강지안 연구원, 한국언론정보학회 연구기획안 공모 우수상",
+        "en": "Hyun Ah Park and Jian Kang receive research proposal awards"
+      },
+      "summary": {
+        "ko": "연구소 구성원인 박현아·강지안 연구자가 당시 전북대 신문방송학과 대학원생으로 한국언론정보학회 연구기획안 공모에서 각각 우수상을 받았습니다.",
+        "en": "Institute members Hyun Ah Park and Jian Kang, then graduate students in journalism and broadcasting at JBNU, each received an outstanding research proposal award."
+      },
+      "body": {
+        "ko": [
+          "2021년 한국언론정보학회 가을철 학술대회의 신진학자 지원 사업 연구기획안 공모에서 박현아는 가상공간의 문화적 취향과 복수의 페르소나를 다룬 연구를, 강지안은 정읍 청년의 정주 의도와 문화·사회자본 및 로컬 미디어의 관계를 다룬 연구를 제안했습니다.",
+          "뉴시스의 2021년 12월 2일 보도에 따른 구성원 관련 수상 실적입니다."
+        ],
+        "en": [
+          "At the Korean Association for Communication and Information Studies autumn conference in 2021, Park proposed research into cultural tastes and multiple personas in virtual spaces. Kang proposed research into young people’s intentions to remain in Jeongeup, cultural and social capital, and local media.",
+          "This entry records awards to institute members, as reported by Newsis on December 2, 2021."
+        ]
+      },
+      "author": null,
+      "event": null,
+      "externalUrl": "https://www.newsis.com/view/NISX20211202_0001673174",
+      "outlet": {
+        "ko": "뉴시스",
+        "en": "Newsis"
+      },
+      "image": "",
+      "imageAlt": null,
+      "links": [
+        {
+          "label": {
+            "ko": "파이낸셜뉴스 (뉴시스 제공)",
+            "en": "Financial News (Newsis syndication)"
+          },
+          "url": "https://www.fnnews.com/news/202112021056122137"
+        },
+        {
+          "label": {
+            "ko": "네이트 뉴스 (뉴시스 제공)",
+            "en": "Nate News (Newsis syndication)"
+          },
+          "url": "https://news.nate.com/view/20211202n12900"
+        }
+      ],
+      "people": [
+        "park-hyunah",
+        "kang-jian"
+      ],
+      "projects": [],
+      "publications": [],
+      "areas": [
+        "digital-media",
+        "local-public"
       ],
       "placeholder": false
     }
