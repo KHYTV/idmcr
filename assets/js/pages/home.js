@@ -8,6 +8,13 @@ import { withData, exampleBadge, timeEl, areaMarker, statusPill, authorList } fr
 const NAMES = ['site', 'areas', 'projects', 'publications', 'news', 'tools', 'opportunities', 'people'];
 // research area id → its placeholder cover image (assets/img/covers/<name>-<width>.jpg|webp)
 const AREA_COVER = { 'digital-media': 'misinfo', 'local-public': 'extra-1', environment: 'extra-3' };
+// Existing illustrations for each project; an administrator-supplied photo takes precedence.
+const PROJECT_COVER = {
+  'jeonbuk-regional-report': 'dataviz',
+  'media-literacy-2023': 'platforms',
+  'metaverse-jeonju-2022': 'methods',
+  'media-literacy-2022': 'misinfo'
+};
 
 let disposeCarousel = () => {};
 
@@ -32,8 +39,8 @@ async function loadPhotoSets() {
 }
 
 // Existing illustrative covers are used until the institute supplies research photography.
-function cover(areaId) {
-  return { stem: 'assets/img/covers/' + (AREA_COVER[areaId] || 'default'), widths: COVER_WIDTHS };
+function projectCover(p) {
+  return p.image || { stem: 'assets/img/covers/' + (PROJECT_COVER[p.id] || AREA_COVER[p.areas?.[0]] || 'default'), widths: COVER_WIDTHS };
 }
 
 const COVER_WIDTHS = [400, 800, 1200];
@@ -69,11 +76,18 @@ function projectMeta(p, D) {
     (p.areas || []).slice(0, 1).map((id) => areaMarker(D.areasById.get(id))));
 }
 
-function projectRow(p, D) {
-  return h('article', { class: 'home-project-row' },
-    projectMeta(p, D),
-    h('h3', null, lt('a', { href: projectHref(p.id) }, p.title)),
-    lt('p', null, p.summary));
+// The entire image-led card links to its project; the visible title is the accessible link.
+function projectCard(p, D) {
+  return h('article', { class: 'home-project-card' },
+    h('div', { class: 'home-project-card__media' },
+      responsiveImg(projectCover(p), { class: 'home-project-card__image', alt: tr(p.imageAlt) || '',
+        loading: 'lazy', decoding: 'async' }, '(min-width: 1320px) 628px, (min-width: 760px) 48vw, 100vw'),
+      !p.image && h('span', { class: 'visual-cover__label' }, t('home.illustration'))),
+    h('div', { class: 'home-project-card__body' },
+      projectMeta(p, D),
+      h('h3', null, lt('a', { class: 'card__link', href: projectHref(p.id) }, p.title)),
+      lt('p', null, p.summary),
+      h('span', { class: 'home-project-card__action', 'aria-hidden': 'true' }, t('home.learnMore'), ' →')));
 }
 
 // Keep this list data-driven: a featured project first, then the latest active
@@ -101,8 +115,8 @@ function makeCarousel(D) {
   if (!slides.length) return null;
 
   const label = s => s.type === 'project' ? t('home.kicker.project') : t('news.category.' + s.item.category);
-  const image = s => s.item.image || { stem: 'assets/img/covers/' +
-    (SLIDE_COVERS[s.item.id] || (s.type === 'news' ? NEWS_COVERS[s.item.category] : AREA_COVER[s.item.areas?.[0]]) || 'default'), widths: COVER_WIDTHS };
+  const image = s => s.type === 'project' ? projectCover(s.item) : s.item.image || { stem: 'assets/img/covers/' +
+    (SLIDE_COVERS[s.item.id] || NEWS_COVERS[s.item.category] || 'default'), widths: COVER_WIDTHS };
   const href = s => s.type === 'project' ? projectHref(s.item.id) : newsHref(s.item.id);
   const panels = slides.map((s, i) => {
     const n = s.item;
@@ -124,7 +138,7 @@ function makeCarousel(D) {
   const thumbs = slides.map((s, i) => h('button', { class: 'home-slide-thumb', type: 'button',
     'aria-label': t('home.showSlide', { title: tr(s.item.title) }), 'aria-controls': panels[i].id,
     'aria-current': i === 0 ? 'true' : 'false', 'data-slide-index': i },
-    responsiveImg(image(s), { class: 'home-slide-thumb__image', alt: '', decoding: 'async', loading: 'lazy' }, '(min-width: 1100px) 340px, (min-width: 760px) 29vw, 245px'),
+    responsiveImg(image(s), { class: 'home-slide-thumb__image', alt: '', decoding: 'async', loading: 'lazy' }, '(min-width: 1320px) 400px, (min-width: 1024px) 33vw, (min-width: 760px) 48vw, 82vw'),
     h('span', { class: 'home-slide-thumb__type' }, label(s)),
     lt('span', { class: 'home-slide-thumb__title' }, s.item.title)));
   const region = h('div', { class: 'home-carousel', role: 'region', 'aria-roledescription': t('home.carousel'),
@@ -212,7 +226,7 @@ function build(root, D) {
         lt('p', { class: 'home-hero__lede' }, site.mission)),
       makeCarousel(D)));
 
-  // Research taxonomy is the first navigation layer after the introduction.
+  // Research taxonomy supplies a second navigation layer below the image-led projects.
   const areas = [...D.areas].sort((a, b) => a.order - b.order);
   const researchAreas = h('section', { class: 'section home-areas', 'aria-labelledby': 'home-areas-title' },
     h('div', { class: 'container' },
@@ -224,25 +238,16 @@ function build(root, D) {
           lt('p', null, a.summary),
           h('span', { class: 'home-area-card__arrow', 'aria-hidden': 'true' }, '→'))))));
 
-  // A single lead story selected by site.featured, supported by other active projects.
-  const active = D.projects.filter(p => p.status === 'active');
-  const featured = D.projectsById.get(site.featured?.project) || active[0] || D.projects[0];
-  const moreProjects = [...active, ...D.projects.filter(p => p.status !== 'active')]
-    .filter(p => p.id !== featured?.id).slice(0, 2);
-  const featuredResearch = featured && h('section', { class: 'section home-featured', 'aria-labelledby': 'home-featured-title' },
+  // Show featured/active projects first, then recent completed projects. Every project
+  // uses the same full-width image-led presentation, with more available on the research page.
+  const projects = [...D.projects].sort((a, b) =>
+    Number(b.id === site.featured?.project) - Number(a.id === site.featured?.project) ||
+    Number(b.status === 'active') - Number(a.status === 'active') ||
+    newer(a, b)).slice(0, 6);
+  const featuredResearch = projects.length > 0 && h('section', { class: 'section home-featured', 'aria-labelledby': 'home-featured-title' },
     h('div', { class: 'container' },
       homeHead('home-featured-title', t('home.featured'), 'research.html#projects', t('home.allResearch')),
-      h('div', { class: ['home-featured__grid', !moreProjects.length && 'home-featured__grid--single'] },
-        h('article', { class: 'home-lead' },
-          responsiveImg(featured.image || cover(featured.areas?.[0]),
-            { class: 'home-lead__image', alt: '', width: 800, height: 500, loading: 'lazy', decoding: 'async' },
-            '(min-width: 1024px) 720px, 100vw'),
-          h('div', { class: 'home-lead__body' },
-            projectMeta(featured, D),
-            h('h3', null, lt('a', { class: 'card__link', href: projectHref(featured.id) }, featured.title)),
-            lt('p', null, featured.summary),
-            h('span', { class: 'home-lead__action', 'aria-hidden': 'true' }, t('home.learnMore'), ' →'))),
-        moreProjects.length ? h('div', { class: 'home-project-list' }, moreProjects.map(p => projectRow(p, D))) : null)));
+      h('div', { class: 'home-featured__grid' }, projects.map(p => projectCard(p, D)))));
 
   // Publications and news deliberately use different visual treatments.
   const byDate = (a, b) => String(b.date || '').localeCompare(String(a.date || ''));
@@ -327,5 +332,5 @@ function build(root, D) {
         ? h('a', { class: 'btn btn--secondary', href: 'join.html#positions' }, t('home.recruitCta'))
         : site.email && h('a', { class: 'btn btn--secondary', href: mailto(site.email, t('mail.apply')) }, t('home.recruitClosedCta')))));
 
-  root.append(...[hero, researchAreas, featuredResearch, outputs, miracle, resources, join].filter(Boolean));
+  root.append(...[hero, featuredResearch, researchAreas, outputs, miracle, resources, join].filter(Boolean));
 }

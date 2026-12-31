@@ -17,10 +17,14 @@ export function brandMark(cls = 'brand__mark') {
 /** Lockup: logo mark | site name (current language). The full English name wraps on narrow screens. */
 function lockup(extraCls) {
   const site = S.site;
+  const name = tr(site.name);
+  // Keep the Korean suffix together at narrow widths without abbreviating the institute.
+  const label = !extraCls && getLang() === 'ko' && name.endsWith('연구소')
+    ? [name.slice(0, -3), h('wbr'), '연구소'] : name;
   return h('a', { class: ['brand', extraCls], href: 'index.html' }, brandMark(),
     h('span', { class: 'brand__rule', 'aria-hidden': 'true' }),
     h('span', { class: 'brand__text' },
-      h('span', { class: 'brand__name' }, tr(site.name))));
+      h('span', { class: 'brand__name' }, label)));
 }
 
 async function load() {
@@ -46,7 +50,6 @@ export async function renderLayout() {
     document.addEventListener('keydown', onKey);
     document.addEventListener('click', onDocClick);
     matchMedia('(min-width:1024px)').addEventListener('change', () => closeMobile(false));
-    matchMedia('(min-width:1280px)').addEventListener('change', () => renderHeader());
   }
 }
 
@@ -159,9 +162,8 @@ function renderHeader() {
   }, icon('menu'));
   actions.append(navToggle);
 
-  // Match the DOM/tab order to the wide masthead; retain the mobile toggle before its menu.
-  const wide = matchMedia('(min-width:1280px)').matches;
-  header.append(h('div', { class: 'container site-header__inner' }, ...(wide ? [brand, nav, actions] : [brand, actions, nav])));
+  // Tab order follows the two-tier masthead: identity, controls, then navigation.
+  header.append(h('div', { class: 'container site-header__inner' }, brand, actions, nav));
   if (hadFocus) { const el = document.getElementById(hadFocus); if (el) el.focus({ preventScroll: true }); }
 }
 

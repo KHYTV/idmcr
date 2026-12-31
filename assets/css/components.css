@@ -331,38 +331,58 @@ html[lang="en"] .badge--type, html[lang="en"] .label-caps { text-transform: uppe
 .util-bar__logo:focus-visible { outline-color: var(--c-focus-on-dark); }
 .footer-global__logo::after, .util-bar__logo::after { content: none; }
 
-/* ---------- compact masthead: single row on wide displays ---------- */
+/* ---------- shared two-tier masthead ---------- */
 .site-header { box-shadow: 0 1px 0 var(--c-border); }
-.site-header .brand__name, .site-header .brand__short { font-weight: 650; color: var(--c-ink); }
+.site-header .brand__name, .site-header .brand__short { font-weight: 700; color: var(--c-ink); }
 .site-header .brand__rule { background: var(--c-border-strong); }
 .site-header .lang-toggle { border-color: var(--c-border); }
 .btn { border-radius: var(--radius-sm); font-weight: 550; }
 .btn--primary:hover { background: #76143B; text-decoration: none; }
+.site-header .brand { min-width: 0; gap: 9px; }
+.site-header .brand__text { min-width: 0; position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; }
+.site-header .brand__mark { height: 34px; }
+.site-header .brand__name, html[lang="en"] .site-header .brand__name {
+  position: static; width: auto; height: auto; max-width: none; overflow: visible; clip: auto;
+  font-size: clamp(18px, 3.2vw, 26px); line-height: 1.2; white-space: normal; overflow-wrap: anywhere;
+}
+html[lang="ko"] .site-header .brand__name { word-break: keep-all; }
+html[lang="en"] .site-header .brand__name { font-size: clamp(15px, 2.65vw, 24px); }
+.site-header__actions { flex: none; }
+.site-header .nav__link { font-size: 18px; font-weight: 650; line-height: 1.4; }
+.site-header .nav__sub a { font-size: 16px; }
 @media (min-width:1024px) {
-  .site-header__inner { flex-wrap: wrap; padding-top: 12px; row-gap: 0; }
-  .site-header .brand { gap: 11px; }
-  .site-header .brand__mark { height: 36px; }
-  .site-header .brand__name, .site-header .brand__short { font-size: 22px; line-height: 1.15; }
-  .site-header .nav { flex-basis: 100%; }
-  .site-header .nav__list { justify-content: flex-end; gap: 20px; }
-  .site-header .nav__link { padding: 9px 0; font-size: 1rem; line-height: 1.4; color: var(--c-ink); }
+  .site-header__inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 24px; padding-block: 17px 4px; }
+  .site-header .brand { gap: 14px; margin: 0 0 13px; }
+  .site-header .brand__mark { height: 43px; }
+  .site-header .brand__name, html[lang="en"] .site-header .brand__name { font-size: clamp(28px, 2.45vw, 34px); }
+  html[lang="en"] .site-header .brand__name { font-size: clamp(26px, 2.1vw, 31px); }
+  .site-header__actions { justify-self: end; margin-bottom: 13px; gap: 8px; }
+  .site-header .nav { grid-column: 1 / -1; border-top: 1px solid var(--c-border); }
+  .site-header .nav__list { justify-content: space-between; gap: clamp(12px, 2.5vw, 36px); padding-inline: 0; }
+  .site-header .nav__link { padding: 12px 0; font-size: 19px; color: var(--c-ink); }
   .site-header .nav__link:hover { color: var(--c-accent); text-decoration: none; }
   .site-header .nav__link[aria-current="page"]::after, .site-header .nav__link.is-current::after { left: 0; right: 0; bottom: 2px; }
-  .site-header .nav__sub-toggle { width: 23px; height: 36px; margin-left: 1px; color: var(--c-muted); }
-  .site-header .nav__sub-toggle .icon { width: 13px; height: 13px; }
+  .site-header .nav__sub-toggle { width: 30px; height: 44px; margin-left: 2px; color: var(--c-muted); }
+  .site-header .nav__sub-toggle .icon { width: 16px; height: 16px; }
+  .site-header .nav__item:last-child .nav__sub { left:auto; right:0; }
 }
-@media (min-width:1280px) {
-  .site-header__inner { flex-wrap: nowrap; padding-block: 16px; gap: 22px; }
-  .site-header .brand { margin-right: auto; flex: none; gap: 9px; }
-  .site-header .brand__mark { height: 35px; }
-  .site-header .brand__name, .site-header .brand__short { font-size: 20px; }
-  html[lang="en"] .site-header .brand__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  html[lang="en"] .site-header .brand__short { display: inline; }
-  .site-header .nav { flex-basis: auto; }
-  .site-header .nav__list { gap: 13px; }
-  .site-header .nav__link { font-size: .95rem; }
-  .site-header__actions { flex: none; gap: 8px; }
-  .site-header__actions .btn--cta { font-size: .83rem; padding-inline: 12px; }
+@media (max-width:1023px) {
+  .site-header__inner { gap: 10px; padding-block: 8px; }
+  .site-header .nav { max-height: 80svh; }
+}
+@media (max-width:479px) {
+  .site-header__inner { gap: 8px; padding-inline: 12px; }
+  .site-header .brand { gap: 6px; }
+  .site-header .brand__mark { height: 30px; }
+  .site-header .brand__name { font-size: 19px; letter-spacing: -.035em; }
+  html[lang="en"] .site-header .brand__name { font-size: 15px; }
+  .site-header__actions { gap: 6px; }
+  .site-header .lang-toggle { padding-inline: 8px; }
+}
+@media (max-width:359px) {
+  .site-header .brand__mark { height: 24px; }
+  .site-header .brand__name { font-size: 17px; }
+  html[lang="en"] .site-header .brand__name { font-size: 14px; }
 }
 .brand--footer .brand__mark { height: 44px; }
 .brand--footer .brand__name, .brand--footer .brand__short { font-weight: 650; font-size: clamp(17px, 1.05rem + .4vw, 23px); }
@@ -398,9 +418,4 @@ html[lang="en"] .badge--type, html[lang="en"] .label-caps { text-transform: uppe
 .util-bar__admin .icon { width:14px; height:14px; }
 html[lang="en"] .brand__name { position:static; width:auto; height:auto; overflow:visible; clip:auto; white-space:normal; overflow-wrap:normal; line-height:1.22; }
 html[lang="en"] .brand__short { display:none; }
-html[lang="en"] .site-header .brand__name { position:static; width:auto; height:auto; overflow:visible; clip:auto; white-space:normal; font-size:clamp(13px, 1.15vw, 17px); max-width:240px; }
-html[lang="en"] .site-header .brand__short { display:none; }
-html[lang="en"] .site-header .brand { min-width:0; }
-@media (min-width:1280px) { html[lang="en"] .site-header .brand { flex:1 1 230px; } html[lang="en"] .site-header__inner { gap:12px; } html[lang="en"] .site-header .nav__list { gap:9px; } }
-@media (max-width:479px) { html[lang="en"] .site-header .brand__name { font-size:12px; } html[lang="en"] .site-header__inner { gap:8px; } }
-@media (max-width:359px) { .site-header .brand__text { position:static; width:auto; height:auto; overflow:visible; clip:auto; white-space:normal; min-width:0; } .site-header .brand__mark { height:24px; } .site-header .brand__name { white-space:normal; font-size:12px; } .site-header__inner { gap:6px; } }
+html[lang="en"] .site-header .brand__short { display: none; }
